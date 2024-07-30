@@ -1,0 +1,151 @@
+// $primary: #f7b633;
+
+.logo {
+    width: 150px;
+    height: auto;
+    margin-bottom: 30px;
+}
+
+a {
+    transition: .3s all ease;
+    text-decoration: none;
+
+    &:hover {
+        color: var(--secondary-color) !important;
+    }
+}
+
+h6 {
+    color: #fff !important;
+}
+
+.ftco-footer-social {
+    li {
+        list-style: none;
+        margin: 0 10px 0 0;
+        display: inline-block;
+
+        a {
+            height: 40px;
+            width: 40px;
+            display: block;
+            border-radius: 50%;
+            position: relative;
+
+            i {
+                position: absolute;
+                font-size: 24px;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+
+            &:hover {
+                color: #fff;
+            }
+        }
+    }
+}
+
+
+//FORM CONTROL
+.form-control {
+
+    &:focus,
+    &:active {
+        outline: none !important;
+        box-shadow: none;
+    }
+}
+
+textarea.form-control {
+    height: inherit !important;
+}
+
+
+footer {
+    padding: 3em 0;
+}
+
+//FOOTER 04
+.footer-04 {
+    background: var(--primary-color);
+    padding-bottom: 0;
+
+    .footer-heading {
+        color: #fff;
+        margin-bottom: 30px;
+        font-weight: 500;
+
+        
+    }
+
+    .list-unstyled{
+        a{
+            color: #fff !important;
+
+            &:hover{
+                color: var(--secondary-color) !important;
+            }
+        }
+    }
+
+    .ftco-footer-social li a {
+        border-radius: 4px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #fff !important;
+
+        &:hover {
+            color: var(--secondary-color) !important;
+        }
+    }
+
+    p,
+    a {
+        color: #fff;
+    }
+
+    .subscribe-form {
+        .form-group {
+            position: relative;
+            margin-bottom: 0;
+
+            input {
+                background: rgba(255, 255, 255, .05) !important;
+                border: none !important;
+                border-radius: 4px 0 0 4px;
+                outline: none !important;
+                color: rgba(255, 255, 255, .5) !important;
+                font-size: 16px;
+            }
+
+            input::placeholder {
+                color: rgba(255, 255, 255, .5) !important;
+            }
+
+            .submit {
+                color: #fff !important;
+                display: block;
+                width: 52px;
+                height: 52px;
+                font-size: 16px;
+                background: var(--secondary-color) !important;
+                border: none;
+                border-radius: 0 4px 4px 0;
+            }
+        }
+    }
+
+    .copyright {
+        a {
+            color: var(--secondary-color) !important;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+
+    .footer-heading {
+        margin: 20px 0 10px !important;
+    }
+}

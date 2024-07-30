@@ -1,0 +1,13 @@
+.side-ads{
+    // padding-top: 1rem;
+
+    .side-ad{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 150px;
+        background-color: var(--section-bg);
+        margin-bottom: 15px;
+    }
+}
