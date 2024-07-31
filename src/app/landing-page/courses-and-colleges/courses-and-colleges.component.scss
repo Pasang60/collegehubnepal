@@ -2,13 +2,18 @@
     width: 100%;
 }
 
+.navbar{
+    // background-color: rgba(134, 74, 249, 0.6) !important;
+}
+
+
 .course-card {
     background-color: #f8f9fa;
     border: 1px solid #dee2e6;
     border-radius: 5px;
     padding: 15px;
     height: 100%;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    // box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     transition: all 0.3s ease;
 }
 
@@ -32,11 +37,19 @@
     border-radius: 3px;
     transition: background-color 0.2s ease;
     cursor: pointer;
+
+    a:hover{
+        color: var(--secondary-color) !important;
+        text-decoration: underline !important;
+    }
+
+    &:hover {
+        background-color: #e9ecef;
+    }
 }
 
-.college-list li:hover {
-    background-color: #e9ecef;
-}
+
+.college-list li
 
 .college-list li p {
     margin: 0;

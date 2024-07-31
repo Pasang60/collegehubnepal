@@ -12,6 +12,12 @@ import { FooterComponent } from './footer/footer.component';
 import { SideAdComponent } from './side-ad/side-ad.component';
 import { AdBoxesComponent } from './ad-boxes/ad-boxes.component';
 import { HeaderComponent } from './header/header.component';
+import { TitleHeaderComponent } from './title-header/title-header.component';
+import { FormsModule } from '@angular/forms';
+import { SearchBarComponent } from './search-bar/search-bar.component';
+import { NewsAndNoticesComponent } from './news-and-notices/news-and-notices.component';
+import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+import { CarouselModule } from 'ngx-owl-carousel-o';
 
 
 @NgModule({
@@ -25,11 +31,17 @@ import { HeaderComponent } from './header/header.component';
     FooterComponent,
     SideAdComponent,
     AdBoxesComponent,
-    HeaderComponent
+    HeaderComponent,
+    TitleHeaderComponent,
+    SearchBarComponent,
+    NewsAndNoticesComponent
   ],
   imports: [
     CommonModule,
-    LandingPageRoutingModule
+    FormsModule,
+    LandingPageRoutingModule,
+    NgbTooltipModule,
+    CarouselModule
   ]
 })
 export class LandingPageModule { }

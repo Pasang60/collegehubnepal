@@ -3,7 +3,7 @@
 .logo {
     width: 150px;
     height: auto;
-    margin-bottom: 30px;
+    margin-bottom: 10px;
 }
 
 a {
@@ -16,7 +16,7 @@ a {
 }
 
 h6 {
-    color: #fff !important;
+    color: var(--secondary-color) !important;
 }
 
 .ftco-footer-social {
@@ -48,7 +48,6 @@ h6 {
 }
 
 
-//FORM CONTROL
 .form-control {
 
     &:focus,
@@ -67,14 +66,14 @@ footer {
     padding: 3em 0;
 }
 
-//FOOTER 04
+
 .footer-04 {
+    // background: rgba(134, 74, 249, 0.1);
     background: var(--primary-color);
     padding-bottom: 0;
 
     .footer-heading {
-        color: #fff;
-        margin-bottom: 30px;
+        margin-bottom: 20px;
         font-weight: 500;
 
         
@@ -82,7 +81,6 @@ footer {
 
     .list-unstyled{
         a{
-            color: #fff !important;
 
             &:hover{
                 color: var(--secondary-color) !important;
@@ -91,18 +89,14 @@ footer {
     }
 
     .ftco-footer-social li a {
-        border-radius: 4px;
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        // color: rgb(33, 37, 41) !important;
         color: #fff !important;
 
         &:hover {
-            color: var(--secondary-color) !important;
+            background-color: var(--secondary-color) !important;
         }
-    }
-
-    p,
-    a {
-        color: #fff;
     }
 
     .subscribe-form {
@@ -111,16 +105,16 @@ footer {
             margin-bottom: 0;
 
             input {
-                background: rgba(255, 255, 255, .05) !important;
+                background: rgba(0, 0, 0, .06) !important;
                 border: none !important;
                 border-radius: 4px 0 0 4px;
                 outline: none !important;
-                color: rgba(255, 255, 255, .5) !important;
+                color: rgba(0, 0, 0, .5) !important;
                 font-size: 16px;
             }
 
             input::placeholder {
-                color: rgba(255, 255, 255, .5) !important;
+                color: rgba(255, 255, 255, 1) !important;
             }
 
             .submit {
@@ -137,9 +131,17 @@ footer {
     }
 
     .copyright {
+        color: #fff !important;
+        
         a {
             color: var(--secondary-color) !important;
         }
+    }
+}
+.contact-details{
+    i{
+        width: 30px;
+        color: var(--secondary-color);
     }
 }
 
@@ -147,5 +149,9 @@ footer {
 
     .footer-heading {
         margin: 20px 0 10px !important;
+    }
+
+    .quick-links{
+        justify-content: start !important;
     }
 }

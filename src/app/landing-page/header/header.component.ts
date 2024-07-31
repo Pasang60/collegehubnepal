@@ -7,4 +7,28 @@ import { Component } from '@angular/core';
 })
 export class HeaderComponent {
 
+  // searchTerm: string = '';
+
+  // search() {
+  // }
+
+  // clearSearch() {
+  //   this.searchTerm = '';
+  // }
+
+  searchTerm: string = '';
+  isMenuOpen: boolean = false;
+
+  search() {
+    // Implement search functionality
+  }
+
+  clearSearch() {
+    this.searchTerm = '';
+  }
+
+  toggleMenu() {
+    this.isMenuOpen = !this.isMenuOpen;
+  }
+
 }

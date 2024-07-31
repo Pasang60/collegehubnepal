@@ -1,37 +1,65 @@
-<div class="wrapper my-3">
-    <nav class="navbar navbar-expand-lg navbar-light" style="background-color: var(--primary-color);">
-        <div class="container-fluid">
-            <!-- Left side: Hamburger menu -->
-            <button class="navbar-toggler order-0" type="button" data-bs-toggle="collapse"
-                data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false"
-                aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
 
-            <!-- Center: Search bar -->
-            <form class="d-flex mx-auto order-lg-1 flex-grow-1 flex-lg-grow-0">
-                <input class="form-control me-2" type="search" placeholder="Value" aria-label="Search">
-                <button class="btn btn-outline-light" type="submit">
-                    <i class="fa-solid fa-search"></i>
+<nav class="navbar navbar-expand-lg navbar-light bg-info p-3 d-none d-lg-block">
+    <div class="container-fluid d-flex">
+        <div class="dummy-space"></div>
+        <div class="search-container mx-auto d-none d-lg-flex">
+            <div class="input-group">
+                <input type="text" class="search-input" placeholder="Search colleges, courses, etc..." [(ngModel)]="searchTerm">
+                <button class="search-button" (click)="search()">
+                    <i class="fa-solid fa-search custom-primary-color"></i>
                 </button>
-            </form>
-
-            <!-- Right side: Social media icons -->
-            <div class="navbar-nav order-lg-2 ms-auto">
-                <a class="nav-link text-white" href="#"><i class="fa-brands fa-facebook"></i></a>
-                <a class="nav-link text-white" href="#"><i class="fa-brands fa-linkedin"></i></a>
-                <a class="nav-link text-white" href="#"><i class="fa-brands fa-instagram"></i></a>
-                <a class="nav-link text-white" href="#"><i class="fa-brands fa-youtube"></i></a>
             </div>
-
-            <!-- Collapsible content for mobile -->
-            <!-- <div class="collapse navbar-collapse order-lg-0" id="navbarContent">
-                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                        <li class="nav-item">
-                            <a class="nav-link text-white" href="#">Section 3</a>
-                        </li>
-                    </ul>
-                </div> -->
+            <button *ngIf="searchTerm" class="clear-button" (click)="clearSearch()">
+                <i class="mdi mdi-close"></i>
+            </button>
         </div>
-    </nav>
+        <div class="social-icons d-none d-lg-flex">
+            <a placement="top" ngbTooltip="Facebook" class="text-light mx-3 fs-5"><i class="fa-brands fa-square-facebook"></i></a>
+            <a placement="top" ngbTooltip="Instagram" class="text-light mx-3 fs-5"><i class="fa-brands fa-instagram"></i></a>
+            <a placement="top" ngbTooltip="Linkedin" class="text-light mx-3 fs-5"><i class="fa-brands fa-linkedin"></i></a>
+            <a placement="top" ngbTooltip="Youtube" class="text-light ms-3 fs-5"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+    </div>
+</nav>
+<nav class="navbar navbar-expand-lg navbar-dark d-none d-lg-block py-0">
+    <div class="second-navbar py-2">
+        <div class="custom-container d-flex justify-content-center">
+            <div class="navbar-nav">
+                <a class="nav-link mx-4 active" href="#">Home</a>
+                <a class="nav-link mx-4" href="#">Popular Colleges</a>
+                <a class="nav-link mx-4" href="#">Universities</a>
+                <a class="nav-link mx-4" href="#">Programs</a>
+                <a class="nav-link mx-4" href="#">News</a>
+                <a class="nav-link mx-4" href="#">Notices</a>
+                <a class="nav-link mx-4" href="#">Colleges</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Mobile Menu Overlay -->
+<div class="mobile-menu-overlay" [ngClass]="{'show': isMenuOpen}">
+    <div class="mobile-menu-content">
+        <a (click)="toggleMenu()" class="close-menu"><i class="mdi mdi-close"></i></a>
+        <div class="mobile-nav-links">
+            <a class="nav-link" href="#">Home</a>
+            <a class="nav-link" href="#">Popular Colleges</a>
+            <a class="nav-link" href="#">Universities</a>
+            <a class="nav-link" href="#">Programs</a>
+            <a class="nav-link" href="#">News</a>
+            <a class="nav-link" href="#">Notices</a>
+            <a class="nav-link" href="#">Colleges</a>
+        </div>
+        <div class="mobile-social-icons">
+            <a class="text-light mx-3 fs-5"><i class="fa-brands fa-instagram"></i></a>
+            <a class="text-light mx-3 fs-5"><i class="fa-brands fa-linkedin"></i></a>
+            <a class="text-light mx-3 fs-5"><i class="fa-brands fa-facebook"></i></a>
+            <a class="text-light mx-3 fs-5"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile Hamburger Menu -->
+<div class="mobile-hamburger d-lg-none" (click)="toggleMenu()">
+    <i class="mdi mdi-menu"></i>
 </div>
