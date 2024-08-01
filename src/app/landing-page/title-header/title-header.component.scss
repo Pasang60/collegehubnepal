@@ -19,11 +19,6 @@
     width: auto;
 }
 
-.company-name {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-}
 
 .company-name h5 {
     font-size: 30px;
@@ -32,10 +27,6 @@
 }
 
 @media (max-width: 768px) {
-    .logo{
-        width: 100%;
-        justify-content: center !important;
-    }
 
     .company-name{
         display: none;
