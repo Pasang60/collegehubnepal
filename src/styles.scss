@@ -20,7 +20,7 @@ html {
 body {
     font-family: 'Quicksand', sans-serif !important;
     line-height: 1.6;
-    color: var(--text-color);
+    color: var(--text-color) !important;
     background-color: var(--background) !important;
     overflow-x: hidden;
 }
@@ -176,6 +176,3 @@ a:hover {
         overflow-x: hidden;
     }
 }
-
-/* Importing Bootstrap SCSS file. */
-@import 'bootstrap/scss/bootstrap';

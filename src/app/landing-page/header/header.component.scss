@@ -1,3 +1,22 @@
+/* Animation for the circular reveal effect */
+@keyframes circularRevealIn {
+    0% {
+        clip-path: circle(0% at 100% 100%);
+    }
+    100% {
+        clip-path: circle(150% at 50% 50%);
+    }
+}
+
+@keyframes circularRevealOut {
+    0% {
+        clip-path: circle(150% at 50% 50%);
+    }
+    100% {
+        clip-path: circle(0% at 100% 100%);
+    }
+}
+
 .custom-container {
     padding: 0;
 }
@@ -107,22 +126,26 @@
     left: 0;
     width: 100%;
     height: 100%;
-    // background-color: rgba(109, 48, 152, 1);
-    backdrop-filter: blur(5px);
-    background: linear-gradient(to top right,
-            rgba(255, 182, 6, 0.8) 15%,
-            rgba(109, 48, 152, 0.8) 10%,
-            rgba(109, 48, 152, 0.8) 70%,
-            rgba(255, 182, 6, 0.8) 70%);
+    backdrop-filter: blur(10px);
+    background-color: rgba(109, 48, 152, 0.8);
+    background-size: cover;
+    background-position: center;
     z-index: 1000;
     display: none;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     transition: all 0.3s ease;
+    clip-path: circle(0% at 100% 100%);
 }
 
 .mobile-menu-overlay.show {
+    display: flex;
+    animation: circularRevealIn 0.5s forwards;
+}
+
+.mobile-menu-overlay.hide {
+    animation: circularRevealOut 0.5s forwards;
     display: flex;
 }
 
@@ -138,9 +161,9 @@
 
 .close-menu {
     position: absolute;
-    top: 20px;
-    right: 20px;
-    font-size: 24px;
+    bottom: 5%;
+    right: 30px;
+    font-size: 40px !important;
     color: #fff !important;
     cursor: pointer;
 }
@@ -153,8 +176,8 @@
 }
 
 .mobile-nav-links .nav-link {
-    color: #fff;
-    font-size: 18px;
+    color: #fff !important;
+    font-size: 18px !important;
     margin: 10px 0;
     text-decoration: none;
 }
@@ -169,16 +192,55 @@
     bottom: 5%;
     right: 20px;
     background-color: var(--secondary-color);
-    color: #fff;
-    width: 40px;
-    height: 40px;
+    width: 50px;
+    height: 50px;
     border-radius: 50%;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 24px;
     cursor: pointer;
     z-index: 999;
+    transition: all 0.3s ease;
+
+    .menu {
+        position: absolute;
+        width: 25px;
+        height: 3px;
+        border-radius: 2px;
+        background-color: #fff;
+        transition: all 0.3s ease;
+
+        &::before,
+        &::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 3px;
+            border-radius: 2px;
+            background-color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        &::before {
+            transform: translateY(-10px);
+        }
+
+        &::after {
+            transform: translateY(10px);
+        }
+    }
+
+    &.open .menu {
+        background-color: transparent;
+
+        &::before {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        &::after {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+    }
 }
 
 @media (max-width: 768px) {
@@ -186,9 +248,7 @@
         justify-content: flex-end;
     }
 
-    .mobile-nav-links {
-        a {
-            color: #ede7f8 !important;
-        }
+    .mobile-nav-links a {
+        color: #ede7f8 !important;
     }
 }
