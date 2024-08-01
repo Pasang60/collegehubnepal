@@ -1,0 +1,47 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+import { LandingPageRoutingModule } from './landing-page-routing.module';
+import { BaseComponent } from './base/base.component';
+import { HeaderAdComponent } from './header-ad/header-ad.component';
+import { FeaturedCollegeComponent } from './featured-college/featured-college.component';
+import { CoursesAndCollegesComponent } from './courses-and-colleges/courses-and-colleges.component';
+import { CollegeByProgramComponent } from './college-by-program/college-by-program.component';
+import { FooterAdComponent } from './footer-ad/footer-ad.component';
+import { FooterComponent } from './footer/footer.component';
+import { SideAdComponent } from './side-ad/side-ad.component';
+import { AdBoxesComponent } from './ad-boxes/ad-boxes.component';
+import { HeaderComponent } from './header/header.component';
+import { TitleHeaderComponent } from './title-header/title-header.component';
+import { FormsModule } from '@angular/forms';
+import { SearchBarComponent } from './search-bar/search-bar.component';
+import { NewsAndNoticesComponent } from './news-and-notices/news-and-notices.component';
+import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
+import { CarouselModule } from 'ngx-owl-carousel-o';
+
+
+@NgModule({
+  declarations: [
+    BaseComponent,
+    HeaderAdComponent,
+    FeaturedCollegeComponent,
+    CoursesAndCollegesComponent,
+    CollegeByProgramComponent,
+    FooterAdComponent,
+    FooterComponent,
+    SideAdComponent,
+    AdBoxesComponent,
+    HeaderComponent,
+    TitleHeaderComponent,
+    SearchBarComponent,
+    NewsAndNoticesComponent
+  ],
+  imports: [
+    CommonModule,
+    FormsModule,
+    LandingPageRoutingModule,
+    NgbTooltipModule,
+    CarouselModule
+  ]
+})
+export class LandingPageModule { }

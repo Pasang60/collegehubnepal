@@ -1,0 +1,157 @@
+// $primary: #f7b633;
+
+.logo {
+    width: 150px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+a {
+    transition: .3s all ease;
+    text-decoration: none;
+
+    &:hover {
+        color: var(--secondary-color) !important;
+    }
+}
+
+h6 {
+    color: var(--secondary-color) !important;
+}
+
+.ftco-footer-social {
+    li {
+        list-style: none;
+        margin: 0 10px 0 0;
+        display: inline-block;
+
+        a {
+            height: 40px;
+            width: 40px;
+            display: block;
+            border-radius: 50%;
+            position: relative;
+
+            i {
+                position: absolute;
+                font-size: 24px;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+
+            &:hover {
+                color: #fff;
+            }
+        }
+    }
+}
+
+
+.form-control {
+
+    &:focus,
+    &:active {
+        outline: none !important;
+        box-shadow: none;
+    }
+}
+
+textarea.form-control {
+    height: inherit !important;
+}
+
+
+footer {
+    padding: 3em 0;
+}
+
+
+.footer-04 {
+    // background: rgba(134, 74, 249, 0.1);
+    background: var(--primary-color);
+    padding-bottom: 0;
+
+    .footer-heading {
+        margin-bottom: 20px;
+        font-weight: 500;
+
+        
+    }
+
+    .list-unstyled{
+        a{
+
+            &:hover{
+                color: var(--secondary-color) !important;
+            }
+        }
+    }
+
+    .ftco-footer-social li a {
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        // color: rgb(33, 37, 41) !important;
+        color: #fff !important;
+
+        &:hover {
+            background-color: var(--secondary-color) !important;
+        }
+    }
+
+    .subscribe-form {
+        .form-group {
+            position: relative;
+            margin-bottom: 0;
+
+            input {
+                background: rgba(0, 0, 0, .06) !important;
+                border: none !important;
+                border-radius: 4px 0 0 4px;
+                outline: none !important;
+                color: rgba(0, 0, 0, .5) !important;
+                font-size: 16px;
+            }
+
+            input::placeholder {
+                color: rgba(255, 255, 255, 1) !important;
+            }
+
+            .submit {
+                color: #fff !important;
+                display: block;
+                width: 52px;
+                height: 52px;
+                font-size: 16px;
+                background: var(--secondary-color) !important;
+                border: none;
+                border-radius: 0 4px 4px 0;
+            }
+        }
+    }
+
+    .copyright {
+        color: #fff !important;
+        
+        a {
+            color: var(--secondary-color) !important;
+        }
+    }
+}
+.contact-details{
+    i{
+        width: 30px;
+        color: var(--secondary-color);
+    }
+}
+
+@media (max-width: 768px) {
+
+    .footer-heading {
+        margin: 20px 0 10px !important;
+    }
+
+    .quick-links{
+        justify-content: start !important;
+    }
+}

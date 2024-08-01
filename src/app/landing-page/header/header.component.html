@@ -1,0 +1,64 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-info p-3 d-none d-lg-block">
+    <div class="container-fluid d-flex">
+        <div class="dummy-space"></div>
+        <div class="search-container mx-auto d-none d-lg-flex">
+            <div class="input-group">
+                <input type="text" class="search-input" placeholder="Search colleges, courses, etc..." [(ngModel)]="searchTerm">
+                <button class="search-button" (click)="search()">
+                    <i class="fa-solid fa-search custom-primary-color"></i>
+                </button>
+            </div>
+            <button *ngIf="searchTerm" class="clear-button" (click)="clearSearch()">
+                <i class="mdi mdi-close"></i>
+            </button>
+        </div>
+        <div class="social-icons d-none d-lg-flex">
+            <a placement="top" ngbTooltip="Facebook" class="text-light mx-3 fs-5"><i class="fa-brands fa-square-facebook"></i></a>
+            <a placement="top" ngbTooltip="Instagram" class="text-light mx-3 fs-5"><i class="fa-brands fa-instagram"></i></a>
+            <a placement="top" ngbTooltip="Linkedin" class="text-light mx-3 fs-5"><i class="fa-brands fa-linkedin"></i></a>
+            <a placement="top" ngbTooltip="Youtube" class="text-light ms-3 fs-5"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+    </div>
+</nav>
+<nav class="navbar navbar-expand-lg navbar-dark d-none d-lg-block py-0">
+    <div class="second-navbar py-2">
+        <div class="custom-container d-flex justify-content-center">
+            <div class="navbar-nav">
+                <a class="nav-link mx-4 active" href="#">Home</a>
+                <a class="nav-link mx-4" href="#">Popular Colleges</a>
+                <a class="nav-link mx-4" href="#">Universities</a>
+                <a class="nav-link mx-4" href="#">Programs</a>
+                <a class="nav-link mx-4" href="#">News</a>
+                <a class="nav-link mx-4" href="#">Notices</a>
+                <a class="nav-link mx-4" href="#">Colleges</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Mobile Menu Overlay -->
+<div class="mobile-menu-overlay" [ngClass]="{'show': isMenuOpen}">
+    <div class="mobile-menu-content">
+        <a (click)="toggleMenu()" class="close-menu"><i class="mdi mdi-close"></i></a>
+        <div class="mobile-nav-links">
+            <a class="nav-link">Home</a>
+            <a class="nav-link">Popular Colleges</a>
+            <a class="nav-link">Universities</a>
+            <a class="nav-link">Programs</a>
+            <a class="nav-link">News</a>
+            <a class="nav-link">Notices</a>
+            <a class="nav-link">Colleges</a>
+        </div>
+        <div class="mobile-social-icons">
+            <a class="text-light mx-3 fs-2"><i class="fa-brands fa-square-facebook"></i></a>
+            <a class="text-light mx-3 fs-2"><i class="fa-brands fa-instagram"></i></a>
+            <a class="text-light mx-3 fs-2"><i class="fa-brands fa-linkedin"></i></a>
+            <a class="text-light mx-3 fs-2"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile Hamburger Menu -->
+<div class="mobile-hamburger d-lg-none" (click)="toggleMenu()">
+    <div class="menu"></div>
+</div>
