@@ -1,0 +1,40 @@
+{
+    "universities": [
+        {
+            "id": 1,
+            "logo": "https://via.placeholder.com/100",
+            "name": "Tribhuvan University",
+            "country": "Nepal",
+            "numColleges": 465,
+            "numPrograms": 145,
+            "description": "Tribhuvan University is the foremost governmental institution to promote high-level learning in Nepal which was established in 1959. TU has been broadcasted as the Centre University by the Government of Nepal on January 8, 2013, and also sponsored Tribhuvan University which has been registered as a non-profit self-governing association. TU presents more than 4400 courses and has more about 600 colleges that are under the affiliation of this university. The faculties offered by TU are Faculty of humanities and social science, Faculty of management, Faculty of education, and Faculty of Law."
+        },
+        {
+            "id": 2,
+            "logo": "https://via.placeholder.com/100",
+            "name": "Kathmandu University",
+            "country": "Nepal",
+            "numColleges": 24,
+            "numPrograms": 71,
+            "description": "Kathmandu University is an organization managed privately for high-level education in Nepal and was established in November 1991. Kathmandu University provides courses through six schools and they are School of Arts and Humanities, School of Education, School of Social sciences, School of Engineering, School of Management, School of Medical Sciences and School of Science. Kathmandu University is a non-governmental or self-governing organization that devotes to sustain a leading degree of excellence and also assist individuals to flourish in the areas of professional through standard enlightenments."
+        },
+        {
+            "id": 3,
+            "logo": "https://via.placeholder.com/100",
+            "name": "Pokhara University",
+            "country": "Nepal",
+            "numColleges": 62,
+            "numPrograms": 47,
+            "description": "Pokhara University was established in 1997 but the idea of this university was formulated in 1986 as a part of the governments policy to achieve and develop high-level education better. The educational scheme of Pokhara University started as conducted by the Governments act since 1996. The government of Nepal endows Pokhara University to some extent and some of the earnings are accumulated from their students and affiliated colleges. The faculties provided by Pokhara University are Faculty of Sciences and Technology, Faculty of Management Studies, Faculty of Social Sciences and Humanities."
+        },
+        {
+            "id": 4,
+            "logo": "https://via.placeholder.com/100",
+            "name": "Purbanchal University",
+            "country": "Nepal",
+            "numColleges": 107,
+            "numPrograms": 71,
+            "description": "Purbanchal University was established in 1993 and has been forming an intellectual image with remarkable objectives as assisted by the Government of Nepal to establish better excellence in educational areas in Eastern Development of Nepal. There are more about 128 colleges that are under the affiliation of Purbanchal University including consistent campuses and provide various programs under different graduate and masters faculties running by University heads that are highly reputed. The programs offered by this university are Faculty of Science and Technology, Faculty of Management, Faculty of Arts, Faculty of Education, Faculty of Medical & Allied Science, Faculty of Law and also has initiated Distance learning approaches under a different program."
+        }
+    ]
+}

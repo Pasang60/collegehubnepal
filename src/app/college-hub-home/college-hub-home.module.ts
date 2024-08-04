@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
-import { LandingPageRoutingModule } from './landing-page-routing.module';
+import { CollegeHubHomeRoutingModule} from './college-hub-home-routing.module';
 import { BaseComponent } from './base/base.component';
 import { HeaderAdComponent } from './header-ad/header-ad.component';
 import { FeaturedCollegeComponent } from './featured-college/featured-college.component';
@@ -18,6 +17,8 @@ import { SearchBarComponent } from './search-bar/search-bar.component';
 import { NewsAndNoticesComponent } from './news-and-notices/news-and-notices.component';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { CarouselModule } from 'ngx-owl-carousel-o';
+import { ContactUsComponent } from './contact-us/contact-us.component';
+import { AboutUsComponent } from './about-us/about-us.component';
 
 
 @NgModule({
@@ -34,14 +35,23 @@ import { CarouselModule } from 'ngx-owl-carousel-o';
     HeaderComponent,
     TitleHeaderComponent,
     SearchBarComponent,
-    NewsAndNoticesComponent
+    NewsAndNoticesComponent,
+    ContactUsComponent,
+    AboutUsComponent
   ],
   imports: [
     CommonModule,
     FormsModule,
-    LandingPageRoutingModule,
+    CollegeHubHomeRoutingModule,
     NgbTooltipModule,
     CarouselModule
+  ],
+  exports: [
+    TitleHeaderComponent,
+    HeaderComponent,
+    AdBoxesComponent,
+    SideAdComponent,
+    FooterComponent
   ]
 })
-export class LandingPageModule { }
+export class CollegeHubHomeModule { }

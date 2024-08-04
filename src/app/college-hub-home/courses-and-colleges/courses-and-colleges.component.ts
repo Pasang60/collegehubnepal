@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import * as collegesData from '../../mock-data/colleges.json'
+import * as collegesData from '../../mock-data/courses-and-colleges.json'
 
 @Component({
   selector: 'app-courses-and-colleges',

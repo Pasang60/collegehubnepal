@@ -9,7 +9,15 @@ const routes: Routes = [
   },
   {
     path: '',
-    loadChildren: () => import('./landing-page/landing-page.module').then(m => m.LandingPageModule)
+    loadChildren: () => import('./college-hub-home/college-hub-home.module').then(m => m.CollegeHubHomeModule)
+  },
+  {
+    path: 'colleges',
+    loadChildren: () => import('./colleges/colleges.module').then(m => m.CollegesModule)
+  },
+  {
+    path: 'universities',
+    loadChildren: () => import('./universities/universities.module').then(m => m.UniversitiesModule)
   }
 ];
 

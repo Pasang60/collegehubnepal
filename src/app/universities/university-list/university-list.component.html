@@ -1,0 +1,36 @@
+<div class="wrapper">
+    <div class="row">
+        <div class="col-12">
+            @for(university of universities; track university.id){
+                <div class="card p-3 mb-3">
+                    <div class="row">
+                        <div class="col-12 col-md-2 d-flex align-items-center mb-3 mb-md-0">
+                            <img src="{{ university.logo }}" alt="University Logo" class="university-logo">
+                        </div>
+                        <div class="col-12 col-md-10">
+                            <h6 class="university-name custom-primary-color fw-bold">{{ university.name }}</h6>
+                            <div class="details text-muted my-1">
+                                Country: {{ university.country }} | 
+                                Number of Colleges: {{ university.numColleges }} | 
+                                Number of Programs: {{ university.numPrograms }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="description mt-2">
+                                {{ university.description }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <button class="btn btn-sm primary-button">View {{ university.name }} Programs</button>
+                            <button class="btn btn-sm primary-button-outlined">View {{ university.name }} College(s)</button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
