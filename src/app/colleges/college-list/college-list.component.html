@@ -1,0 +1,26 @@
+<div class="wrapper">
+    <h4 class="custom-primary-color">Colleges in Nepal</h4>
+
+    <div class="colleges">
+        <div class="row g-3">
+            @for(college of collegeList; track college.id){
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 d-flex flex-column">
+                        <img src="{{college.image}}" alt="college image" class="card-img-top">
+                        <div class="card-body mt-auto">
+                            <h6 class="custom-primary-color">{{ college.name }}</h6>
+                            <div class="d-flex gap-2 align-items-center my-2 text-muted">
+                                <i class="fa-solid fa-building-columns"></i>
+                                <small>{{ college.affiliation }}</small>
+                            </div>
+                            <div class="d-flex gap-2 align-items-center my-2 text-muted">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <small>{{ college.location }}</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

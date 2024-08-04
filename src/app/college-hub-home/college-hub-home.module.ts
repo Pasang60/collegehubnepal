@@ -17,6 +17,8 @@ import { SearchBarComponent } from './search-bar/search-bar.component';
 import { NewsAndNoticesComponent } from './news-and-notices/news-and-notices.component';
 import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { CarouselModule } from 'ngx-owl-carousel-o';
+import { ContactUsComponent } from './contact-us/contact-us.component';
+import { AboutUsComponent } from './about-us/about-us.component';
 
 
 @NgModule({
@@ -33,7 +35,9 @@ import { CarouselModule } from 'ngx-owl-carousel-o';
     HeaderComponent,
     TitleHeaderComponent,
     SearchBarComponent,
-    NewsAndNoticesComponent
+    NewsAndNoticesComponent,
+    ContactUsComponent,
+    AboutUsComponent
   ],
   imports: [
     CommonModule,
@@ -41,6 +45,13 @@ import { CarouselModule } from 'ngx-owl-carousel-o';
     CollegeHubHomeRoutingModule,
     NgbTooltipModule,
     CarouselModule
+  ],
+  exports: [
+    TitleHeaderComponent,
+    HeaderComponent,
+    AdBoxesComponent,
+    SideAdComponent,
+    FooterComponent
   ]
 })
 export class CollegeHubHomeModule { }

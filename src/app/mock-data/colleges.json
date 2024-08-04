@@ -1,499 +1,172 @@
 {
-    "courses": [
+    "colleges": [
         {
-            "courseName": "BCA",
-            "colleges": [
-                {
-                    "collegeName": "Divya Gyan College",
-                    "collegeLocation": "Putalisadak"
-                },
-                {
-                    "collegeName": "Thames College",
-                    "collegeLocation": "Old baneshwor"
-                },
-                {
-                    "collegeName": "Padmashree Int'l College",
-                    "collegeLocation": "Tinkune"
-                },
-                {
-                    "collegeName": "Triton Int'l College",
-                    "collegeLocation": "Koteshwor"
-                },
-                {
-                    "collegeName": "DAV College",
-                    "collegeLocation": "Dhobighat"
-                },
-                {
-                    "collegeName": "United College",
-                    "collegeLocation": "Kumaripati"
-                },
-                {
-                    "collegeName": "The Times International College",
-                    "collegeLocation": "Dillibazar"
-                },
-                {
-                    "collegeName": "Kathford College",
-                    "collegeLocation": "Balkumari"
-                },
-                {
-                    "collegeName": "Kathmandu College of Technology",
-                    "collegeLocation": "Lokanthali"
-                },
-                {
-                    "collegeName": "Nepal Mega College",
-                    "collegeLocation": "Babarmahal"
-                },
-                {
-                    "collegeName": "Swastik College",
-                    "collegeLocation": "Madhyapur Thimi"
-                },
-                {
-                    "collegeName": "Chitwan College of Technology",
-                    "collegeLocation": "Asthachowk"
-                }
-            ]
+            "id": 1,
+            "image": "https://via.placeholder.com/300x150",
+            "name": "Texas College of Management and IT",
+            "affiliation": "Tribhuvan University",
+            "location": "Sathal, Kathmandu"
         },
         {
-            "courseName": "BHM",
-            "colleges": [
-                {
-                    "collegeName": "Padmashree Int'l College",
-                    "collegeLocation": "Tinkune"
-                },
-                {
-                    "collegeName": "IST College",
-                    "collegeLocation": "Charkhal"
-                },
-                {
-                    "collegeName": "Mid-Valley College",
-                    "collegeLocation": "Gyaneshwor"
-                },
-                {
-                    "collegeName": "ISMT",
-                    "collegeLocation": "Tinkune"
-                },
-                {
-                    "collegeName": "Shubhashree",
-                    "collegeLocation": "New baneshwor"
-                },
-                {
-                    "collegeName": "Apollo College",
-                    "collegeLocation": "New baneshwor"
-                },
-                {
-                    "collegeName": "Medhavi College",
-                    "collegeLocation": "Shankhamul"
-                },
-                {
-                    "collegeName": "Liberty College",
-                    "collegeLocation": "Anamnagar"
-                },
-                {
-                    "collegeName": "NATHM",
-                    "collegeLocation": "Kalimati"
-                },
-                {
-                    "collegeName": "Gateway College",
-                    "collegeLocation": "Basundhara"
-                }
-            ]
+            "id": 2,
+            "image": "https://via.placeholder.com/300x150",
+            "name": "Thames International College",
+            "affiliation": "Tribhuvan University",
+            "location": "Surya Bikram Gyawali Marg, Old Baneshwor, Kathmandu"
         },
         {
-            "courseName": "BIT",
-            "colleges": [
-                {
-                    "collegeName": "Model Institute of Technology",
-                    "collegeLocation": "Bagbazar"
-                },
-                {
-                    "collegeName": "LBEF Campus",
-                    "collegeLocation": "Maitidevi"
-                },
-                {
-                    "collegeName": "Padmashree Int'l College",
-                    "collegeLocation": "Tinkune"
-                },
-                {
-                    "collegeName": "PCPS College",
-                    "collegeLocation": "Kupondole"
-                },
-                {
-                    "collegeName": "Phoenix College",
-                    "collegeLocation": "Maitidevi"
-                },
-                {
-                    "collegeName": "ISMT College",
-                    "collegeLocation": "Tinkune"
-                },
-                {
-                    "collegeName": "The British College",
-                    "collegeLocation": "Thapathali"
-                },
-                {
-                    "collegeName": "Kantipur City College",
-                    "collegeLocation": "Putalisadak"
-                },
-                {
-                    "collegeName": "KIST",
-                    "collegeLocation": "Kamalpokhari"
-                },
-                {
-                    "collegeName": "HWIC",
-                    "collegeLocation": "Putalisadak"
-                }
-            ]
+            "id": 3,
+            "image": "https://via.placeholder.com/300x150",
+            "name": "King's College",
+            "affiliation": "Westcliff University, CA, USA",
+            "location": "Babar Mahal, Kathmandu"
         },
         {
-            "courseName": "BBA",
-            "colleges": [
-                {
-                    "collegeName": "Thames College",
-                    "collegeLocation": "Old baneshwor"
-                },
-                {
-                    "collegeName": "Ace Inst. of Mgmt.",
-                    "collegeLocation": "New baneshwor"
-                },
-                {
-                    "collegeName": "DAV College",
-                    "collegeLocation": "Dhobighat"
-                },
-                {
-                    "collegeName": "ISMT College",
-                    "collegeLocation": "Tinkune"
-                },
-                {
-                    "collegeName": "Kathford College",
-                    "collegeLocation": "Balkumari"
-                },
-                {
-                    "collegeName": "Presidential Graduate School",
-                    "collegeLocation": "New baneshwor"
-                },
-                {
-                    "collegeName": "Phoenix College",
-                    "collegeLocation": "Maitidevi"
-                },
-                {
-                    "collegeName": "KCMIT",
-                    "collegeLocation": "Old baneshwor"
-                },
-                {
-                    "collegeName": "Shubhashree",
-                    "collegeLocation": "New baneshwor"
-                },
-                {
-                    "collegeName": "Kantipur City College",
-                    "collegeLocation": "Putalisadak"
-                }
-            ]
+            "id": 4,
+            "image": "https://via.placeholder.com/300x150",
+            "name": "NCTTM - IST College",
+            "affiliation": "Tribhuvan University",
+            "location": "Gyaneshwor, Opposite to German Embassy, Kathmandu"
         },
         {
-            "courseName": "BIM",
-            "colleges": [
-                {
-                    "collegeName": "Thames College",
-                    "collegeLocation": "Old baneshwor"
-                },
-                {
-                    "collegeName": "Orchid Int'l College",
-                    "collegeLocation": "Bijayachowk"
-                },
-                {
-                    "collegeName": "Chitwan College of Technology",
-                    "collegeLocation": "Asthachowk"
-                },
-                {
-                    "collegeName": "KCMIT",
-                    "collegeLocation": "Old baneshwor"
-                },
-                {
-                    "collegeName": "St Xaviers",
-                    "collegeLocation": "Maitighar"
-                },
-                {
-                    "collegeName": "NCIT",
-                    "collegeLocation": "Shankhamul"
-                },
-                {
-                    "collegeName": "Prime College",
-                    "collegeLocation": "Khusibu"
-                },
-                {
-                    "collegeName": "CAB College",
-                    "collegeLocation": "Chabahil"
-                },
-                {
-                    "collegeName": "Morgan College",
-                    "collegeLocation": "Basundhara"
-                },
-                {
-                    "collegeName": "ASMT",
-                    "collegeLocation": "Gongabu"
-                }
-            ]
+            "id": 5,
+            "image": "https://via.placeholder.com/300x150",
+            "name": "Padmashree College",
+            "affiliation": "Tribhuvan University",
+            "location": "Tinkune, Kathmandu"
         },
         {
-            "courseName": "BBM",
-            "colleges": [
-                {
-                    "collegeName": "Thames College",
-                    "collegeLocation": "Old baneshwor"
-                },
-                {
-                    "collegeName": "Orchid Int'l College",
-                    "collegeLocation": "Bijayachowk"
-                },
-                {
-                    "collegeName": "The Times International College",
-                    "collegeLocation": "Dillibazar"
-                },
-                {
-                    "collegeName": "Nepal Mega College",
-                    "collegeLocation": "Babarmahal"
-                },
-                {
-                    "collegeName": "United College",
-                    "collegeLocation": "Kumaripati"
-                },
-                {
-                    "collegeName": "Kathford College",
-                    "collegeLocation": "Balkumari"
-                },
-                {
-                    "collegeName": "DAV College",
-                    "collegeLocation": "Dhobighat"
-                },
-                {
-                    "collegeName": "BernHardt College",
-                    "collegeLocation": "Bafal"
-                },
-                {
-                    "collegeName": "LBEF Campus",
-                    "collegeLocation": "Maitidevi"
-                },
-                {
-                    "collegeName": "Prime College",
-                    "collegeLocation": "Khusibu"
-                }
-            ]
+            "id": 6,
+            "image": "https://via.placeholder.com/300x150",
+            "name": "Nepal College of Information Technology (NCIT)",
+            "affiliation": "Pokhara University",
+            "location": "Balkumari, Lalitpur"
         },
         {
-            "courseName": "BSc CSIT",
-            "colleges": [
-                {
-                    "collegeName": "Kathford College",
-                    "collegeLocation": "Balkumari"
-                },
-                {
-                    "collegeName": "Orchid Int'l College",
-                    "collegeLocation": "Bijayachowk"
-                },
-                {
-                    "collegeName": "Kathmandu College of Technology",
-                    "collegeLocation": "Lokanthali"
-                },
-                {
-                    "collegeName": "Chitwan College of Technology",
-                    "collegeLocation": "Asthachowk"
-                },
-                {
-                    "collegeName": "Swastik College",
-                    "collegeLocation": "Madhyapur Thimi"
-                },
-                {
-                    "collegeName": "St Xaviers",
-                    "collegeLocation": "Maitighar"
-                },
-                {
-                    "collegeName": "BernHardt College",
-                    "collegeLocation": "Bafal"
-                },
-                {
-                    "collegeName": "New Summit",
-                    "collegeLocation": "Old baneshwor"
-                },
-                {
-                    "collegeName": "Patan Campus",
-                    "collegeLocation": "Patandhoka"
-                },
-                {
-                    "collegeName": "Madan Bhandari",
-                    "collegeLocation": "New baneshwor"
-                }
-            ]
+            "id": 7,
+            "image": "https://via.placeholder.com/300x150",
+            "name": "Certified Institute of Accountancy (CIA)",
+            "affiliation": "Tribhuvan University",
+            "location": "Thapathali, Near Norvic Hospital"
         },
         {
-            "courseName": "MBA",
-            "colleges": [
-                {
-                    "collegeName": "DAV College",
-                    "collegeLocation": "Dhobighat"
-                },
-                {
-                    "collegeName": "Ace Inst. of Mgmt.",
-                    "collegeLocation": "New baneshwor"
-                },
-                {
-                    "collegeName": "Orchid Int'l College",
-                    "collegeLocation": "Bijayachowk"
-                },
-                {
-                    "collegeName": "The British College",
-                    "collegeLocation": "Thapathali"
-                },
-                {
-                    "collegeName": "NAMI College",
-                    "collegeLocation": "New baneshwor"
-                },
-                {
-                    "collegeName": "Presidential Graduate School",
-                    "collegeLocation": "New baneshwor"
-                },
-                {
-                    "collegeName": "Apex College",
-                    "collegeLocation": "Old baneshwor"
-                },
-                {
-                    "collegeName": "KUSOM",
-                    "collegeLocation": "Gwarko"
-                },
-                {
-                    "collegeName": "TU School of Management",
-                    "collegeLocation": "Kirtipur"
-                },
-                {
-                    "collegeName": "SAIM College",
-                    "collegeLocation": "Old baneshwor"
-                }
-            ]
+            "id": 8,
+            "image": "https://via.placeholder.com/300x150",
+            "name": "Kathford International College of Engineering and Management",
+            "affiliation": "Tribhuvan University",
+            "location": "Balkumari, Lalitpur"
         },
         {
-            "courseName": "+2 Science",
-            "colleges": [
-                {
-                    "collegeName": "Nepal Mega College",
-                    "collegeLocation": "Babarmahal"
-                },
-                {
-                    "collegeName": "United Academy",
-                    "collegeLocation": "Kumaripati"
-                },
-                {
-                    "collegeName": "DAV",
-                    "collegeLocation": "Jawalakhel"
-                },
-                {
-                    "collegeName": "The Times International College",
-                    "collegeLocation": "Dillibazar"
-                },
-                {
-                    "collegeName": "BernHardt College",
-                    "collegeLocation": "Bafal"
-                },
-                {
-                    "collegeName": "Siddhartha Vanasthali",
-                    "collegeLocation": "Balaju"
-                },
-                {
-                    "collegeName": "Aadim National College",
-                    "collegeLocation": "Chabahil"
-                },
-                {
-                    "collegeName": "KMC",
-                    "collegeLocation": "Bagbazar"
-                },
-                {
-                    "collegeName": "Trinity Int'l College",
-                    "collegeLocation": "Dillibazar"
-                },
-                {
-                    "collegeName": "V.S Niketan College",
-                    "collegeLocation": "Minbhawan"
-                }
-            ]
+            "id": 9,
+            "image": "https://via.placeholder.com/300x150",
+            "name": "Silver Mountain School of Hotel Management",
+            "affiliation": "Queen Margaret University (UK)",
+            "location": "Lainchour, Kathmandu"
         },
         {
-            "courseName": "+2 Management",
-            "colleges": [
-                {
-                    "collegeName": "United Academy",
-                    "collegeLocation": "Kumaripati"
-                },
-                {
-                    "collegeName": "Nepal Mega College",
-                    "collegeLocation": "Babarmahal"
-                },
-                {
-                    "collegeName": "DAV",
-                    "collegeLocation": "Jawalakhel"
-                },
-                {
-                    "collegeName": "The Times International College",
-                    "collegeLocation": "Dillibazar"
-                },
-                {
-                    "collegeName": "KMC",
-                    "collegeLocation": "Bagbazar"
-                },
-                {
-                    "collegeName": "BernHardt College",
-                    "collegeLocation": "Bafal"
-                },
-                {
-                    "collegeName": "Trinity Int'l College",
-                    "collegeLocation": "Dillibazar"
-                },
-                {
-                    "collegeName": "GoldenGate",
-                    "collegeLocation": "Battisputali"
-                },
-                {
-                    "collegeName": "Global College",
-                    "collegeLocation": "Old baneshwor"
-                },
-                {
-                    "collegeName": "Xavier academy",
-                    "collegeLocation": "Lazimpat"
-                }
-            ]
+            "id": 10,
+            "image": "https://via.placeholder.com/300x150",
+            "name": "Janamaitri Multiple Campus",
+            "affiliation": "National Examination Board",
+            "location": "Tribhuvan University, Kuleshwor, Kathmandu"
         },
         {
-            "courseName": "+2 Hotel Management",
-            "colleges": [
-                {
-                    "collegeName": "IST College",
-                    "collegeLocation": "Charkhal"
-                },
-                {
-                    "collegeName": "Aadim National College",
-                    "collegeLocation": "Chabahil"
-                },
-                {
-                    "collegeName": "DAV",
-                    "collegeLocation": "Jawalakhel"
-                },
-                {
-                    "collegeName": "United Academy",
-                    "collegeLocation": "Kumaripati"
-                },
-                {
-                    "collegeName": "Capital College",
-                    "collegeLocation": "Ratananagar"
-                },
-                {
-                    "collegeName": "Butwal Public",
-                    "collegeLocation": "Yogikuti"
-                },
-                {
-                    "collegeName": "ACHS",
-                    "collegeLocation": "Ekantakuna"
-                },
-                {
-                    "collegeName": "Lumbini Adarsh Degree College",
-                    "collegeLocation": "Kawasoti"
-                }
-            ]
+            "id": 11,
+            "image": "https://via.placeholder.com/300x150",
+            "name": "Global College of Management",
+            "affiliation": "National Examination Board",
+            "location": "Mid-Baneshwor, Kathmandu"
+        },
+        {
+            "id": 12,
+            "image": "https://via.placeholder.com/300x150",
+            "name": "Shubhashree College of Management",
+            "affiliation": "Pokhara University",
+            "location": "Near Baneshwor Chowk, Opposite to Eyeplex"
+        },
+        {
+            "id": 13,
+            "image": "https://via.placeholder.com/300x150",
+            "name": "SAIM College",
+            "affiliation": "Pokhara University",
+            "location": "Old Baneshwor Chowk, Kathmandu"
+        },
+        {
+            "id": 14,
+            "image": "https://via.placeholder.com/300x150",
+            "name": "NAMI College",
+            "affiliation": "National Examination Board",
+            "location": "Cambridge IGCSE A Level, University of Northampton, UK"
+        },
+        {
+            "id": 15,
+            "image": "https://via.placeholder.com/300x150",
+            "name": "Public Youth Campus",
+            "affiliation": "Tribhuvan University",
+            "location": "Dhobichaur, Kathmandu"
+        },
+        {
+            "id": 16,
+            "image": "https://via.placeholder.com/300x150",
+            "name": "Kathmandu Don Bosco College",
+            "affiliation": "Tribhuvan University",
+            "location": "Lalitpur (Near to Hotel Radisson)"
+        },
+        {
+            "id": 17,
+            "image": "https://via.placeholder.com/300x150",
+            "name": "People's Campus",
+            "affiliation": "National Examination Board",
+            "location": "Paknajol, Kathmandu"
+        },
+        {
+            "id": 18,
+            "image": "https://via.placeholder.com/300x150",
+            "name": "KIST College & SS",
+            "affiliation": "National Examination Board",
+            "location": "Kamalpokhari, Kathmandu"
+        },
+        {
+            "id": 19,
+            "image": "https://via.placeholder.com/300x150",
+            "name": "Ace Institute of Management",
+            "affiliation": "Pokhara University",
+            "location": "New Baneshwor, Kathmandu"
+        },
+        {
+            "id": 20,
+            "image": "https://via.placeholder.com/300x150",
+            "name": "Nepal Mega College",
+            "affiliation": "National Examination Board",
+            "location": "Babarmahal, Kathmandu"
+        },
+        {
+            "id": 21,
+            "image": "https://via.placeholder.com/300x150",
+            "name": "Kantipur College of Management and Information Technology",
+            "affiliation": "Tribhuvan University",
+            "location": "Mid Baneshwor, Kathmandu"
+        },
+        {
+            "id": 22,
+            "image": "https://via.placeholder.com/300x150",
+            "name": "Prime College",
+            "affiliation": "Tribhuvan University",
+            "location": "Naya Bazar, Khusibu, Kathmandu"
+        },
+        {
+            "id": 23,
+            "image": "https://via.placeholder.com/300x150",
+            "name": "Tribhuvan University School of Management (SOMTU)",
+            "affiliation": "Tribhuvan University",
+            "location": "Kirtipur, Kathmandu"
+        },
+        {
+            "id": 24,
+            "image": "https://via.placeholder.com/300x150",
+            "name": "The British College",
+            "affiliation": "ACCA, University of the West of England, UK",
+            "location": "Trade Tower, Thapathali, Kathmandu"
         }
     ]
 }

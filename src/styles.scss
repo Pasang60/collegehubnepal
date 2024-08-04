@@ -82,6 +82,13 @@ a:hover {
     color: var(--secondary-color);
 }
 
+button:active,
+button:focus,
+input:active,
+input:focus {
+    box-shadow: none !important;
+}
+
 .custom-container {
     width: 100%;
     max-width: 1340px;
@@ -125,13 +132,13 @@ a:hover {
 }
 
 .primary-button-outlined {
-    background-color: transparent;
-    color: var(--primary-color);
-    border: 1px solid var(--primary-color);
+    background-color: transparent !important;
+    color: var(--primary-color) !important;
+    border: 1px solid var(--primary-color) !important;
 
     &:hover {
-        background-color: var(--primary-color);
-        color: white;
+        background-color: var(--primary-color) !important;
+        color: white !important;
     }
 }
 
