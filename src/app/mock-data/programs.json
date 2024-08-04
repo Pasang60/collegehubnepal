@@ -1,0 +1,49 @@
+{
+    "programs": [
+        {
+            "name": "Ten Plus Two (+2) Science",
+            "institution": "National Examinations Board",
+            "duration": "2 years"
+        },
+        {
+            "name": "Ten Plus Two (+2) Management",
+            "institution": "National Examinations Board",
+            "duration": "2 years"
+        },
+        {
+            "name": "GCE A Level Non-Science (A Level Non-Science)",
+            "institution": "Cambridge GCE A Levels",
+            "duration": "2 years"
+        },
+        {
+            "name": "GCE A Level Science (A Level Science)",
+            "institution": "Cambridge GCE A Levels",
+            "duration": "2 years"
+        },
+        {
+            "name": "Bachelor of Computer Application (BCA)",
+            "institution": "Tribhuvan University",
+            "duration": "4 years"
+        },
+        {
+            "name": "Ten Plus Two (+2) Humanities",
+            "institution": "National Examinations Board",
+            "duration": "2 years"
+        },
+        {
+            "name": "Bachelor in Business Studies (BBS)",
+            "institution": "Tribhuvan University",
+            "duration": "4 years"
+        },
+        {
+            "name": "Ten Plus Two (+2) Law",
+            "institution": "National Examinations Board",
+            "duration": "2 years"
+        },
+        {
+            "name": "Master of Business Studies (MBS)",
+            "institution": "Tribhuvan University",
+            "duration": "2 years"
+        }
+    ]
+}

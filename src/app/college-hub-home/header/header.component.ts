@@ -1,16 +1,25 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss']
 })
-export class HeaderComponent {
+export class HeaderComponent implements OnInit {
   searchTerm: string = '';
   isMenuOpen: boolean = false;
+  currentRoute: any;
+
+  constructor(
+    private activatedRoute: ActivatedRoute
+  ) { }
+
+  ngOnInit(): void {
+    this.currentRoute = window.location.pathname;    
+  }
 
   search() {
-    // Implement your search logic here
   }
 
   clearSearch() {
@@ -29,7 +38,7 @@ export class HeaderComponent {
       setTimeout(() => {
         this.isMenuOpen = false;
         overlay.classList.remove('hide');
-      }, 500); // Match the duration of the animation
+      }, 500);
     } else {
       this.isMenuOpen = true;
       overlay.classList.add('show');

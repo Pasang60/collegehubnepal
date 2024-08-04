@@ -113,9 +113,18 @@
     }
 }
 
-.dummy-space,
+.logo,
 .social-icons {
     width: 200px;
+}
+
+.logo img{
+    width: 120px;
+    height: auto;
+}
+
+.no-logo{
+    display: none;
 }
 
 .social-icons {

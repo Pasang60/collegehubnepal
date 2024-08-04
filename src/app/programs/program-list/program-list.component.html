@@ -1,0 +1,25 @@
+<div class="wrapper">
+    <h4 class="custom-primary-color">Programs in Nepal</h4>
+
+    <div class="programs">
+        <div class="row g-3">
+            @for(program of programs; track program){
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card h-100 d-flex flex-column">
+                        <div class="card-body mt-auto">
+                            <h6 class="custom-primary-color">{{ program.name }}</h6>
+                            <div class="d-flex gap-2 align-items-center my-2 text-muted">
+                                <i class="fa-solid fa-building-columns"></i>
+                                <small>{{ program.institution }}</small>
+                            </div>
+                            <div class="d-flex gap-2 align-items-center my-2 text-muted">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <small>{{ program.duration }}</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

@@ -1,6 +1,8 @@
 <nav class="navbar navbar-expand-lg navbar-light bg-info p-3 d-none d-lg-block">
     <div class="container-fluid d-flex">
-        <div class="dummy-space"></div>
+        <div class="logo">
+            <img src="../../../assets/logo/collegeHubLogo.png" [ngClass]="{'no-logo': currentRoute === '/'}" alt="logo here">
+        </div>
         <div class="search-container mx-auto d-none d-lg-flex">
             <div class="input-group">
                 <input type="text" class="search-input" placeholder="Search colleges, courses, etc..."
@@ -32,8 +34,8 @@
                 <a class="nav-link mx-3 active" routerLink="/">Home</a>
                 <a class="nav-link mx-3" routerLink="/colleges">Colleges</a>
                 <a class="nav-link mx-3" routerLink="/universities">Universities</a>
-                <a class="nav-link mx-3">Programs</a>
-                <a class="nav-link mx-3">News & Notices</a>
+                <a class="nav-link mx-3" routerLink="/programs">Programs</a>
+                <a class="nav-link mx-3" routerLink="/news">News & Notices</a>
                 <a class="nav-link mx-3 " routerLink="/about-us">About Us</a>
                 <a class="nav-link mx-3" routerLink="/contact-us">Contact Us</a>
             </div>
@@ -49,8 +51,8 @@
             <a class="nav-link" routerLink="/">Home</a>
             <a class="nav-link" routerLink="/colleges">Colleges</a>
             <a class="nav-link" routerLink="/universities">Universities</a>
-            <a class="nav-link">Programs</a>
-            <a class="nav-link">News & Notices</a>
+            <a class="nav-link" routerLink="/programs">Programs</a>
+            <a class="nav-link" routerLink="/news">News & Notices</a>
             <a class="nav-link" routerLink="/about-us">About Us</a>
             <a class="nav-link" routerLink="/contact-us">Contact Us</a>
         </div>

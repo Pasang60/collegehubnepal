@@ -1,0 +1,18 @@
+<div class="wrapper">
+    <h4 class="custom-primary-color">News</h4>
+
+    <div class="news-container">
+        <div class="news-grid">
+            @for (item of newsItems; track item) {
+            <div class="news-item border rounded">
+                <img [src]="item.imageUrl" alt="{{ item.title }}">
+                <div class="news-content p-4">
+                    <p class="news-date text-muted">{{ item.date }}</p>
+                    <h5 class="custom-primary-color">{{ item.title }}</h5>
+                    <p>{{ item.content }}</p>
+                </div>
+            </div>
+            }
+        </div>
+    </div>
+</div>
