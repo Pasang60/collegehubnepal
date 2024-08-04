@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { CollegeHubHomeRoutingModule} from './landing-page-routing.module';
+import { CollegeHubHomeRoutingModule} from './college-hub-home-routing.module';
 import { BaseComponent } from './base/base.component';
 import { HeaderAdComponent } from './header-ad/header-ad.component';
 import { FeaturedCollegeComponent } from './featured-college/featured-college.component';
