@@ -19,6 +19,7 @@ import { NgbTooltipModule } from '@ng-bootstrap/ng-bootstrap';
 import { CarouselModule } from 'ngx-owl-carousel-o';
 import { ContactUsComponent } from './contact-us/contact-us.component';
 import { AboutUsComponent } from './about-us/about-us.component';
+import { SyncScrollDirective } from './directives/sync-scroll.directive';
 
 
 @NgModule({
@@ -37,7 +38,8 @@ import { AboutUsComponent } from './about-us/about-us.component';
     SearchBarComponent,
     NewsAndNoticesComponent,
     ContactUsComponent,
-    AboutUsComponent
+    AboutUsComponent,
+    SyncScrollDirective
   ],
   imports: [
     CommonModule,
@@ -51,7 +53,7 @@ import { AboutUsComponent } from './about-us/about-us.component';
     HeaderComponent,
     AdBoxesComponent,
     SideAdComponent,
-    FooterComponent
+    FooterComponent,
   ]
 })
 export class CollegeHubHomeModule { }

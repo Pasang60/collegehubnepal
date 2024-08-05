@@ -6,7 +6,7 @@
         <div class="search-container mx-auto d-none d-lg-flex">
             <div class="input-group">
                 <input type="text" class="search-input" placeholder="Search colleges, courses, etc..."
-                    [(ngModel)]="searchTerm">
+                [(ngModel)]="searchTerm" (input)="onSearch()">
                 <button class="search-button" (click)="search()">
                     <i class="fa-solid fa-search custom-primary-color"></i>
                 </button>

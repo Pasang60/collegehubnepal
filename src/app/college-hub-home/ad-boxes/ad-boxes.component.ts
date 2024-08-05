@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { adBox } from '../../mock-data/ad-box.json';
 
 @Component({
   selector: 'app-ad-boxes',
@@ -6,5 +7,5 @@ import { Component } from '@angular/core';
   styleUrl: './ad-boxes.component.scss'
 })
 export class AdBoxesComponent {
-
+  adBoxData = adBox;
 }
