@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { courses } from '../../mock-data/courses-and-colleges.json'
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-courses-and-colleges',
@@ -11,9 +12,14 @@ export class CoursesAndCollegesComponent implements OnInit {
 
 
   constructor(
+    private router: Router
   ) { }
 
   ngOnInit(): void {
     
+  }
+
+  viewCollegeDetails(slug: string){
+    this.router.navigate([`/college/${slug}`]);
   }
 }

@@ -13,7 +13,7 @@
                             @for(college of course.colleges; track college.collegeId){
                             <li>
                                 <div>
-                                    <a href="{{college.collegeLink}}" target="_blank">{{ college.collegeName }}</a>
+                                    <a (click)="viewCollegeDetails(college.slug)">{{ college.collegeName }}</a>
                                     <span>, </span>
                                     <span class="text-muted">{{ college.collegeLocation }}</span>
                                 </div>

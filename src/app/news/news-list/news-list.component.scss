@@ -1,3 +1,57 @@
+.banner-card {
+    height: 200px !important;
+    border: none;
+    border-radius: 0 !important;
+
+    .card-img {
+        border-radius: 0;
+    }
+
+    .card-img-overlay {
+        border: none;
+        border-radius: 0 !important;
+
+        .card-title {
+            font-size: 2rem !important;
+            font-weight: 700;
+        }
+
+        .vertical-line {
+            height: 70px;
+            width: 5px;
+            background-color: var(--secondary-color);
+        }
+    }
+}
+
+.card-img,
+.card-img-overlay {
+    height: 100%;
+    object-fit: cover;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+
+
+.custom-container {
+    position: relative;
+}
+
+.left-column {
+    flex: 1;
+}
+
+.right-column-wrapper {
+    position: relative;
+}
+
+.right-column {
+    position: sticky;
+    top: -45%;
+    overflow-y: auto;
+}
+
+
 .news-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -6,6 +60,9 @@
 
 .news-item {
     overflow: hidden;
+    img, .news-title{
+        cursor: pointer;
+    }
 }
 
 .news-item img {

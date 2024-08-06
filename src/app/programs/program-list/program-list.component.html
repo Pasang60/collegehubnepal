@@ -1,25 +1,54 @@
-<div class="wrapper">
-    <h4 class="custom-primary-color">Programs in Nepal</h4>
+<div class="contents">
+    <div class="banner">
+        <div class="card banner-card">
+            <img src="../../../assets/images/about.jpg" class="card-img" alt="banner">
+            <div class="card-img-overlay d-flex align-items-center">
+                <div class="container d-flex align-items-center gap-3">
+                    <div class="vertical-line"></div>
+                    <h5 class="card-title text-light mb-0">Programs</h5>
+                </div>
+            </div>
+        </div>
+    </div>
 
-    <div class="programs">
-        <div class="row g-3">
-            @for(program of programs; track program){
-                <div class="col-12 col-md-6 col-lg-4">
-                    <div class="card h-100 d-flex flex-column">
-                        <div class="card-body mt-auto">
-                            <h6 class="custom-primary-color">{{ program.name }}</h6>
-                            <div class="d-flex gap-2 align-items-center my-2 text-muted">
-                                <i class="fa-solid fa-building-columns"></i>
-                                <small>{{ program.institution }}</small>
-                            </div>
-                            <div class="d-flex gap-2 align-items-center my-2 text-muted">
-                                <i class="fa-solid fa-location-dot"></i>
-                                <small>{{ program.duration }}</small>
-                            </div>
+    <div class="custom-container">
+        <div class="row d-flex columns-container mt-4">
+            <div class="col-md-9 left-column" id="left-column">
+
+                <!-- DYNAMIC CONTENT OF EVERY NEW PAGE -->
+                <div class="wrapper">
+                
+                    <div class="programs">
+                        <div class="row g-3">
+                            @for(program of programsData; track program){
+                                <div class="col-12 col-md-6 col-lg-4">
+                                    <div class="card h-100 d-flex flex-column">
+                                        <div class="card-body mt-auto">
+                                            <p class="custom-primary-color fw-bold program-title" (click)="viewProgramDetails(program.slug)">{{ program.title }}</p>
+                                            <div class="d-flex gap-2 align-items-center my-2 text-muted">
+                                                <i class="fa-solid fa-building-columns"></i>
+                                                <small>{{ program.affiliation.title }}</small>
+                                            </div>
+                                            <div class="d-flex gap-2 align-items-center my-2 text-muted">
+                                                <i class="fa-solid fa-location-dot"></i>
+                                                <small>{{ program.duration }}</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
                         </div>
                     </div>
                 </div>
-            }
+                
+            </div>
+
+            <div class="col-md-3 right-column-wrapper" id="right-column-wrapper">
+                <div class="right-column" id="right-column">
+                    <app-side-ad></app-side-ad>
+                </div>
+            </div>
         </div>
     </div>
+
 </div>

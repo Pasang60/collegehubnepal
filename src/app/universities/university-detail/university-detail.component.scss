@@ -1,0 +1,54 @@
+header {
+    background-color: var(--section-bg);
+}
+
+
+.logo {
+    max-width: 180px;
+    max-height: 180px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    position: absolute;
+    margin-top: -85px;
+    margin-left: 20px;
+    background: #fff;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.card {
+    border: none;
+    background-color: var(--section-bg);
+}
+
+.card small {
+    font-size: 14px !important;
+}
+
+.card i {
+    color: var(--primary-color);
+}
+
+.card-admission {
+    border: 1px solid #ddd;
+    background-color: transparent;
+}
+
+.college-desc p {
+    text-align: justify;
+    line-height: 2;
+}
+
+@media (max-width: 768px) {
+    .logo {
+        margin-top: 0 !important;
+        margin-left: 0 !important;
+        max-width: 50px !important;
+        max-height: 50px !important;
+    }
+}
