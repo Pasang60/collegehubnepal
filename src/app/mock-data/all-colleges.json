@@ -1,0 +1,448 @@
+{
+    "colleges": [
+        {
+            "title": "Texas College of Management and IT",
+            "slug": "texas-international-college-management-and-it",
+            "cover_image": "https://media.edusanjal.com/__sized__/cover_photo/TCMIT-Banner1-crop-c0-5__0-5-302x128-70.jpg",
+            "secondary_cover_image": null,
+            "full_address": "Siphal, Kathmandu",
+            "affiliations": [
+                {
+                    "title": "Lincoln University College",
+                    "slug": "lincoln-university",
+                    "org_type_lower": "university",
+                    "short_name": "lincoln"
+                }
+            ]
+        },
+        {
+            "title": "Thames International College",
+            "slug": "thames-international-college",
+            "cover_image": "https://media.edusanjal.com/__sized__/cover_photo/thames-cover-crop-c0-5__0-5-302x128-70.jpg",
+            "secondary_cover_image": null,
+            "full_address": "Surya Bikram Gyawali Marg, Old Baneshwor, Kathmandu",
+            "affiliations": [
+                {
+                    "title": "Tribhuvan University",
+                    "slug": "tribhuvan-university",
+                    "org_type_lower": "university",
+                    "short_name": null
+                }
+            ]
+        },
+        {
+            "title": "King's College",
+            "slug": "kings-college",
+            "cover_image": "https://media.edusanjal.com/__sized__/cover_photo/2000x400px-all-courses-edusanjal-crop-c0-5__0-5-302x128.png",
+            "secondary_cover_image": null,
+            "full_address": "Babar Mahal, Kathmandu",
+            "affiliations": [
+                {
+                    "title": "Westcliff University, CA, USA",
+                    "slug": "westcliff-university-ca-usa",
+                    "org_type_lower": "university",
+                    "short_name": "Westcliff"
+                }
+            ]
+        },
+        {
+            "title": "NCTTM - IST College",
+            "slug": "ist-college",
+            "cover_image": "https://media.edusanjal.com/__sized__/cover_photo/ist-cover-page-crop-c0-5__0-5-302x128-70.jpg",
+            "secondary_cover_image": null,
+            "full_address": "Gyaneshwor, Opposite to German Embassy, Kathmandu",
+            "affiliations": [
+                {
+                    "title": "Tribhuvan University",
+                    "slug": "tribhuvan-university",
+                    "org_type_lower": "university",
+                    "short_name": null
+                }
+            ]
+        },
+        {
+            "title": "Padmashree College",
+            "slug": "padmashree-international-college",
+            "cover_image": "https://media.edusanjal.com/__sized__/cover_photo/padmashree-cover_QMMSNXt-crop-c0-5__0-5-302x128-70.jpg",
+            "secondary_cover_image": "https://media.edusanjal.com/__sized__/org_cover/padmashree-cover-crop-c0-5__0-5-302x128-70.jpg",
+            "full_address": "Tinkune, Kathmandu",
+            "affiliations": [
+                {
+                    "title": "Tribhuvan University",
+                    "slug": "tribhuvan-university",
+                    "org_type_lower": "university",
+                    "short_name": null
+                },
+                {
+                    "title": "Nilai University, Malaysia",
+                    "slug": "nilai-university-college-malaysia",
+                    "org_type_lower": "university",
+                    "short_name": null
+                }
+            ]
+        },
+        {
+            "title": "Nepal College of Information Technology (NCIT)",
+            "slug": "nepal-college-information-technology",
+            "cover_image": "https://media.edusanjal.com/__sized__/cover_photo/ncit-cover-crop-c0-5__0-5-302x128-70.jpg",
+            "secondary_cover_image": null,
+            "full_address": "Balkumari, Lalitpur",
+            "affiliations": [
+                {
+                    "title": "Pokhara University",
+                    "slug": "pokhara-university",
+                    "org_type_lower": "university",
+                    "short_name": "PU"
+                }
+            ]
+        },
+        {
+            "title": "Certified College of Accountancy (CCA)",
+            "slug": "cca-school-accountancy",
+            "cover_image": "https://media.edusanjal.com/__sized__/cover_photo/CCA-Cover-Photo-Platinum-18-crop-c0-5__0-5-302x128.png",
+            "secondary_cover_image": null,
+            "full_address": "Thapagaun, New Baneshwor, Kathmandu",
+            "affiliations": [
+                {
+                    "title": "ACCA",
+                    "slug": "acca",
+                    "org_type_lower": "university",
+                    "short_name": null
+                }
+            ]
+        },
+        {
+            "title": "Kathford International College of Engineering and Management",
+            "slug": "kathford-international-college-engineering-and-management",
+            "cover_image": "https://media.edusanjal.com/__sized__/cover_photo/kathford__cover-crop-c0-5__0-5-302x128-70.jpg",
+            "secondary_cover_image": null,
+            "full_address": "Balkumari, Lalitpur",
+            "affiliations": [
+                {
+                    "title": "Tribhuvan University",
+                    "slug": "tribhuvan-university",
+                    "org_type_lower": "university",
+                    "short_name": null
+                }
+            ]
+        },
+        {
+            "title": "Silver Mountain School of Hotel Management",
+            "slug": "silver-mountain-school-hotel-management",
+            "cover_image": "https://media.edusanjal.com/__sized__/cover_photo/silver-mountain-cover5_vPoIqOe-crop-c0-5__0-5-302x128-70.jpg",
+            "secondary_cover_image": null,
+            "full_address": "Lainchaur, Kathmandu",
+            "affiliations": [
+                {
+                    "title": "American Hospitality Academy, USA",
+                    "slug": "american-hospitality-academy-usa",
+                    "org_type_lower": "university",
+                    "short_name": "AHA-USA"
+                },
+                {
+                    "title": "Queen Margaret University (UK)",
+                    "slug": "queen-margaret-university-uk",
+                    "org_type_lower": "university",
+                    "short_name": "QMU-UK"
+                }
+            ]
+        },
+        {
+            "title": "Janamaitri Multiple Campus",
+            "slug": "janamaitri-multiple-campus",
+            "cover_image": "https://media.edusanjal.com/__sized__/cover_photo/jmc-cover35-crop-c0-5__0-5-302x128-70.jpg",
+            "secondary_cover_image": null,
+            "full_address": "Kuleshwor, Kathmandu",
+            "affiliations": [
+                {
+                    "title": "National Examinations Board",
+                    "slug": "neb",
+                    "org_type_lower": "university",
+                    "short_name": "Plus Two"
+                },
+                {
+                    "title": "Tribhuvan University",
+                    "slug": "tribhuvan-university",
+                    "org_type_lower": "university",
+                    "short_name": null
+                }
+            ]
+        },
+        {
+            "title": "Global College of Management",
+            "slug": "global-college-management",
+            "cover_image": "https://media.edusanjal.com/__sized__/cover_photo/edusanjalbanner-crop-c0-5__0-5-302x128-70.jpg",
+            "secondary_cover_image": null,
+            "full_address": "Mid-Baneshwor, Kathmandu",
+            "affiliations": [
+                {
+                    "title": "National Examinations Board",
+                    "slug": "neb",
+                    "org_type_lower": "university",
+                    "short_name": "Plus Two"
+                },
+                {
+                    "title": "Tribhuvan University",
+                    "slug": "tribhuvan-university",
+                    "org_type_lower": "university",
+                    "short_name": null
+                }
+            ]
+        },
+        {
+            "title": "Shubhashree College of Management",
+            "slug": "shubhashree-academic-international-college",
+            "cover_image": "https://media.edusanjal.com/__sized__/cover_photo/Shubhashree-College-cover-crop-c0-5__0-5-302x128-70.jpg",
+            "secondary_cover_image": null,
+            "full_address": "New Baneshwor,(Opposite to Eyeplex Mall), Kathmandu",
+            "affiliations": [
+                {
+                    "title": "Pokhara University",
+                    "slug": "pokhara-university",
+                    "org_type_lower": "university",
+                    "short_name": "PU"
+                }
+            ]
+        },
+        {
+            "title": "SAIM College",
+            "slug": "saim-college",
+            "cover_image": "https://media.edusanjal.com/__sized__/cover_photo/SAIM-College-cover-crop-c0-5__0-5-302x128-70.jpg",
+            "secondary_cover_image": "https://media.edusanjal.com/__sized__/org_cover/Big_Poster_Outside-crop-c0-5__0-5-302x128-70.jpg",
+            "full_address": "Old Baneswor Chowk, Kathmandu",
+            "affiliations": [
+                {
+                    "title": "Pokhara University",
+                    "slug": "pokhara-university",
+                    "org_type_lower": "university",
+                    "short_name": "PU"
+                }
+            ]
+        },
+        {
+            "title": "NAMI College",
+            "slug": "naaya-aayam-multi-disciplinary-institute-nami-college",
+            "cover_image": "https://media.edusanjal.com/__sized__/cover_photo/nami-college_2_7E5D60H-crop-c0-5__0-5-302x128-70.jpg",
+            "secondary_cover_image": null,
+            "full_address": "Gokarneshwor-7, Jorpati, Gokarneshwar, Kathmandu",
+            "affiliations": [
+                {
+                    "title": "National Examinations Board",
+                    "slug": "neb",
+                    "org_type_lower": "university",
+                    "short_name": "Plus Two"
+                },
+                {
+                    "title": "Cambridge GCE A Levels",
+                    "slug": "cambridge-university",
+                    "org_type_lower": "university",
+                    "short_name": "A-Levels"
+                },
+                {
+                    "title": "University of Northampton, UK",
+                    "slug": "university-northampton-uk",
+                    "org_type_lower": "university",
+                    "short_name": null
+                }
+            ]
+        },
+        {
+            "title": "Public Youth Campus",
+            "slug": "public-youth-campus",
+            "cover_image": "https://media.edusanjal.com/__sized__/cover_photo/PYC-COver-crop-c0-5__0-5-302x128-70.jpg",
+            "secondary_cover_image": null,
+            "full_address": "Dhobichaur, Kathmandu",
+            "affiliations": [
+                {
+                    "title": "Tribhuvan University",
+                    "slug": "tribhuvan-university",
+                    "org_type_lower": "university",
+                    "short_name": null
+                }
+            ]
+        },
+        {
+            "title": "Kathmandu Don Bosco College",
+            "slug": "kathmandu-don-bosco-college",
+            "cover_image": "https://media.edusanjal.com/__sized__/cover_photo/kathmandudonbosco_cover-crop-c0-5__0-5-302x128-70.jpg",
+            "secondary_cover_image": null,
+            "full_address": "Lazimpat, (North to Hotel Radisson), Kathmandu",
+            "affiliations": [
+                {
+                    "title": "Purbanchal University",
+                    "slug": "purbanchal-university",
+                    "org_type_lower": "university",
+                    "short_name": null
+                }
+            ]
+        },
+        {
+            "title": "People's Campus",
+            "slug": "peoples-campus",
+            "cover_image": "https://media.edusanjal.com/__sized__/cover_photo/Peoples_Campus_cover2-crop-c0-5__0-5-302x128-70.jpg",
+            "secondary_cover_image": null,
+            "full_address": "Paknajol, Kathmandu",
+            "affiliations": [
+                {
+                    "title": "National Examinations Board",
+                    "slug": "neb",
+                    "org_type_lower": "university",
+                    "short_name": "Plus Two"
+                },
+                {
+                    "title": "Tribhuvan University",
+                    "slug": "tribhuvan-university",
+                    "org_type_lower": "university",
+                    "short_name": null
+                }
+            ]
+        },
+        {
+            "title": "KIST College & SS",
+            "slug": "kist-college",
+            "cover_image": "https://media.edusanjal.com/__sized__/cover_photo/KIST_uHit5nx-crop-c0-5__0-5-302x128-70.jpg",
+            "secondary_cover_image": "https://media.edusanjal.com/__sized__/org_cover/KIST_Secondary_Cover-crop-c0-5__0-5-302x128-70.jpg",
+            "full_address": "Kamalpokhari, Kathmandu",
+            "affiliations": [
+                {
+                    "title": "National Examinations Board",
+                    "slug": "neb",
+                    "org_type_lower": "university",
+                    "short_name": "Plus Two"
+                },
+                {
+                    "title": "Tribhuvan University",
+                    "slug": "tribhuvan-university",
+                    "org_type_lower": "university",
+                    "short_name": null
+                },
+                {
+                    "title": "Purbanchal University",
+                    "slug": "purbanchal-university",
+                    "org_type_lower": "university",
+                    "short_name": null
+                }
+            ]
+        },
+        {
+            "title": "Ace Institute of Management",
+            "slug": "ace-institute-management",
+            "cover_image": "https://media.edusanjal.com/__sized__/cover_photo/ace_institute_banner-crop-c0-5__0-5-302x128-70.jpg",
+            "secondary_cover_image": "https://media.edusanjal.com/__sized__/org_cover/Ace_secondary_cover-crop-c0-5__0-5-302x128-70.jpg",
+            "full_address": "New Baneshwor, Kathmandu",
+            "affiliations": [
+                {
+                    "title": "Pokhara University",
+                    "slug": "pokhara-university",
+                    "org_type_lower": "university",
+                    "short_name": "PU"
+                }
+            ]
+        },
+        {
+            "title": "Nepal Mega College",
+            "slug": "nepal-mega-college",
+            "cover_image": "https://media.edusanjal.com/__sized__/cover_photo/Nepal-Mega-college-crop-c0-5__0-5-302x128-70.jpg",
+            "secondary_cover_image": null,
+            "full_address": "Babarmahal, Kathmandu",
+            "affiliations": [
+                {
+                    "title": "National Examinations Board",
+                    "slug": "neb",
+                    "org_type_lower": "university",
+                    "short_name": "Plus Two"
+                },
+                {
+                    "title": "Tribhuvan University",
+                    "slug": "tribhuvan-university",
+                    "org_type_lower": "university",
+                    "short_name": null
+                }
+            ]
+        },
+        {
+            "title": "Kantipur College of Management and Information Technology",
+            "slug": "kantipur-college-management-and-information-technology",
+            "cover_image": "https://media.edusanjal.com/__sized__/cover_photo/kcmit-cover-crop-c0-5__0-5-302x128-70.jpg",
+            "secondary_cover_image": null,
+            "full_address": "Mid Baneshwor, Kathmandu",
+            "affiliations": [
+                {
+                    "title": "Tribhuvan University",
+                    "slug": "tribhuvan-university",
+                    "org_type_lower": "university",
+                    "short_name": null
+                }
+            ]
+        },
+        {
+            "title": "Prime College",
+            "slug": "prime-college",
+            "cover_image": "https://media.edusanjal.com/__sized__/cover_photo/prime-cover-3-crop-c0-5__0-5-302x128-70.jpg",
+            "secondary_cover_image": null,
+            "full_address": "Naya Bazar, Khusibu, Kathmandu",
+            "affiliations": [
+                {
+                    "title": "Tribhuvan University",
+                    "slug": "tribhuvan-university",
+                    "org_type_lower": "university",
+                    "short_name": null
+                }
+            ]
+        },
+        {
+            "title": "Tribhuvan University School of Management  (SOMTU)",
+            "slug": "tribhuvan-university-school-management",
+            "cover_image": "https://media.edusanjal.com/__sized__/cover_photo/SOMTU-crop-c0-5__0-5-302x128-70.jpg",
+            "secondary_cover_image": null,
+            "full_address": "Kirtipur, Kathmandu",
+            "affiliations": [
+                {
+                    "title": "Tribhuvan University",
+                    "slug": "tribhuvan-university",
+                    "org_type_lower": "university",
+                    "short_name": null
+                }
+            ]
+        },
+        {
+            "title": "The British College",
+            "slug": "british-college",
+            "cover_image": "https://media.edusanjal.com/__sized__/cover_photo/TBC_-_Edusanjal_banner-crop-c0-5__0-5-302x128-70.jpg",
+            "secondary_cover_image": null,
+            "full_address": "Trade Tower, Thapathali, Kathmandu",
+            "affiliations": [
+                {
+                    "title": "ACCA",
+                    "slug": "acca",
+                    "org_type_lower": "university",
+                    "short_name": null
+                },
+                {
+                    "title": "Cambridge GCE A Levels",
+                    "slug": "cambridge-university",
+                    "org_type_lower": "university",
+                    "short_name": "A-Levels"
+                },
+                {
+                    "title": "Leeds Beckett University, UK",
+                    "slug": "leeds-beckett-university-uk",
+                    "org_type_lower": "university",
+                    "short_name": null
+                },
+                {
+                    "title": "University of the West of England, UK",
+                    "slug": "university-of-the-west-of-england-uk",
+                    "org_type_lower": "university",
+                    "short_name": "UWE"
+                },
+                {
+                    "title": "Keele University",
+                    "slug": "keele-university",
+                    "org_type_lower": "university",
+                    "short_name": null
+                }
+            ]
+        }
+    ]
+}

@@ -7,73 +7,73 @@
                     "collegeId": 1,
                     "collegeName": "Divya Gyan College",
                     "collegeLocation": "Putalisadak",
-                    "collegeLink": "http://collegehubnepal.com/divya-gyan-college"
+                    "slug": "divya-gyan-college"
                 },
                 {
                     "collegeId": 2,
                     "collegeName": "Thames College",
                     "collegeLocation": "Old baneshwor",
-                    "collegeLink": "http://collegehubnepal.com/thames-college"
+                    "slug": "thames-college"
                 },
                 {
                     "collegeId": 3,
                     "collegeName": "Padmashree Int'l College",
                     "collegeLocation": "Tinkune",
-                    "collegeLink": "http://collegehubnepal.com/padmashree-international-college"
+                    "slug": "padmashree-international-college"
                 },
                 {
                     "collegeId": 4,
                     "collegeName": "Triton Int'l College",
                     "collegeLocation": "Koteshwor",
-                    "collegeLink": "http://collegehubnepal.com/triton-international-college"
+                    "slug": "triton-international-college"
                 },
                 {
                     "collegeId": 5,
                     "collegeName": "DAV College",
                     "collegeLocation": "Dhobighat",
-                    "collegeLink": "http://collegehubnepal.com/dav-college"
+                    "slug": "dav-college"
                 },
                 {
                     "collegeId": 6,
                     "collegeName": "United College",
                     "collegeLocation": "Kumaripati",
-                    "collegeLink": "http://collegehubnepal.com/united-college"
+                    "slug": "united-college"
                 },
                 {
                     "collegeId": 7,
                     "collegeName": "The Times International College",
                     "collegeLocation": "Dillibazar",
-                    "collegeLink": "http://collegehubnepal.com/the-times-international-college"
+                    "slug": "the-times-international-college"
                 },
                 {
                     "collegeId": 8,
                     "collegeName": "Kathford College",
                     "collegeLocation": "Balkumari",
-                    "collegeLink": "http://collegehubnepal.com/kathford-college"
+                    "slug": "kathford-college"
                 },
                 {
                     "collegeId": 9,
                     "collegeName": "Kathmandu College of Technology",
                     "collegeLocation": "Lokanthali",
-                    "collegeLink": "http://collegehubnepal.com/kathmandu-college-of-technology"
+                    "slug": "kathmandu-college-of-technology"
                 },
                 {
                     "collegeId": 10,
                     "collegeName": "Nepal Mega College",
                     "collegeLocation": "Babarmahal",
-                    "collegeLink": "http://collegehubnepal.com/nepal-mega-college"
+                    "slug": "nepal-mega-college"
                 },
                 {
                     "collegeId": 11,
                     "collegeName": "Swastik College",
                     "collegeLocation": "Madhyapur Thimi",
-                    "collegeLink": "http://collegehubnepal.com/swastik-college"
+                    "slug": "swastik-college"
                 },
                 {
                     "collegeId": 12,
                     "collegeName": "Chitwan College of Technology",
                     "collegeLocation": "Asthachowk",
-                    "collegeLink": "http://collegehubnepal.com/chitwan-college-of-technology"
+                    "slug": "chitwan-college-of-technology"
                 }
             ]
         },
@@ -84,61 +84,61 @@
                     "collegeId": 13,
                     "collegeName": "Padmashree Int'l College",
                     "collegeLocation": "Tinkune",
-                    "collegeLink": "http://collegehubnepal.com/padmashree-international-college"
+                    "slug": "padmashree-international-college"
                 },
                 {
                     "collegeId": 14,
                     "collegeName": "IST College",
                     "collegeLocation": "Charkhal",
-                    "collegeLink": "http://collegehubnepal.com/ist-college"
+                    "slug": "ist-college"
                 },
                 {
                     "collegeId": 15,
                     "collegeName": "Mid-Valley College",
                     "collegeLocation": "Gyaneshwor",
-                    "collegeLink": "http://collegehubnepal.com/mid-valley-college"
+                    "slug": "mid-valley-college"
                 },
                 {
                     "collegeId": 16,
                     "collegeName": "ISMT",
                     "collegeLocation": "Tinkune",
-                    "collegeLink": "http://collegehubnepal.com/ismt"
+                    "slug": "ismt"
                 },
                 {
                     "collegeId": 17,
                     "collegeName": "Shubhashree",
                     "collegeLocation": "New baneshwor",
-                    "collegeLink": "http://collegehubnepal.com/shubhashree"
+                    "slug": "shubhashree"
                 },
                 {
                     "collegeId": 18,
                     "collegeName": "Apollo College",
                     "collegeLocation": "New baneshwor",
-                    "collegeLink": "http://collegehubnepal.com/apollo-college"
+                    "slug": "apollo-college"
                 },
                 {
                     "collegeId": 19,
                     "collegeName": "Medhavi College",
                     "collegeLocation": "Shankhamul",
-                    "collegeLink": "http://collegehubnepal.com/medhavi-college"
+                    "slug": "medhavi-college"
                 },
                 {
                     "collegeId": 20,
                     "collegeName": "Liberty College",
                     "collegeLocation": "Anamnagar",
-                    "collegeLink": "http://collegehubnepal.com/liberty-college"
+                    "slug": "liberty-college"
                 },
                 {
                     "collegeId": 21,
                     "collegeName": "NATHM",
                     "collegeLocation": "Kalimati",
-                    "collegeLink": "http://collegehubnepal.com/nathm"
+                    "slug": "nathm"
                 },
                 {
                     "collegeId": 22,
                     "collegeName": "Gateway College",
                     "collegeLocation": "Basundhara",
-                    "collegeLink": "http://collegehubnepal.com/gateway-college"
+                    "slug": "gateway-college"
                 }
             ]
         },
@@ -149,61 +149,61 @@
                     "collegeId": 23,
                     "collegeName": "Model Institute of Technology",
                     "collegeLocation": "Bagbazar",
-                    "collegeLink": "http://collegehubnepal.com/model-institute-of-technology"
+                    "slug": "model-institute-of-technology"
                 },
                 {
                     "collegeId": 24,
                     "collegeName": "LBEF Campus",
                     "collegeLocation": "Maitidevi",
-                    "collegeLink": "http://collegehubnepal.com/lbef-campus"
+                    "slug": "lbef-campus"
                 },
                 {
                     "collegeId": 25,
                     "collegeName": "Padmashree Int'l College",
                     "collegeLocation": "Tinkune",
-                    "collegeLink": "http://collegehubnepal.com/padmashree-international-college"
+                    "slug": "padmashree-international-college"
                 },
                 {
                     "collegeId": 26,
                     "collegeName": "PCPS College",
                     "collegeLocation": "Kupondole",
-                    "collegeLink": "http://collegehubnepal.com/pcps-college"
+                    "slug": "pcps-college"
                 },
                 {
                     "collegeId": 27,
                     "collegeName": "Phoenix College",
                     "collegeLocation": "Maitidevi",
-                    "collegeLink": "http://collegehubnepal.com/phoenix-college"
+                    "slug": "phoenix-college"
                 },
                 {
                     "collegeId": 28,
                     "collegeName": "ISMT College",
                     "collegeLocation": "Tinkune",
-                    "collegeLink": "http://collegehubnepal.com/ismt-college"
+                    "slug": "ismt-college"
                 },
                 {
                     "collegeId": 29,
                     "collegeName": "The British College",
                     "collegeLocation": "Thapathali",
-                    "collegeLink": "http://collegehubnepal.com/the-british-college"
+                    "slug": "the-british-college"
                 },
                 {
                     "collegeId": 30,
                     "collegeName": "Kantipur City College",
                     "collegeLocation": "Putalisadak",
-                    "collegeLink": "http://collegehubnepal.com/kantipur-city-college"
+                    "slug": "kantipur-city-college"
                 },
                 {
                     "collegeId": 31,
                     "collegeName": "KIST",
                     "collegeLocation": "Kamalpokhari",
-                    "collegeLink": "http://collegehubnepal.com/kist"
+                    "slug": "kist"
                 },
                 {
                     "collegeId": 32,
                     "collegeName": "HWIC",
                     "collegeLocation": "Putalisadak",
-                    "collegeLink": "http://collegehubnepal.com/hwic"
+                    "slug": "hwic"
                 }
             ]
         },
@@ -214,97 +214,121 @@
                     "collegeId": 33,
                     "collegeName": "Thames College",
                     "collegeLocation": "Old baneshwor",
-                    "collegeLink": "http://collegehubnepal.com/thames-college"
+                    "slug": "thames-college"
                 },
                 {
                     "collegeId": 34,
                     "collegeName": "Ace Inst. of Mgmt.",
                     "collegeLocation": "New baneshwor",
-                    "collegeLink": "http://collegehubnepal.com/ace-institute-of-management"
+                    "slug": "ace-institute-of-management"
                 },
                 {
                     "collegeId": 35,
                     "collegeName": "DAV College",
                     "collegeLocation": "Dhobighat",
-                    "collegeLink": "http://collegehubnepal.com/dav-college"
+                    "slug": "dav-college"
                 },
                 {
                     "collegeId": 36,
                     "collegeName": "ISMT College",
                     "collegeLocation": "Tinkune",
-                    "collegeLink": "http://collegehubnepal.com/ismt-college"
+                    "slug": "ismt-college"
                 },
                 {
                     "collegeId": 37,
                     "collegeName": "Kathford College",
                     "collegeLocation": "Balkumari",
-                    "collegeLink": "http://collegehubnepal.com/kathford-college"
+                    "slug": "kathford-college"
                 },
                 {
                     "collegeId": 38,
                     "collegeName": "KCM",
                     "collegeLocation": "Gwarko",
-                    "collegeLink": "http://collegehubnepal.com/kcm"
+                    "slug": "kcm"
                 },
                 {
                     "collegeId": 39,
                     "collegeName": "KUSOM",
                     "collegeLocation": "Balkumari",
-                    "collegeLink": "http://collegehubnepal.com/kusom"
+                    "slug": "kusom"
                 },
                 {
                     "collegeId": 40,
                     "collegeName": "LACM",
                     "collegeLocation": "Pulchowk",
-                    "collegeLink": "http://collegehubnepal.com/lacm"
+                    "slug": "lacm"
                 },
                 {
                     "collegeId": 41,
                     "collegeName": "Prime College",
                     "collegeLocation": "Naya bazaar",
-                    "collegeLink": "http://collegehubnepal.com/prime-college"
+                    "slug": "prime-college"
                 },
                 {
                     "collegeId": 42,
                     "collegeName": "Sagarmatha College",
                     "collegeLocation": "Pulchowk",
-                    "collegeLink": "http://collegehubnepal.com/sagarmatha-college"
+                    "slug": "sagarmatha-college"
                 },
                 {
                     "collegeId": 43,
                     "collegeName": "Trinity College",
                     "collegeLocation": "Dillibazar",
-                    "collegeLink": "http://collegehubnepal.com/trinity-college"
+                    "slug": "trinity-college"
                 },
                 {
                     "collegeId": 44,
                     "collegeName": "Morgan College",
                     "collegeLocation": "Basundhara",
-                    "collegeLink": "http://collegehubnepal.com/morgan-college"
+                    "slug": "morgan-college"
                 },
                 {
                     "collegeId": 45,
-                    "collegeName": "Southwestern College",
-                    "collegeLocation": "Basundhara",
-                    "collegeLink": "http://collegehubnepal.com/southwestern-college"
+                    "collegeName": "The British College",
+                    "collegeLocation": "Thapathali",
+                    "slug": "the-british-college"
                 },
                 {
                     "collegeId": 46,
-                    "collegeName": "Asian School of Mgmt.",
-                    "collegeLocation": "Gongabu",
-                    "collegeLink": "http://collegehubnepal.com/asian-school-of-management"
+                    "collegeName": "Uniglobe College",
+                    "collegeLocation": "New baneshwor",
+                    "slug": "uniglobe-college"
                 },
                 {
                     "collegeId": 47,
-                    "collegeName": "Nova International College",
-                    "collegeLocation": "Maitidevi",
-                    "collegeLink": "http://collegehubnepal.com/nova-international-college"
+                    "collegeName": "Excel Business College",
+                    "collegeLocation": "New baneshwor",
+                    "slug": "excel-business-college"
                 },
                 {
                     "collegeId": 48,
-                    "collegeName": "Nobel College",
-                    "collegeLocation": "Sinamangal",
-                    "collegeLink": "http://collegehubnepal.com/nobel-college"
+                    "collegeName": "NCCS College",
+                    "collegeLocation": "Paknajol",
+                    "slug": "nccs-college"
+                },
+                {
+                    "collegeId": 49,
+                    "collegeName": "NCIT",
+                    "collegeLocation": "Balkumari",
+                    "slug": "ncit"
+                },
+                {
+                    "collegeId": 50,
+                    "collegeName": "Himalayan WhiteHouse Int'l College",
+                    "collegeLocation": "New baneshwor",
+                    "slug": "himalayan-whitehouse-international-college"
+                },
+                {
+                    "collegeId": 51,
+                    "collegeName": "Asian School of Mgmt",
+                    "collegeLocation": "Gongabu",
+                    "slug": "asian-school-of-management"
+                },
+                {
+                    "collegeId": 52,
+                    "collegeName": "Apex College",
+                    "collegeLocation": "Mid-baneshwor",
+                    "slug": "apex-college"
                 }
             ]
         }
