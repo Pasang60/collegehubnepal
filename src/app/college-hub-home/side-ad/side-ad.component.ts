@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { sideAds } from '../../mock-data/side-ads.json';
 
 @Component({
   selector: 'app-side-ad',
@@ -6,5 +7,6 @@ import { Component } from '@angular/core';
   styleUrl: './side-ad.component.scss'
 })
 export class SideAdComponent {
+  sideAdsData = sideAds;
 
 }

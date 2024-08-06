@@ -7,28 +7,9 @@
         <div class="col-md-8">
             <div class="chips-container">
                 <div class="chips">
-                    <a class="chip">B.Sc. CSIT</a>
-                    <a class="chip">BCA</a>
-                    <a class="chip">BHM</a>
-                    <a class="chip">MBBS</a>
-                    <a class="chip">BSW</a>
-                    <a class="chip">BIT</a>
-                    <a class="chip">BBM</a>
-                    <a class="chip">BIM</a>
-                    <a class="chip">MBA</a>
-                    <a class="chip">B.Sc. Nursing</a>
-                    <a class="chip">B.Pharma</a>
-                    <a class="chip">BE Computer</a>
-                    <a class="chip">MBA</a>
-                    <a class="chip">BIM</a>
-                    <a class="chip">MBA</a>
-                    <a class="chip">B.Sc. Nursing</a>
-                    <a class="chip">B.Pharma</a>
-                    <a class="chip">BE Computer</a>
-                    <a class="chip">MBA</a>
-                    <a class="chip">B.Sc. Nursing</a>
-                    <a class="chip">B.Pharma</a>
-                    <a class="chip">B.Sc. Nursing</a>
+                    @for (program of programsData; track program.programId) {
+                    <a class="chip">{{ program.programName }}</a>
+                    }
                 </div>
                 <button class="btn btn-sm primary-button mt-3 d-block mx-auto">View All Courses</button>
             </div>

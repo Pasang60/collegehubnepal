@@ -1,24 +1,36 @@
 <div class="wrapper my-3">
     <div class="row">
-        <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-3">
+        
+        @for(ad of adBoxData; track ad.id){
+            <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-3">
+                <div class="box">
+                    <a href="{{ad.link}}" target="_blank">
+                        <img src="{{ad.image}}" alt="{{ad.altText}}">
+                    </a>
+                </div>
+            </div>
+        }
+
+        <!-- <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-3">
             <div class="box">
-                <img src="assets/images/colleges/bernhardt.jpg" alt="college ad">
+                <a href="">
+                    <img src="assets/images/colleges/westchief.gif" alt="college ad">
+                </a>
             </div>
         </div>
         <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-3">
             <div class="box">
-                <img src="assets/images/colleges/westchief.gif" alt="college ad">
+                <a href="">
+                    <img src="assets/images/colleges/gandaki-university.png" alt="college ad">
+                </a>
             </div>
         </div>
         <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-3">
             <div class="box">
-                <img src="assets/images/colleges/gandaki-university.png" alt="college ad">
+                <a href="">
+                    <img src="assets/images/colleges/kantipur.webp" alt="college ad">
+                </a>
             </div>
-        </div>
-        <div class="col-lg-3 col-md-4 col-sm-6 col-12 mb-3">
-            <div class="box">
-                <img src="assets/images/colleges/kantipur.webp" alt="college ad">
-            </div>
-        </div>
+        </div> -->
     </div>
 </div>

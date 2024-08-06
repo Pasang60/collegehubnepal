@@ -5,20 +5,24 @@
                 <h5 class="text-light text-center m-0">Courses and Colleges</h5>
             </div>
             <div class="row row-cols-1 row-cols-md-3 g-3">
-                <div class="col" *ngFor="let course of coursesAndColleges.courses">
+                @for(course of coursesAndColleges; track course){
+                <div class="col">
                     <div class="course-card">
                         <h6 class="course-title">{{ course.courseName }}</h6>
                         <ul class="college-list">
-                            <li *ngFor="let college of course.colleges">
+                            @for(college of course.colleges; track college.collegeId){
+                            <li>
                                 <div>
-                                    <a href="#">{{ college.collegeName }}</a>
+                                    <a (click)="viewCollegeDetails(college.slug)">{{ college.collegeName }}</a>
                                     <span>, </span>
                                     <span class="text-muted">{{ college.collegeLocation }}</span>
                                 </div>
                             </li>
+                            }
                         </ul>
                     </div>
                 </div>
+                }
             </div>
         </div>
     </div>

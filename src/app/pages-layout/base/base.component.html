@@ -1,16 +1,10 @@
-<!-- <app-title-header></app-title-header> -->
+<div class="title-header">
+    <app-title-header></app-title-header>
+</div>
 <app-header></app-header>
-<div class="custom-container">
-    <app-ad-boxes></app-ad-boxes>
-    <div>
-        <div class="row d-flex columns-container">
-            <div class="col-md-9 left-column" id="left-column">
-                <router-outlet></router-outlet>
-            </div>
-            <div class="col-md-3 right-column" id="right-column">
-                <app-side-ad></app-side-ad>
-            </div>
-        </div>
-    </div>
+<!-- <div class="custom-container">
+</div> -->
+<div>
+    <router-outlet></router-outlet>
 </div>
 <app-footer></app-footer>

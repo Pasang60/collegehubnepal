@@ -4,52 +4,76 @@
             "courseName": "BCA",
             "colleges": [
                 {
+                    "collegeId": 1,
                     "collegeName": "Divya Gyan College",
-                    "collegeLocation": "Putalisadak"
+                    "collegeLocation": "Putalisadak",
+                    "slug": "divya-gyan-college"
                 },
                 {
+                    "collegeId": 2,
                     "collegeName": "Thames College",
-                    "collegeLocation": "Old baneshwor"
+                    "collegeLocation": "Old baneshwor",
+                    "slug": "thames-college"
                 },
                 {
+                    "collegeId": 3,
                     "collegeName": "Padmashree Int'l College",
-                    "collegeLocation": "Tinkune"
+                    "collegeLocation": "Tinkune",
+                    "slug": "padmashree-international-college"
                 },
                 {
+                    "collegeId": 4,
                     "collegeName": "Triton Int'l College",
-                    "collegeLocation": "Koteshwor"
+                    "collegeLocation": "Koteshwor",
+                    "slug": "triton-international-college"
                 },
                 {
+                    "collegeId": 5,
                     "collegeName": "DAV College",
-                    "collegeLocation": "Dhobighat"
+                    "collegeLocation": "Dhobighat",
+                    "slug": "dav-college"
                 },
                 {
+                    "collegeId": 6,
                     "collegeName": "United College",
-                    "collegeLocation": "Kumaripati"
+                    "collegeLocation": "Kumaripati",
+                    "slug": "united-college"
                 },
                 {
+                    "collegeId": 7,
                     "collegeName": "The Times International College",
-                    "collegeLocation": "Dillibazar"
+                    "collegeLocation": "Dillibazar",
+                    "slug": "the-times-international-college"
                 },
                 {
+                    "collegeId": 8,
                     "collegeName": "Kathford College",
-                    "collegeLocation": "Balkumari"
+                    "collegeLocation": "Balkumari",
+                    "slug": "kathford-college"
                 },
                 {
+                    "collegeId": 9,
                     "collegeName": "Kathmandu College of Technology",
-                    "collegeLocation": "Lokanthali"
+                    "collegeLocation": "Lokanthali",
+                    "slug": "kathmandu-college-of-technology"
                 },
                 {
+                    "collegeId": 10,
                     "collegeName": "Nepal Mega College",
-                    "collegeLocation": "Babarmahal"
+                    "collegeLocation": "Babarmahal",
+                    "slug": "nepal-mega-college"
                 },
                 {
+                    "collegeId": 11,
                     "collegeName": "Swastik College",
-                    "collegeLocation": "Madhyapur Thimi"
+                    "collegeLocation": "Madhyapur Thimi",
+                    "slug": "swastik-college"
                 },
                 {
+                    "collegeId": 12,
                     "collegeName": "Chitwan College of Technology",
-                    "collegeLocation": "Asthachowk"
+                    "collegeLocation": "Asthachowk",
+                    "slug": "chitwan-college-of-technology"
                 }
             ]
         },
@@ -57,44 +81,64 @@
             "courseName": "BHM",
             "colleges": [
                 {
+                    "collegeId": 13,
                     "collegeName": "Padmashree Int'l College",
-                    "collegeLocation": "Tinkune"
+                    "collegeLocation": "Tinkune",
+                    "slug": "padmashree-international-college"
                 },
                 {
+                    "collegeId": 14,
                     "collegeName": "IST College",
-                    "collegeLocation": "Charkhal"
+                    "collegeLocation": "Charkhal",
+                    "slug": "ist-college"
                 },
                 {
+                    "collegeId": 15,
                     "collegeName": "Mid-Valley College",
-                    "collegeLocation": "Gyaneshwor"
+                    "collegeLocation": "Gyaneshwor",
+                    "slug": "mid-valley-college"
                 },
                 {
+                    "collegeId": 16,
                     "collegeName": "ISMT",
-                    "collegeLocation": "Tinkune"
+                    "collegeLocation": "Tinkune",
+                    "slug": "ismt"
                 },
                 {
+                    "collegeId": 17,
                     "collegeName": "Shubhashree",
-                    "collegeLocation": "New baneshwor"
+                    "collegeLocation": "New baneshwor",
+                    "slug": "shubhashree"
                 },
                 {
+                    "collegeId": 18,
                     "collegeName": "Apollo College",
-                    "collegeLocation": "New baneshwor"
+                    "collegeLocation": "New baneshwor",
+                    "slug": "apollo-college"
                 },
                 {
+                    "collegeId": 19,
                     "collegeName": "Medhavi College",
-                    "collegeLocation": "Shankhamul"
+                    "collegeLocation": "Shankhamul",
+                    "slug": "medhavi-college"
                 },
                 {
+                    "collegeId": 20,
                     "collegeName": "Liberty College",
-                    "collegeLocation": "Anamnagar"
+                    "collegeLocation": "Anamnagar",
+                    "slug": "liberty-college"
                 },
                 {
+                    "collegeId": 21,
                     "collegeName": "NATHM",
-                    "collegeLocation": "Kalimati"
+                    "collegeLocation": "Kalimati",
+                    "slug": "nathm"
                 },
                 {
+                    "collegeId": 22,
                     "collegeName": "Gateway College",
-                    "collegeLocation": "Basundhara"
+                    "collegeLocation": "Basundhara",
+                    "slug": "gateway-college"
                 }
             ]
         },
@@ -102,44 +146,64 @@
             "courseName": "BIT",
             "colleges": [
                 {
+                    "collegeId": 23,
                     "collegeName": "Model Institute of Technology",
-                    "collegeLocation": "Bagbazar"
+                    "collegeLocation": "Bagbazar",
+                    "slug": "model-institute-of-technology"
                 },
                 {
+                    "collegeId": 24,
                     "collegeName": "LBEF Campus",
-                    "collegeLocation": "Maitidevi"
+                    "collegeLocation": "Maitidevi",
+                    "slug": "lbef-campus"
                 },
                 {
+                    "collegeId": 25,
                     "collegeName": "Padmashree Int'l College",
-                    "collegeLocation": "Tinkune"
+                    "collegeLocation": "Tinkune",
+                    "slug": "padmashree-international-college"
                 },
                 {
+                    "collegeId": 26,
                     "collegeName": "PCPS College",
-                    "collegeLocation": "Kupondole"
+                    "collegeLocation": "Kupondole",
+                    "slug": "pcps-college"
                 },
                 {
+                    "collegeId": 27,
                     "collegeName": "Phoenix College",
-                    "collegeLocation": "Maitidevi"
+                    "collegeLocation": "Maitidevi",
+                    "slug": "phoenix-college"
                 },
                 {
+                    "collegeId": 28,
                     "collegeName": "ISMT College",
-                    "collegeLocation": "Tinkune"
+                    "collegeLocation": "Tinkune",
+                    "slug": "ismt-college"
                 },
                 {
+                    "collegeId": 29,
                     "collegeName": "The British College",
-                    "collegeLocation": "Thapathali"
+                    "collegeLocation": "Thapathali",
+                    "slug": "the-british-college"
                 },
                 {
+                    "collegeId": 30,
                     "collegeName": "Kantipur City College",
-                    "collegeLocation": "Putalisadak"
+                    "collegeLocation": "Putalisadak",
+                    "slug": "kantipur-city-college"
                 },
                 {
+                    "collegeId": 31,
                     "collegeName": "KIST",
-                    "collegeLocation": "Kamalpokhari"
+                    "collegeLocation": "Kamalpokhari",
+                    "slug": "kist"
                 },
                 {
+                    "collegeId": 32,
                     "collegeName": "HWIC",
-                    "collegeLocation": "Putalisadak"
+                    "collegeLocation": "Putalisadak",
+                    "slug": "hwic"
                 }
             ]
         },
@@ -147,351 +211,124 @@
             "courseName": "BBA",
             "colleges": [
                 {
+                    "collegeId": 33,
                     "collegeName": "Thames College",
-                    "collegeLocation": "Old baneshwor"
+                    "collegeLocation": "Old baneshwor",
+                    "slug": "thames-college"
                 },
                 {
+                    "collegeId": 34,
                     "collegeName": "Ace Inst. of Mgmt.",
-                    "collegeLocation": "New baneshwor"
+                    "collegeLocation": "New baneshwor",
+                    "slug": "ace-institute-of-management"
                 },
                 {
+                    "collegeId": 35,
                     "collegeName": "DAV College",
-                    "collegeLocation": "Dhobighat"
+                    "collegeLocation": "Dhobighat",
+                    "slug": "dav-college"
                 },
                 {
+                    "collegeId": 36,
                     "collegeName": "ISMT College",
-                    "collegeLocation": "Tinkune"
+                    "collegeLocation": "Tinkune",
+                    "slug": "ismt-college"
                 },
                 {
+                    "collegeId": 37,
                     "collegeName": "Kathford College",
-                    "collegeLocation": "Balkumari"
+                    "collegeLocation": "Balkumari",
+                    "slug": "kathford-college"
                 },
                 {
-                    "collegeName": "Presidential Graduate School",
-                    "collegeLocation": "New baneshwor"
+                    "collegeId": 38,
+                    "collegeName": "KCM",
+                    "collegeLocation": "Gwarko",
+                    "slug": "kcm"
                 },
                 {
-                    "collegeName": "Phoenix College",
-                    "collegeLocation": "Maitidevi"
-                },
-                {
-                    "collegeName": "KCMIT",
-                    "collegeLocation": "Old baneshwor"
-                },
-                {
-                    "collegeName": "Shubhashree",
-                    "collegeLocation": "New baneshwor"
-                },
-                {
-                    "collegeName": "Kantipur City College",
-                    "collegeLocation": "Putalisadak"
-                }
-            ]
-        },
-        {
-            "courseName": "BIM",
-            "colleges": [
-                {
-                    "collegeName": "Thames College",
-                    "collegeLocation": "Old baneshwor"
-                },
-                {
-                    "collegeName": "Orchid Int'l College",
-                    "collegeLocation": "Bijayachowk"
-                },
-                {
-                    "collegeName": "Chitwan College of Technology",
-                    "collegeLocation": "Asthachowk"
-                },
-                {
-                    "collegeName": "KCMIT",
-                    "collegeLocation": "Old baneshwor"
-                },
-                {
-                    "collegeName": "St Xaviers",
-                    "collegeLocation": "Maitighar"
-                },
-                {
-                    "collegeName": "NCIT",
-                    "collegeLocation": "Shankhamul"
-                },
-                {
-                    "collegeName": "Prime College",
-                    "collegeLocation": "Khusibu"
-                },
-                {
-                    "collegeName": "CAB College",
-                    "collegeLocation": "Chabahil"
-                },
-                {
-                    "collegeName": "Morgan College",
-                    "collegeLocation": "Basundhara"
-                },
-                {
-                    "collegeName": "ASMT",
-                    "collegeLocation": "Gongabu"
-                }
-            ]
-        },
-        {
-            "courseName": "BBM",
-            "colleges": [
-                {
-                    "collegeName": "Thames College",
-                    "collegeLocation": "Old baneshwor"
-                },
-                {
-                    "collegeName": "Orchid Int'l College",
-                    "collegeLocation": "Bijayachowk"
-                },
-                {
-                    "collegeName": "The Times International College",
-                    "collegeLocation": "Dillibazar"
-                },
-                {
-                    "collegeName": "Nepal Mega College",
-                    "collegeLocation": "Babarmahal"
-                },
-                {
-                    "collegeName": "United College",
-                    "collegeLocation": "Kumaripati"
-                },
-                {
-                    "collegeName": "Kathford College",
-                    "collegeLocation": "Balkumari"
-                },
-                {
-                    "collegeName": "DAV College",
-                    "collegeLocation": "Dhobighat"
-                },
-                {
-                    "collegeName": "BernHardt College",
-                    "collegeLocation": "Bafal"
-                },
-                {
-                    "collegeName": "LBEF Campus",
-                    "collegeLocation": "Maitidevi"
-                },
-                {
-                    "collegeName": "Prime College",
-                    "collegeLocation": "Khusibu"
-                }
-            ]
-        },
-        {
-            "courseName": "BSc CSIT",
-            "colleges": [
-                {
-                    "collegeName": "Kathford College",
-                    "collegeLocation": "Balkumari"
-                },
-                {
-                    "collegeName": "Orchid Int'l College",
-                    "collegeLocation": "Bijayachowk"
-                },
-                {
-                    "collegeName": "Kathmandu College of Technology",
-                    "collegeLocation": "Lokanthali"
-                },
-                {
-                    "collegeName": "Chitwan College of Technology",
-                    "collegeLocation": "Asthachowk"
-                },
-                {
-                    "collegeName": "Swastik College",
-                    "collegeLocation": "Madhyapur Thimi"
-                },
-                {
-                    "collegeName": "St Xaviers",
-                    "collegeLocation": "Maitighar"
-                },
-                {
-                    "collegeName": "BernHardt College",
-                    "collegeLocation": "Bafal"
-                },
-                {
-                    "collegeName": "New Summit",
-                    "collegeLocation": "Old baneshwor"
-                },
-                {
-                    "collegeName": "Patan Campus",
-                    "collegeLocation": "Patandhoka"
-                },
-                {
-                    "collegeName": "Madan Bhandari",
-                    "collegeLocation": "New baneshwor"
-                }
-            ]
-        },
-        {
-            "courseName": "MBA",
-            "colleges": [
-                {
-                    "collegeName": "DAV College",
-                    "collegeLocation": "Dhobighat"
-                },
-                {
-                    "collegeName": "Ace Inst. of Mgmt.",
-                    "collegeLocation": "New baneshwor"
-                },
-                {
-                    "collegeName": "Orchid Int'l College",
-                    "collegeLocation": "Bijayachowk"
-                },
-                {
-                    "collegeName": "The British College",
-                    "collegeLocation": "Thapathali"
-                },
-                {
-                    "collegeName": "NAMI College",
-                    "collegeLocation": "New baneshwor"
-                },
-                {
-                    "collegeName": "Presidential Graduate School",
-                    "collegeLocation": "New baneshwor"
-                },
-                {
-                    "collegeName": "Apex College",
-                    "collegeLocation": "Old baneshwor"
-                },
-                {
+                    "collegeId": 39,
                     "collegeName": "KUSOM",
-                    "collegeLocation": "Gwarko"
+                    "collegeLocation": "Balkumari",
+                    "slug": "kusom"
                 },
                 {
-                    "collegeName": "TU School of Management",
-                    "collegeLocation": "Kirtipur"
+                    "collegeId": 40,
+                    "collegeName": "LACM",
+                    "collegeLocation": "Pulchowk",
+                    "slug": "lacm"
                 },
                 {
-                    "collegeName": "SAIM College",
-                    "collegeLocation": "Old baneshwor"
-                }
-            ]
-        },
-        {
-            "courseName": "+2 Science",
-            "colleges": [
-                {
-                    "collegeName": "Nepal Mega College",
-                    "collegeLocation": "Babarmahal"
+                    "collegeId": 41,
+                    "collegeName": "Prime College",
+                    "collegeLocation": "Naya bazaar",
+                    "slug": "prime-college"
                 },
                 {
-                    "collegeName": "United Academy",
-                    "collegeLocation": "Kumaripati"
+                    "collegeId": 42,
+                    "collegeName": "Sagarmatha College",
+                    "collegeLocation": "Pulchowk",
+                    "slug": "sagarmatha-college"
                 },
                 {
-                    "collegeName": "DAV",
-                    "collegeLocation": "Jawalakhel"
+                    "collegeId": 43,
+                    "collegeName": "Trinity College",
+                    "collegeLocation": "Dillibazar",
+                    "slug": "trinity-college"
                 },
                 {
-                    "collegeName": "The Times International College",
-                    "collegeLocation": "Dillibazar"
+                    "collegeId": 44,
+                    "collegeName": "Morgan College",
+                    "collegeLocation": "Basundhara",
+                    "slug": "morgan-college"
                 },
                 {
-                    "collegeName": "BernHardt College",
-                    "collegeLocation": "Bafal"
+                    "collegeId": 45,
+                    "collegeName": "The British College",
+                    "collegeLocation": "Thapathali",
+                    "slug": "the-british-college"
                 },
                 {
-                    "collegeName": "Siddhartha Vanasthali",
-                    "collegeLocation": "Balaju"
+                    "collegeId": 46,
+                    "collegeName": "Uniglobe College",
+                    "collegeLocation": "New baneshwor",
+                    "slug": "uniglobe-college"
                 },
                 {
-                    "collegeName": "Aadim National College",
-                    "collegeLocation": "Chabahil"
+                    "collegeId": 47,
+                    "collegeName": "Excel Business College",
+                    "collegeLocation": "New baneshwor",
+                    "slug": "excel-business-college"
                 },
                 {
-                    "collegeName": "KMC",
-                    "collegeLocation": "Bagbazar"
+                    "collegeId": 48,
+                    "collegeName": "NCCS College",
+                    "collegeLocation": "Paknajol",
+                    "slug": "nccs-college"
                 },
                 {
-                    "collegeName": "Trinity Int'l College",
-                    "collegeLocation": "Dillibazar"
+                    "collegeId": 49,
+                    "collegeName": "NCIT",
+                    "collegeLocation": "Balkumari",
+                    "slug": "ncit"
                 },
                 {
-                    "collegeName": "V.S Niketan College",
-                    "collegeLocation": "Minbhawan"
-                }
-            ]
-        },
-        {
-            "courseName": "+2 Management",
-            "colleges": [
-                {
-                    "collegeName": "United Academy",
-                    "collegeLocation": "Kumaripati"
+                    "collegeId": 50,
+                    "collegeName": "Himalayan WhiteHouse Int'l College",
+                    "collegeLocation": "New baneshwor",
+                    "slug": "himalayan-whitehouse-international-college"
                 },
                 {
-                    "collegeName": "Nepal Mega College",
-                    "collegeLocation": "Babarmahal"
+                    "collegeId": 51,
+                    "collegeName": "Asian School of Mgmt",
+                    "collegeLocation": "Gongabu",
+                    "slug": "asian-school-of-management"
                 },
                 {
-                    "collegeName": "DAV",
-                    "collegeLocation": "Jawalakhel"
-                },
-                {
-                    "collegeName": "The Times International College",
-                    "collegeLocation": "Dillibazar"
-                },
-                {
-                    "collegeName": "KMC",
-                    "collegeLocation": "Bagbazar"
-                },
-                {
-                    "collegeName": "BernHardt College",
-                    "collegeLocation": "Bafal"
-                },
-                {
-                    "collegeName": "Trinity Int'l College",
-                    "collegeLocation": "Dillibazar"
-                },
-                {
-                    "collegeName": "GoldenGate",
-                    "collegeLocation": "Battisputali"
-                },
-                {
-                    "collegeName": "Global College",
-                    "collegeLocation": "Old baneshwor"
-                },
-                {
-                    "collegeName": "Xavier academy",
-                    "collegeLocation": "Lazimpat"
-                }
-            ]
-        },
-        {
-            "courseName": "+2 Hotel Management",
-            "colleges": [
-                {
-                    "collegeName": "IST College",
-                    "collegeLocation": "Charkhal"
-                },
-                {
-                    "collegeName": "Aadim National College",
-                    "collegeLocation": "Chabahil"
-                },
-                {
-                    "collegeName": "DAV",
-                    "collegeLocation": "Jawalakhel"
-                },
-                {
-                    "collegeName": "United Academy",
-                    "collegeLocation": "Kumaripati"
-                },
-                {
-                    "collegeName": "Capital College",
-                    "collegeLocation": "Ratananagar"
-                },
-                {
-                    "collegeName": "Butwal Public",
-                    "collegeLocation": "Yogikuti"
-                },
-                {
-                    "collegeName": "ACHS",
-                    "collegeLocation": "Ekantakuna"
-                },
-                {
-                    "collegeName": "Lumbini Adarsh Degree College",
-                    "collegeLocation": "Kawasoti"
+                    "collegeId": 52,
+                    "collegeName": "Apex College",
+                    "collegeLocation": "Mid-baneshwor",
+                    "slug": "apex-college"
                 }
             ]
         }
