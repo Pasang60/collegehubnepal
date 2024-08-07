@@ -2,7 +2,7 @@
     "programs": [
         {
             "title": "Bachelor of Computer Application",
-            "slug": "bachelor-in-computer-application-bca-tribhuvan-university",
+            "slug": "bachelor-of-computer-application-bca",
             "logo": null,
             "affiliation": {
                 "title": "Tribhuvan University",
@@ -24,7 +24,7 @@
         },
         {
             "title": "Bachelor in Business Studies",
-            "slug": "bachelor-of-business-studies-bbs-tribhuvan-university",
+            "slug": "bachelor-of-business-studies-bbs",
             "logo": null,
             "affiliation": {
                 "title": "Tribhuvan University",
@@ -46,7 +46,7 @@
         },
         {
             "title": "Master of Business Studies",
-            "slug": "master-of-business-studies-mbs-tribhuvan-university",
+            "slug": "master-of-business-studies-mbs",
             "logo": null,
             "affiliation": {
                 "title": "Tribhuvan University",
@@ -57,7 +57,7 @@
         },
         {
             "title": "Bachelor of Arts in Social Work",
-            "slug": "bachelor-of-social-works-bsw-tribhuvan-university",
+            "slug": "bachelor-of-social-works-bsw",
             "logo": null,
             "affiliation": {
                 "title": "Tribhuvan University",
@@ -68,7 +68,7 @@
         },
         {
             "title": "Bachelor of Business Management",
-            "slug": "bachelor-of-business-management-bbm-tribhuvan-university",
+            "slug": "bachelor-of-business-management-bbm",
             "logo": null,
             "affiliation": {
                 "title": "Tribhuvan University",
@@ -79,7 +79,7 @@
         },
         {
             "title": "Bachelor of Business Administration",
-            "slug": "bachelor-of-business-administration-bba-tribhuvan-university",
+            "slug": "bachelor-of-business-administration-bba",
             "logo": null,
             "affiliation": {
                 "title": "Tribhuvan University",
@@ -90,7 +90,7 @@
         },
         {
             "title": "Bachelors in Information Technology",
-            "slug": "bachelor-information-technology-bit-tribhuvan-university",
+            "slug": "bachelor-information-technology-bit",
             "logo": null,
             "affiliation": {
                 "title": "Tribhuvan University",
@@ -101,7 +101,7 @@
         },
         {
             "title": "Bachelor of Arts",
-            "slug": "bachelor-of-arts-ba-tribhuvan-university",
+            "slug": "bachelor-of-arts-ba",
             "logo": null,
             "affiliation": {
                 "title": "Tribhuvan University",
@@ -112,7 +112,7 @@
         },
         {
             "title": "Bachelor of Business Administration",
-            "slug": "bachelor-of-business-administration-bba-pokhara-university",
+            "slug": "bachelor-of-business-administration-bba",
             "logo": null,
             "affiliation": {
                 "title": "Pokhara University",
@@ -123,7 +123,7 @@
         },
         {
             "title": "BSc Computer Science and Information Technology",
-            "slug": "bsc-computer-science-and-information-technology-bsc-csit-tribhuvan-university",
+            "slug": "bsc-computer-science-and-information-technology-bsc-csit",
             "logo": null,
             "affiliation": {
                 "title": "Tribhuvan University",
@@ -134,7 +134,7 @@
         },
         {
             "title": "Bachelor of Information Management",
-            "slug": "bachelor-of-information-management-bim-tribhuvan-university",
+            "slug": "bachelor-of-information-management-bim",
             "logo": null,
             "affiliation": {
                 "title": "Tribhuvan University",
@@ -145,7 +145,7 @@
         },
         {
             "title": "Master of Business Administration",
-            "slug": "master-of-business-administration-mba-tribhuvan-university",
+            "slug": "master-of-business-administration-mba",
             "logo": null,
             "affiliation": {
                 "title": "Tribhuvan University",
@@ -156,7 +156,7 @@
         },
         {
             "title": "Bachelor of Computer System and Information Technology",
-            "slug": "bachelor-of-computer-information-systems-bcis-pokhara-university",
+            "slug": "bachelor-of-computer-information-systems-bcis",
             "logo": null,
             "affiliation": {
                 "title": "Pokhara University",
@@ -167,7 +167,7 @@
         },
         {
             "title": "Bachelor of Civil Engineering",
-            "slug": "bachelor-of-civil-engineering-tribhuvan-university",
+            "slug": "bachelor-of-civil-engineering",
             "logo": null,
             "affiliation": {
                 "title": "Tribhuvan University",
@@ -178,7 +178,7 @@
         },
         {
             "title": "Bachelor of Hotel Management",
-            "slug": "bachelor-of-hotel-management-bhm-pokhara-university",
+            "slug": "bachelor-of-hotel-management-bhm",
             "logo": null,
             "affiliation": {
                 "title": "Pokhara University",
@@ -189,7 +189,7 @@
         },
         {
             "title": "Master of Business Administration",
-            "slug": "master-of-business-administration-mba-kathmandu-university",
+            "slug": "master-of-business-administration-mba",
             "logo": null,
             "affiliation": {
                 "title": "Kathmandu University",
@@ -200,7 +200,7 @@
         },
         {
             "title": "Bachelor of Civil Engineering",
-            "slug": "bachelor-of-civil-engineering-purbanchal-university",
+            "slug": "bachelor-of-civil-engineering",
             "logo": null,
             "affiliation": {
                 "title": "Purbanchal University",
@@ -211,7 +211,7 @@
         },
         {
             "title": "Bachelor of Business Administration",
-            "slug": "bachelor-of-business-administration-bba-purbanchal-university",
+            "slug": "bachelor-of-business-administration-bba",
             "logo": null,
             "affiliation": {
                 "title": "Purbanchal University",

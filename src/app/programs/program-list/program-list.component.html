@@ -24,14 +24,14 @@
                                 <div class="col-12 col-md-6 col-lg-4">
                                     <div class="card h-100 d-flex flex-column">
                                         <div class="card-body mt-auto">
-                                            <p class="custom-primary-color fw-bold program-title" (click)="viewProgramDetails(program.slug)">{{ program.title }}</p>
-                                            <div class="d-flex gap-2 align-items-center my-2 text-muted">
-                                                <i class="fa-solid fa-building-columns"></i>
-                                                <small>{{ program.affiliation.title }}</small>
+                                            <h6 class="custom-primary-color fw-bold program-title" (click)="viewProgramDetails(program.slug)">{{ program.title }}</h6>
+                                            <div class="my-2">
+                                                <!-- <i class="fa-solid fa-building-columns"></i> -->
+                                                <small class="chip text-muted">{{ program.affiliation.title }}</small>
                                             </div>
-                                            <div class="d-flex gap-2 align-items-center my-2 text-muted">
-                                                <i class="fa-solid fa-location-dot"></i>
-                                                <small>{{ program.duration }}</small>
+                                            <div class="my-2">
+                                                <!-- <i class="fa-solid fa-clock"></i> -->
+                                                <small class="chip text-muted">{{ program.duration }}</small>
                                             </div>
                                         </div>
                                     </div>

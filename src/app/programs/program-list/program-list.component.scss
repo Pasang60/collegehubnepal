@@ -51,6 +51,27 @@
     overflow-y: auto;
 }
 
-.program-title{
+.program-title {
     cursor: pointer;
+}
+
+.chip {
+    border: 1px solid var(--secondary-color);
+    background-color: transparent;
+    // color: var(--primary-color);
+    border-radius: 20px;
+    padding: 4px 8px;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--secondary-color);
+        color: #fff !important;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+}
+
+h6 {
+    font-size: clamp(0.7rem, 1.1vw, 1.2rem) !important;
 }

@@ -28,8 +28,29 @@ header {
     line-height: 2;
 }
 
-@media (max-width: 768px){
-    .logo{
+.other-programs {
+    li {
+        list-style: none;
+        margin-bottom: 8px;
+        padding: 7px 5px;
+        background-color: #fff;
+        border-radius: 3px;
+        transition: background-color 0.2s ease;
+        cursor: pointer;
+
+        a:hover {
+            color: var(--secondary-color) !important;
+            text-decoration: underline !important;
+        }
+
+        &:hover {
+            background-color: #e9ecef;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .logo {
         margin-top: 0 !important;
         margin-left: 0 !important;
         max-width: 50px !important;
