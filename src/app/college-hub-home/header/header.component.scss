@@ -141,7 +141,7 @@
         font-style: italic;
     }
 
-    &:hover {
+    &:hover, .selected {
         background-color: var(--primary-color);
         color: #fff;
 
@@ -149,6 +149,7 @@
             color: #fff !important;
         }
     }
+    
 }
 
 .logo,

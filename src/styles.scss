@@ -176,6 +176,14 @@ input:focus {
     color: var(--primary-color) !important;
 }
 
+//class to give sticky scroll
+.sticky-heading {
+    position: sticky;
+    top: 0%;
+    z-index: 1000;
+    padding-top: 10px !important;
+}
+
 @media (max-width: 768px) {
 
     html,
