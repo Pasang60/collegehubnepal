@@ -39,7 +39,7 @@ import { SyncScrollDirective } from './directives/sync-scroll.directive';
     NewsAndNoticesComponent,
     ContactUsComponent,
     AboutUsComponent,
-    SyncScrollDirective
+    SyncScrollDirective,
   ],
   imports: [
     CommonModule,

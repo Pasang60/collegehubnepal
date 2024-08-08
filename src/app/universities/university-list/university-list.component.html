@@ -23,10 +23,12 @@
                             @for(university of universitiesData; track university.slug){
                             <div class="col-12 col-md-6 col-lg-4">
                                 <div class="card h-100 d-flex flex-column">
-                                    <img src="{{university.cover_image}}" alt="university image" class="card-img-top universities-img"
+                                    <img src="{{university.cover_image}}" alt="university image"
+                                        class="card-img-top universities-img"
                                         (click)="viewUniversityDetails(university.slug)">
                                     <div class="card-body mt-auto">
-                                        <h6 class="custom-primary-color" (click)="viewUniversityDetails(university.slug)">{{
+                                        <h6 class="custom-primary-color"
+                                            (click)="viewUniversityDetails(university.slug)">{{
                                             university.title }}</h6>
                                         <!-- <div class="d-flex gap-2 align-items-center my-2 text-muted">
                                             <i class="fa-solid fa-building-columns"></i>

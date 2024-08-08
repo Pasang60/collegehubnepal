@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { courses } from '../../mock-data/courses-and-colleges.json'
+import { courses } from '../../../assets/mock-data/courses-and-colleges.json'
 import { Router } from '@angular/router';
 
 @Component({
@@ -16,7 +16,7 @@ export class CoursesAndCollegesComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-    
+
   }
 
   viewCollegeDetails(slug: string){

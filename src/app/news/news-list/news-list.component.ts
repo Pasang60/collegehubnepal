@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { news } from '../../mock-data/news.json';
+import { news } from '../../../assets/mock-data/news.json';
 import { Router } from '@angular/router';
 @Component({
   selector: 'app-news-list',

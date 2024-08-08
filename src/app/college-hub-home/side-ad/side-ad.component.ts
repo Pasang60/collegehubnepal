@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { sideAds } from '../../mock-data/side-ads.json';
+import { sideAds } from '../../../assets/mock-data/side-ads.json';
 
 @Component({
   selector: 'app-side-ad',

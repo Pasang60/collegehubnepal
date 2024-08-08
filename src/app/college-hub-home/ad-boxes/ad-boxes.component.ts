@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { adBox } from '../../mock-data/ad-box.json';
+import { adBox } from '../../../assets/mock-data/ad-box.json';
 
 @Component({
   selector: 'app-ad-boxes',
