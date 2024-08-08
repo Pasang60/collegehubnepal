@@ -23,6 +23,7 @@ import { HttpClientModule, withFetch } from '@angular/common/http';
     }),
     NgbModule,
   ],
+  exports: [],
   providers: [
     provideClientHydration()
   ],

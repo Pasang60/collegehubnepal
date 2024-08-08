@@ -1,6 +1,6 @@
-import { Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, HostListener, OnDestroy, OnInit, Renderer2, ViewChild } from '@angular/core';
 import { SearchService } from '../../services/search.service';
-import { NavigationEnd, Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { filter, Subscription } from 'rxjs';
 
 @Component({
@@ -21,7 +21,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
   constructor(
     private router: Router,
     private searchService: SearchService,
-    private elementRef: ElementRef
+    private elementRef: ElementRef,
+    private renderer: Renderer2
   ) { }
 
   @HostListener('document:click', ['$event'])
@@ -41,8 +42,6 @@ onDocumentClick(event: MouseEvent): void {
 
     this.searchService.searchResults$.subscribe((results: any) => {
       this.filteredData = results;
-
-      console.log('Search Results:', this.filteredData);
       
     });
 
@@ -117,6 +116,18 @@ onDocumentClick(event: MouseEvent): void {
   closeSearchDropdown(): void {
     this.filteredData = [];
     this.searchService.clearSearchResults();
+  }
+
+  @HostListener('window:scroll') onWindowScroll() {
+    const windowScroll = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+    
+    if(this.currentRoute !== '/'){
+      if (windowScroll > 0) {
+        this.renderer.addClass(this.elementRef.nativeElement, 'sticky-heading');
+      } else {
+        this.renderer.removeClass(this.elementRef.nativeElement, 'sticky-heading');
+      }
+    }
   }
 
 

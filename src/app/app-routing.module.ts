@@ -1,17 +1,8 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { CollegeDetailComponent } from './colleges/college-detail/college-detail.component';
+import { NotFoundComponent } from './pages-layout/not-found/not-found.component';
 
 const routes: Routes = [
-  {
-    path: '',
-    pathMatch: 'full',
-    redirectTo: ''
-  },
-  {
-    path: '',
-    loadChildren: () => import('./college-hub-home/college-hub-home.module').then(m => m.CollegeHubHomeModule)
-  },
   {
     path: 'college',
     loadChildren: () => import('./colleges/colleges.module').then(m => m.CollegesModule)
@@ -27,6 +18,19 @@ const routes: Routes = [
   {
     path: 'news',
     loadChildren: () => import('./news/news.module').then(m => m.NewsModule)
+  },
+  {
+    path: '404',
+    component: NotFoundComponent
+  },
+  {
+    path: '',
+    loadChildren: () => import('./college-hub-home/college-hub-home.module').then(m => m.CollegeHubHomeModule)
+  },
+  {
+    path: '**',
+    redirectTo: '404',
+    pathMatch: 'full'
   }
 ];
 

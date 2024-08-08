@@ -20,6 +20,7 @@ import { CarouselModule } from 'ngx-owl-carousel-o';
 import { ContactUsComponent } from './contact-us/contact-us.component';
 import { AboutUsComponent } from './about-us/about-us.component';
 import { SyncScrollDirective } from './directives/sync-scroll.directive';
+import { StickyScrollDirective } from './directives/sticky-scroll.directive';
 
 
 @NgModule({
@@ -40,6 +41,7 @@ import { SyncScrollDirective } from './directives/sync-scroll.directive';
     ContactUsComponent,
     AboutUsComponent,
     SyncScrollDirective,
+    StickyScrollDirective
   ],
   imports: [
     CommonModule,
