@@ -5,7 +5,7 @@
             <div class="card-img-overlay d-flex align-items-center">
                 <div class="container d-flex align-items-center gap-3">
                     <div class="vertical-line"></div>
-                    <h5 class="card-title text-light mb-0">universitys in Nepal</h5>
+                    <h5 class="card-title text-light mb-0">Universities</h5>
                 </div>
             </div>
         </div>
@@ -23,10 +23,12 @@
                             @for(university of universitiesData; track university.slug){
                             <div class="col-12 col-md-6 col-lg-4">
                                 <div class="card h-100 d-flex flex-column">
-                                    <img src="{{university.cover_image}}" alt="university image" class="card-img-top"
+                                    <img src="{{university.cover_image}}" alt="university image"
+                                        class="card-img-top universities-img"
                                         (click)="viewUniversityDetails(university.slug)">
                                     <div class="card-body mt-auto">
-                                        <h6 class="custom-primary-color" (click)="viewUniversityDetails(university.slug)">{{
+                                        <h6 class="custom-primary-color"
+                                            (click)="viewUniversityDetails(university.slug)">{{
                                             university.title }}</h6>
                                         <!-- <div class="d-flex gap-2 align-items-center my-2 text-muted">
                                             <i class="fa-solid fa-building-columns"></i>

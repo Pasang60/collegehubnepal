@@ -1,13 +1,13 @@
 <nav class="navbar navbar-expand-lg navbar-light bg-info p-3 d-none d-lg-block">
     <div class="container-fluid d-flex">
         <div class="logo">
-            <img src="../../../assets/logo/collegeHubLogo.png" [ngClass]="{'no-logo': currentRoute === '/'}"
+            <img src="../../../assets/logo/collegeHubNepal.png" [ngClass]="{'no-logo': currentRoute === '/'}"
                 alt="logo here">
         </div>
-        <div class="search-container mx-auto d-none d-lg-flex">
+        <div class="search-container mx-auto d-none d-md-flex">
             <div class="input-group">
                 <input type="text" class="search-input" placeholder="Search colleges, courses, etc..."
-                    [(ngModel)]="searchTerm" (input)="onSearch()">
+                    [(ngModel)]="searchTerm" (input)="onSearch($event)">
                 <button class="search-button" (click)="search()">
                     <i class="fa-solid fa-search custom-primary-color"></i>
                 </button>
@@ -15,8 +15,22 @@
             <button *ngIf="searchTerm" class="clear-button" (click)="clearSearch()">
                 <i class="mdi mdi-close"></i>
             </button>
+
+            @if(filteredData.length > 0){
+            <div class="search-results-dropdown" #searchDropdown>
+                @for(item of filteredData; track item){
+                <div class="search-result-item" (click)="selectResult(item.slug, item.type)">
+                    <div class="d-flex align-items-baseline gap-1">
+                        <span>{{ item.title }}</span>
+                        <small class="text-muted">({{item.type}})</small>
+                    </div>
+                </div>
+                }
+            </div>
+            }
+
         </div>
-        <div class="social-icons d-none d-lg-flex">
+        <div class="social-icons d-none d-md-flex">
             <a placement="top" ngbTooltip="Facebook" class="text-light mx-3 fs-5"><i
                     class="fa-brands fa-square-facebook"></i></a>
             <a placement="top" ngbTooltip="Instagram" class="text-light mx-3 fs-5"><i
@@ -43,9 +57,8 @@
         </div>
     </div>
 </nav>
-
 <!-- Mobile Menu Overlay -->
-<div class="mobile-menu-overlay" [ngClass]="{'show': isMenuOpen}">
+<div class="mobile-menu-overlay d-lg-none" [ngClass]="{'show': isMenuOpen}">
     <div class="mobile-menu-content">
         <a (click)="toggleMenu()" class="close-menu"><i class="mdi mdi-close"></i></a>
         <div class="mobile-nav-links">
@@ -65,7 +78,6 @@
         </div>
     </div>
 </div>
-
 <!-- Mobile Hamburger Menu -->
 <div class="mobile-hamburger d-lg-none" (click)="toggleMenu()">
     <div class="menu"></div>

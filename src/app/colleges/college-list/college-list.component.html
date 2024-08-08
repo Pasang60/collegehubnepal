@@ -23,9 +23,11 @@
                             @for(college of collegeList; track college.slug){
                             <div class="col-12 col-md-6 col-lg-4">
                                 <div class="card h-100 d-flex flex-column">
-                                    <img src="{{college.cover_image}}" alt="college image" class="card-img-top" (click)="viewCollegeDetails(college.slug)">
+                                    <img src="{{college.cover_image}}" alt="college image" class="card-img-top"
+                                        (click)="viewCollegeDetails(college.slug)">
                                     <div class="card-body mt-auto">
-                                        <h6 class="custom-primary-color" (click)="viewCollegeDetails(college.slug)">{{ college.title }}</h6>
+                                        <h6 class="custom-primary-color" (click)="viewCollegeDetails(college.slug)">{{
+                                            college.title }}</h6>
                                         <div class="d-flex gap-2 align-items-center my-2 text-muted">
                                             <i class="fa-solid fa-building-columns"></i>
                                             <small>{{ college.affiliations[0].title }}</small>

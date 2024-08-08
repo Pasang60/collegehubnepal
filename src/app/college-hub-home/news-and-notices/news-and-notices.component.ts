@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { OwlOptions } from 'ngx-owl-carousel-o';
 
 @Component({
@@ -34,4 +35,10 @@ export class NewsAndNoticesComponent {
     },
     nav: false
   };
+
+  constructor(private router: Router) { }
+
+  onNewsClick():void{
+    this.router.navigate(['/news']);
+  }
 }

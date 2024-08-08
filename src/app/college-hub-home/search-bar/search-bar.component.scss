@@ -57,6 +57,43 @@
     
 }
 
+.search-container {
+    position: relative;
+}
+
+.search-results-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: #ede7f8;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    margin-top: 2px;
+    border-top: none;
+    max-height: 300px;
+    overflow-y: auto;
+    z-index: 1000;
+}
+
+.search-result-item {
+    padding: 10px;
+    cursor: pointer;
+
+    small {
+        font-style: italic;
+    }
+
+    &:hover {
+        background-color: var(--primary-color);
+        color: #fff;
+
+        small {
+            color: #fff !important;
+        }
+    }
+}
+
 @media (max-width: 768px) {
     .search-bar {
         display: block;

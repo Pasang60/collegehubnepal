@@ -1,23 +1,22 @@
 import { Component, OnInit } from '@angular/core';
-import { universities } from '../../mock-data/universities.json'
+import * as universities from '../../../assets/mock-data/universities.json'
 import { Router } from '@angular/router';
-
 @Component({
   selector: 'app-university-list',
   templateUrl: './university-list.component.html',
   styleUrl: './university-list.component.scss'
 })
 export class UniversityListComponent implements OnInit {
-  universitiesData = universities;
+  universitiesData: any = (universities as any).default;
 
   constructor(
-    private router: Router
+    private router: Router,
   ) { }
 
   ngOnInit(): void {
   }
 
-  viewUniversityDetails(slug: string){
+  viewUniversityDetails(slug: string) {
     this.router.navigate([`/university/${slug}`]);
   }
 

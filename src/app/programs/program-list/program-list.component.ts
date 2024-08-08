@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { programs } from '../../mock-data/programs.json';
+import * as programs from '../../../assets/mock-data/programs.json';
 import { Router } from '@angular/router';
 
 @Component({
@@ -8,7 +8,7 @@ import { Router } from '@angular/router';
   styleUrl: './program-list.component.scss'
 })
 export class ProgramListComponent implements OnInit {
-  programsData = programs;
+  programsData: any = (programs as any).default;
 
   constructor(
     private router: Router

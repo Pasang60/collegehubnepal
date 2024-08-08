@@ -2,19 +2,19 @@
     "adBox": [
         {
             "id": 1,
-            "image": "assets/images/colleges/bernhardt.jpg",
+            "image": "assets/images/aadim.gif",
             "link": "http://collegehubnepal.com",
             "altText": "Bernhardt College"
         },
         {
             "id": 2,
-            "image": "assets/images/colleges/westchief.gif",
+            "image": "assets/images/aadim-ad-1.jpg",
             "link": "http://collegehubnepal.com",
             "altText": "West Chief College"
         },
         {
             "id": 3,
-            "image": "assets/images/colleges/gandaki-university.png",
+            "image": "assets/images/aadim_contact_ad.jpg",
             "link": "http://collegehubnepal.com",
             "altText": "Gandaki University"
         },
