@@ -27,6 +27,7 @@ deploy_to_github_pages:
     - git config --global user.email "${GITHUB_USE_EMAIL}"
     - git clone --branch gh-pages https://${GITHUB_USERNAME}:${GITHUB_TOKEN}@github.com/${GITHUB_USERNAME}/chn-deployment.git deploy-repo || git clone https://${GITHUB_USERNAME}:${GITHUB_TOKEN}@github.com/${GITHUB_USERNAME}/chn-deployment.git deploy-repo
     - cd deploy-repo
+    - git checkout -B gh-pages  # Create the branch if it does not exist
     - rm -rf *
     - cp -r ../dist/* .
     - git add .
