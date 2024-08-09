@@ -1,0 +1,59 @@
+header {
+    background-color: var(--section-bg);
+}
+
+
+.logo {
+    max-width: 150px;
+    max-height: 150px;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    background: #fff;
+}
+
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.card {
+    border: none;
+    background-color: var(--section-bg);
+}
+
+.college-desc p {
+    text-align: justify;
+    line-height: 2;
+}
+
+.other-programs {
+    li {
+        list-style: none;
+        margin-bottom: 8px;
+        padding: 7px 5px;
+        background-color: #fff;
+        border-radius: 3px;
+        transition: background-color 0.2s ease;
+        cursor: pointer;
+
+        a:hover {
+            color: var(--secondary-color) !important;
+            text-decoration: underline !important;
+        }
+
+        &:hover {
+            background-color: #e9ecef;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .logo {
+        margin-top: 0 !important;
+        margin-left: 0 !important;
+        max-width: 50px !important;
+        max-height: 50px !important;
+    }
+}

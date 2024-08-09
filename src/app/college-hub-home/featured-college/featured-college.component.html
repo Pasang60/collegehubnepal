@@ -1,0 +1,30 @@
+<div class="wrapper">
+    <div class="row">
+        <div class="">
+            <div class="featured-college p-4">
+                <div class="row d-flex align-items-center">
+                    <div class="col-md-7">
+                        <div class="featured-college__content">
+                            <div class="d-flex align-items-center">
+                                <h4 class="featured-college__title custom-primary-color">{{ featuredCollege.collegeName
+                                    }}</h4>
+                                <div class="ms-3 rating d-flex align-items-center">
+                                    <img src="assets/images/star.png" height="15" width="15" alt="R">
+                                    <span class="ms-1">{{ featuredCollege.collegeRating }}</span>
+                                </div>
+                            </div>
+                            <h6 class="text-muted">{{ featuredCollege.collegeLocation }}</h6>
+                            <p class="featured-college__description">{{ featuredCollege.collegeDescription }}</p>
+                        </div>
+                        <button class="btn btn-sm primary-button" routerLink="{{'/college/' + featuredCollege.slug}}">More Info</button>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="featured-college__image">
+                            <img [src]="featuredCollege.collegeImage" alt="Featured College" class="img-fluid" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

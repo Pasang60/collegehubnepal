@@ -1,0 +1,11 @@
+<div class="wrapper">
+    @for(ad of sideAdsData; track ad.id){
+        <div class="side-ads">
+            <div class="side-ad mb-3">
+                <a href="{{ad.link}}">
+                    <img src="{{ad.image}}" alt="{{ad.altText}}">
+                </a>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,23 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+import { CollegesRoutingModule } from './colleges-routing.module';
+import { CollegeListComponent } from './college-list/college-list.component';
+import { CollegeDetailComponent } from './college-detail/college-detail.component';
+import { PagesLayoutModule } from '../pages-layout/pages-layout.module';
+import { CollegeHubHomeModule } from '../college-hub-home/college-hub-home.module';
+
+
+@NgModule({
+  declarations: [
+    CollegeListComponent,
+    CollegeDetailComponent
+  ],
+  imports: [
+    CommonModule,
+    CollegesRoutingModule,
+    PagesLayoutModule,
+    CollegeHubHomeModule
+  ]
+})
+export class CollegesModule { }

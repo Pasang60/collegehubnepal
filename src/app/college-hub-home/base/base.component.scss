@@ -1,0 +1,17 @@
+.custom-container {
+    position: relative;
+}
+
+.left-column {
+    flex: 1;
+}
+
+.right-column-wrapper {
+    position: relative;
+}
+
+.right-column {
+    position: sticky;
+    top: -45%;
+    overflow-y: auto;
+}

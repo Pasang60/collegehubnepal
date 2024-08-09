@@ -1,0 +1,53 @@
+.courses-and-colleges {
+    width: 100%;
+}
+
+
+.course-card {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    padding: 15px;
+    height: 100%;
+    // box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.course-title {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.college-list {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.college-list li {
+    margin-bottom: 8px;
+    padding: 7px 5px;
+    background-color: #fff;
+    border-radius: 3px;
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+
+    a:hover{
+        color: var(--secondary-color) !important;
+        text-decoration: underline !important;
+    }
+
+    &:hover {
+        background-color: #e9ecef;
+    }
+}
+
+
+.college-list li p {
+    margin: 0;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    white-space: normal;
+}

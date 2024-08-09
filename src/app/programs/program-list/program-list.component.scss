@@ -1,0 +1,77 @@
+.banner-card {
+    height: 200px !important;
+    border: none;
+    border-radius: 0 !important;
+
+    .card-img {
+        border-radius: 0;
+    }
+
+    .card-img-overlay {
+        border: none;
+        border-radius: 0 !important;
+
+        .card-title {
+            font-size: 2rem !important;
+            font-weight: 700;
+        }
+
+        .vertical-line {
+            height: 70px;
+            width: 5px;
+            background-color: var(--secondary-color);
+        }
+    }
+}
+
+.card-img,
+.card-img-overlay {
+    height: 100%;
+    object-fit: cover;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+
+
+.custom-container {
+    position: relative;
+}
+
+.left-column {
+    flex: 1;
+}
+
+.right-column-wrapper {
+    position: relative;
+}
+
+.right-column {
+    position: sticky;
+    top: -45%;
+    overflow-y: auto;
+}
+
+.program-title {
+    cursor: pointer;
+}
+
+.chip {
+    border: 1px solid var(--secondary-color);
+    background-color: transparent;
+    // color: var(--primary-color);
+    border-radius: 20px;
+    padding: 4px 8px;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+    cursor: pointer;
+
+    &:hover {
+        background-color: var(--secondary-color);
+        color: #fff !important;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+}
+
+h6 {
+    font-size: clamp(0.7rem, 1.1vw, 1.2rem) !important;
+}

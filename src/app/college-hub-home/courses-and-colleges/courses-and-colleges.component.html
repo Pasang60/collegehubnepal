@@ -1,0 +1,29 @@
+<div class="wrapper mb-3">
+    <div class="">
+        <div class="courses-and-colleges">
+            <div class="primary-section py-2 mb-3">
+                <h5 class="text-light text-center m-0">Courses and Colleges</h5>
+            </div>
+            <div class="row row-cols-1 row-cols-md-3 g-3">
+                @for(course of coursesAndColleges; track course){
+                <div class="col">
+                    <div class="course-card">
+                        <h6 class="course-title">{{ course.courseName }}</h6>
+                        <ul class="college-list">
+                            @for(college of course.colleges; track college.collegeId){
+                            <li>
+                                <div>
+                                    <a (click)="viewCollegeDetails(college.slug)">{{ college.collegeName }}</a>
+                                    <span>, </span>
+                                    <span class="text-muted">{{ college.collegeLocation }}</span>
+                                </div>
+                            </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

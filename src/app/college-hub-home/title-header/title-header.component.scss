@@ -1,0 +1,63 @@
+
+.title-header {
+    width: 100%;
+    height: 70px;
+    background: linear-gradient(90deg, var(--primary-color), #8e44ad);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.logo img {
+    max-height: 50px;
+    width: auto;
+}
+
+.company-name h5 {
+    font-size: 30px;
+    font-weight: 600;
+    color: white;
+    margin: 0;
+    letter-spacing: 0.5px;
+    transition: text-shadow 0.3s ease;
+}
+
+.company-name h5:hover {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.slogan {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    display: block;
+}
+
+
+@media (max-width: 768px) {
+    .title-header {
+        padding: 0 10px;
+        justify-content: center !important;
+    }
+
+    .company-name {
+        display: none;
+    }
+
+    .logo img {
+        max-height: 45px;
+    }
+
+    .action-btns .btn {
+        padding: 4px 10px;
+        font-size: 12px;
+    }
+}
