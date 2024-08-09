@@ -9,7 +9,8 @@ build_job:
   script:
     - npm install -g @angular/cli
     - npm install
-    - ng build --prod --output-path=dist
+    - ng build --configuration production --output-path=dist
+    
   artifacts:
     paths:
       - dist/
