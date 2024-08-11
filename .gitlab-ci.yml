@@ -9,7 +9,7 @@ build_job:
   script:
     - npm install -g @angular/cli
     - npm install
-    - ng build --configuration production --output-path=dist
+    - ng build --configuration production --output-path=dist --base-href /collegeHubNepal/
     
   artifacts:
     paths:
