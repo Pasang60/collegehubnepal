@@ -25,16 +25,15 @@ deploy_to_github_pages:
     - apk add --no-cache git
     - git config --global user.name "${GITHUB_USER_FULL_NAME}"
     - git config --global user.email "${GITHUB_USE_EMAIL}"
-    - git clone --branch gh-pages https://github.com/${GITHUB_USERNAME}/chn-deployment.git deploy-repo || git clone https://github.com/${GITHUB_USERNAME}/chn-deployment.git deploy-repo
+    - git clone --branch gh-pages https://${GITHUB_USERNAME}:${GITHUB_TOKEN}@github.com/${GITHUB_USERNAME}/chn-deployment.git deploy-repo || git clone https://${GITHUB_USERNAME}:${GITHUB_TOKEN}@github.com/${GITHUB_USERNAME}/chn-deployment.git deploy-repo
     - cd deploy-repo
     - git checkout -B gh-pages  # Create the branch if it does not exist
-    - rm -rf *  # Remove all existing files in the branch
-    - cp -r ../dist/browser/* .  # Copy built files from the subdirectory
+    - rm -rf *
+    - cp -r ../dist/browser/* .
     - git add .
-    - git commit -m "Deploy Angular app to GitHub Pages" || echo "No changes to commit"
+    - git commit -m "Deploy Angular app to GitHub Pages"
     - git push origin gh-pages
   only:
     - main  # Adjust according to your main branch name
   dependencies:
     - build_job
-
