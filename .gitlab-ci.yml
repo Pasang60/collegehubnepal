@@ -2,38 +2,36 @@ stages:
   - build
   - deploy
 
-# Define the build stage
 build_job:
   stage: build
-  image: node:18  # Use an appropriate Node.js version
+  image: node:18
   script:
-    - npm install -g @angular/cli  # Install Angular CLI globally
-    - npm install  # Install project dependencies
-    - ng build --configuration production --output-path=dist --base-href=/collegeHubNepal/  # Build the project
+    - npm install -g @angular/cli
+    - rm -rf node_modules/
+    - npm install
+    - ng build --configuration=production --output-path=dist --base-href=/collegeHubNepal/
   artifacts:
     paths:
-      - dist/  # Save the build output
+      - dist/
   only:
-    - main  # Run this job only for the main branch
+    - main
 
-# Define the deploy stage
 deploy_to_github_pages:
   stage: deploy
-  image: alpine:latest  # Use a lightweight image for the deployment step
+  image: alpine:latest
   script:
-    - apk add --no-cache git  # Install git
-    - git config --global user.name "${GITHUB_USER_FULL_NAME}"  # Set Git user name
-    - git config --global user.email "${GITHUB_USER_EMAIL}"  # Set Git user email
-    # Use a PAT in the Git URL for authentication
+    - apk add --no-cache git
+    - git config --global user.name "${GITHUB_USER_FULL_NAME}"
+    - git config --global user.email "${GITHUB_USER_EMAIL}"
     - git clone --branch gh-pages https://${GITHUB_USERNAME}:${GITHUB_TOKEN}@github.com/${GITHUB_USERNAME}/chn-deployment.git deploy-repo || git clone https://${GITHUB_USERNAME}:${GITHUB_TOKEN}@github.com/${GITHUB_USERNAME}/chn-deployment.git deploy-repo
     - cd deploy-repo
-    - git checkout -B gh-pages  # Create and switch to the gh-pages branch
-    - rm -rf *  # Clear the previous deployment files
-    - cp -r ../dist/* .  # Copy the new build files
-    - git add .  # Stage the changes
-    - git commit -m "Deploy Angular app to GitHub Pages" || echo "No changes to commit"  # Commit changes if any
-    - git push origin gh-pages  # Push to GitHub Pages branch
+    - git checkout -B gh-pages
+    - rm -rf *
+    - cp -r ../dist/* .
+    - git add .
+    - git commit -m "Deploy Angular app to GitHub Pages" || echo "No changes to commit"
+    - git push origin gh-pages
   only:
-    - main  # Run this job only for the main branch
+    - main
   dependencies:
-    - build_job  # Ensure this job runs after the build_job
+    - build_job
