@@ -26,8 +26,7 @@
           "options": {
             "build": {
               "options": {
-                "outputPath": "dist",
-                "baseHref": "/collegeHubNepal/"
+                "outputPath": "dist/collegeHubNepal"
               }
             },
             "index": "src/index.html",
