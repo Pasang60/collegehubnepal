@@ -9,7 +9,7 @@ build_job:
   script:
     - npm install -g @angular/cli
     - npm install
-    - ng build --configuration production --output-path=dist --base-href /collegeHubNepal/
+    - ng build --configuration production --output-path=dist --base-href=/collegeHubNepal/
     
   artifacts:
     paths:
@@ -29,7 +29,7 @@ deploy_to_github_pages:
     - cd deploy-repo
     - git checkout -B gh-pages  # Create the branch if it does not exist
     - rm -rf *
-    - cp -r ../dist/browser/* .
+    - cp -r ../dist/* .
     - git add .
     - git commit -m "Deploy Angular app to GitHub Pages"
     - git push origin gh-pages
