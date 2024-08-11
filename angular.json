@@ -24,7 +24,12 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/college-hub-nepal",
+            "build": {
+              "options": {
+                "outputPath": "dist",
+                "baseHref": "/collegeHubNepal/"
+              }
+            },
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -56,8 +61,7 @@
             ],
             "server": "src/main.server.ts",
             "prerender": false,
-            "ssr": false,
-            "baseHref": "/browser/"
+            "ssr": false
           },
           "configurations": {
             "production": {
