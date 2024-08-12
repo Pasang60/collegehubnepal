@@ -24,11 +24,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "build": {
-              "options": {
-                "outputPath": "dist/collegeHubNepal"
-              }
-            },
+            "outputPath": "dist/collegeHubNepal",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
