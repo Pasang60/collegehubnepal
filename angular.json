@@ -72,7 +72,9 @@
                   "maximumError": "5mb"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "outputPath": "dist",
+              "baseHref": "/collegeHubNepal/"
             },
             "development": {
               "optimization": false,
