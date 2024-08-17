@@ -9,7 +9,7 @@ build_job:
     - npm install -g @angular/cli
     - npm install
     - npm install -g angular-cli-ghpages
-    - ng build --configuration=production --base-href
+    - ng build --configuration=production --base-href /college-hub-nepal//
     - ngh --dir dist/browser/
   artifacts:
     paths:
