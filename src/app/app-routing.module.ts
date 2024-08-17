@@ -36,7 +36,7 @@ const routes: Routes = [
 
 @NgModule({
   imports: [
-    RouterModule.forRoot(routes, {preloadingStrategy: PreloadAllModules, useHash: true, scrollPositionRestoration: 'enabled'})
+    RouterModule.forRoot(routes, {preloadingStrategy: PreloadAllModules, useHash: false, scrollPositionRestoration: 'enabled'})
   ],
   exports: [RouterModule]
 })

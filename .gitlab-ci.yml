@@ -9,7 +9,8 @@ build_job:
     - npm install -g @angular/cli
     - npm install
     - npm install -g angular-cli-ghpages
-    - ng build --configuration=production
+    - ng build --configuration=production --base-href
+    - ngh --dir dist/browser/
   artifacts:
     paths:
       - dist/
@@ -27,7 +28,7 @@ deploy_to_github_pages:
     - cd deploy-repo
     - git checkout -B gh-pages
     - rm -rf *   # Remove all existing files
-    - cp -r ../dist/* .  # Copy new build files
+    - cp -r ../dist/browser/* .  # Copy new build files
     - git add -A  # Stage all changes, including deletions
     - git commit -m "Clean deploy Angular app to GitHub Pages" || echo "No changes to commit"
     - git push origin gh-pages
