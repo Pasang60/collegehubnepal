@@ -72,9 +72,7 @@
                   "maximumError": "5mb"
                 }
               ],
-              "outputHashing": "all",
-              "outputPath": "dist",
-              "baseHref": "/"
+              "outputHashing": "all"
             },
             "development": {
               "optimization": false,
