@@ -7,9 +7,9 @@ build_job:
   image: node:18
   script:
     - npm install -g @angular/cli
-    - rm -rf node_modules/
     - npm install
-    - ng build --configuration=production --output-path=dist --base-href=/collegeHubNepal/
+    - npm install -g angular-cli-ghpages
+    - ng build --configuration=production
   artifacts:
     paths:
       - dist/
