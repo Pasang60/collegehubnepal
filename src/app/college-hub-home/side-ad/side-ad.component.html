@@ -1,11 +1,15 @@
-<div class="wrapper">
-    @for(ad of sideAdsData; track ad.id){
-        <div class="side-ads">
-            <div class="side-ad mb-3">
-                <a href="{{ad.link}}">
-                    <img src="{{ad.image}}" alt="{{ad.altText}}">
-                </a>
-            </div>
+<div class="wrapper my-3">
+    <div class="row">
+      <div
+        class="col-lg-3 col-md-4 col-sm-6 col-12 mb-3"
+        *ngFor="let ad of adBoxData; trackBy: ad?.id"
+      >
+        <div class="box">
+          <a [href]="ad.link" target="_blank">
+            <img [src]="ad.image" [alt]="ad.altText" />
+          </a>
         </div>
-    }
+      </div>
+    </div>
 </div>
+  
