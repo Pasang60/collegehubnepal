@@ -2,36 +2,37 @@ stages:
   - build
   - deploy
 
-# Define your build stage
 build_job:
   stage: build
-  image: node:18  # Use an appropriate Node.js version
+  image: node:18
   script:
     - npm install -g @angular/cli
     - npm install
-    - ng build --prod --output-path=dist
+    - npm install -g angular-cli-ghpages
+    - ng build --configuration=production --base-href /college-hub-nepal//
+    - ngh --dir dist/browser/
   artifacts:
     paths:
       - dist/
   only:
-    - main  # Adjust according to your main branch name
+    - main
 
-# Define your deploy stage
 deploy_to_github_pages:
   stage: deploy
   image: alpine:latest
   script:
     - apk add --no-cache git
     - git config --global user.name "${GITHUB_USER_FULL_NAME}"
-    - git config --global user.email "${GITHUB_USE_EMAIL}"
+    - git config --global user.email "${GITHUB_USER_EMAIL}"
     - git clone --branch gh-pages https://${GITHUB_USERNAME}:${GITHUB_TOKEN}@github.com/${GITHUB_USERNAME}/chn-deployment.git deploy-repo || git clone https://${GITHUB_USERNAME}:${GITHUB_TOKEN}@github.com/${GITHUB_USERNAME}/chn-deployment.git deploy-repo
     - cd deploy-repo
-    - rm -rf *
-    - cp -r ../dist/* .
-    - git add .
-    - git commit -m "Deploy Angular app to GitHub Pages"
+    - git checkout -B gh-pages
+    - rm -rf *   # Remove all existing files
+    - cp -r ../dist/browser/* .  # Copy new build files
+    - git add -A  # Stage all changes, including deletions
+    - git commit -m "Clean deploy Angular app to GitHub Pages" || echo "No changes to commit"
     - git push origin gh-pages
   only:
-    - main  # Adjust according to your main branch name
+    - main
   dependencies:
     - build_job
