@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { adBox } from '../../../assets/mock-data/ad-box.json';
+import { AdService } from '../../services/ad.service';
 
 @Component({
   selector: 'app-ad-boxes',
@@ -7,5 +7,14 @@ import { adBox } from '../../../assets/mock-data/ad-box.json';
   styleUrl: './ad-boxes.component.scss'
 })
 export class AdBoxesComponent {
-  adBoxData = adBox;
+  adBoxData: any[] = [];
+ad: any;
+
+  constructor(private adBoxService: AdService) {}
+
+  ngOnInit(): void {
+    this.adBoxService.getAdBoxData().subscribe((data) => {
+      this.adBoxData = data;
+    });
+  }
 }
