@@ -22,21 +22,26 @@
                         <div class="row g-3">
                             @for(university of universitiesData; track university.slug){
                             <div class="col-12 col-md-6 col-lg-4">
-                                <div class="card h-100 d-flex flex-column">
-                                    <img src="{{university.cover_image}}" alt="university image"
-                                        class="card-img-top universities-img"
-                                        (click)="viewUniversityDetails(university.slug)">
+                                <div class="card h-100 d-flex flex-column" (click)="
+                                    viewUniversityDetails(university.slug)">
+<!--                                    <img src="{{university.cover_image}}" alt="university image"-->
+<!--                                        class="card-img-top universities-img"-->
+<!--                                        (click)="viewUniversityDetails(university.slug)">-->
                                     <div class="card-body mt-auto">
                                         <h6 class="custom-primary-color"
                                             (click)="viewUniversityDetails(university.slug)">{{
-                                            university.title }}</h6>
+                                            university.name }}</h6>
+                                        <p class="card-text text-muted">
+                                            {{ university.description | slice: 0: 1000 }}...
+                                            <span class="text-primary">Read more</span>
+                                        </p>
                                         <!-- <div class="d-flex gap-2 align-items-center my-2 text-muted">
                                             <i class="fa-solid fa-building-columns"></i>
                                             <small>{{ university.affiliations[0].title }}</small>
                                         </div> -->
                                         <div class="d-flex gap-2 align-items-center my-2 text-muted">
                                             <i class="fa-solid fa-location-dot"></i>
-                                            <small>{{ university.full_address }}</small>
+                                            <small>{{ university.boardType }}</small>
                                         </div>
                                     </div>
                                 </div>
