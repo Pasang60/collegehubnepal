@@ -4,7 +4,7 @@
         class="col-lg-3 col-md-4 col-sm-6 col-12 mb-3"
         *ngFor="let ad of adBoxData; trackBy: ad?.id"
       >
-        <div class="box">
+        <div class="side-ad">
           <a [href]="ad.link" target="_blank">
             <img [src]="ad.image" [alt]="ad.altText" />
           </a>
