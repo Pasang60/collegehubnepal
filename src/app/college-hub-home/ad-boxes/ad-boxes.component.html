@@ -1,15 +1,50 @@
-<div class="wrapper my-3">
-    <div class="row">
-      <div
-        class="col-lg-3 col-md-4 col-sm-6 col-12 mb-3"
-        *ngFor="let ad of adBoxData; trackBy: ad?.id"
-      >
-        <div class="box">
-          <a [href]="ad.link" target="_blank">
-            <img [src]="ad.image" [alt]="ad.altText"/>
+<div class="ad-boxes-container">
+  <div class="ad-boxes-wrapper">
+    <div class="ad-row">
+      <ng-container *ngIf="adBoxData.length > 0">
+        <div 
+          *ngFor="let ad of adBoxData | slice:0:4; let i = index" 
+          class="ad-box-item"
+          [ngClass]="getBreakpointClass(i)"
+        >
+          <a 
+            [href]="ad.creative.redirectUrl" 
+            target="_blank" 
+            class="ad-link"
+            [attr.aria-label]="'Advertisement: ' + ad.creative.name"
+          >
+            <div class="ad-container">
+              <img
+                [src]="ad.creative.filePath"
+                [alt]="ad.creative.name"
+                class="ad-image"
+                loading="lazy"
+              />
+            </div>
           </a>
         </div>
+      </ng-container>
+
+      <!-- Placeholder for fewer than 4 ads -->
+      <ng-container *ngIf="adBoxData.length > 0 && adBoxData.length < 4">
+        <div 
+          *ngFor="let placeholder of getPlaceholders(); let i = index" 
+          class="ad-box-item ad-placeholder"
+          [ngClass]="getBreakpointClass(adBoxData.length + i)"
+        >
+          <div class="ad-container"></div>
+        </div>
+      </ng-container>
+
+      <!-- Loading state -->
+      <div *ngIf="loading" class="ad-loading">
+        <div class="spinner"></div>
+      </div>
+
+      <!-- No ads state -->
+      <div *ngIf="!loading && adBoxData.length === 0" class="no-ads-message">
+        <p>No ads available</p>
       </div>
     </div>
   </div>
-  
+</div>
