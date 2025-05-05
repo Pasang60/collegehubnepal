@@ -1,15 +1,32 @@
-<div class="wrapper my-3">
-    <div class="row">
-      <div
-        class="col-lg-3 col-md-4 col-sm-6 col-12 mb-3"
-        *ngFor="let ad of adBoxData; trackBy: ad?.id"
+<div class="side-ad-container">
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-placeholder">
+    <div 
+      *ngFor="let i of [1, 2, 3, 4]" 
+      class="ad-placeholder animate-pulse" 
+      [style.height.px]="adHeight"
+    ></div>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error" class="error-message">
+    Unable to load advertisements
+  </div>
+
+  <!-- Ads Display -->
+  <div *ngIf="!loading && !error" class="ad-wrapper">
+    <div class="ad-grid">
+      <div 
+        class="ad-box" 
+        *ngFor="let ad of adItems; trackBy: trackById"
+        [style.height.px]="adHeight"
+        [style.width]="adWidth"
       >
-        <div class="box">
-          <a [href]="ad.link" target="_blank">
-            <img [src]="ad.image" [alt]="ad.altText" />
-          </a>
-        </div>
+        <a [href]="ad.link" target="_blank" rel="noopener" class="ad-link">
+          <img [src]="ad.image" [alt]="ad.altText" class="ad-image" loading="lazy" />
+          <span class="ad-title">{{ ad.title }}</span>
+        </a>
       </div>
     </div>
+  </div>
 </div>
-  

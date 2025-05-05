@@ -16,34 +16,14 @@ export class AdService {
   getAdBoxData() {
     return this.http
       .get<any>(
-        `${this.apiUrl}/placement?page=0&size=10&placementType=HEADER&adCreativeStatus=APPROVED`
-      )
-      .pipe(
-        // Transform API response to flat ad format
-        map((res) => {
-          const content = res.data?.content || [];
-          const creatives = content.map((item: any) => ({
-            id: item.creative.id,
-            image: this.sanitizeFilePath(item.creative.filePath),
-            link: item.creative.redirectUrl,
-            altText: item.creative.name,
-          }));
-          return creatives;
-        }),
-        // Fallback to mock data if API fails
-        catchError((error) => {
-          console.error('API call failed, falling back to mock data:', error);
-          return this.http.get<any>(this.mockDataUrlForAdBox).pipe(
-            map((mockData) => mockData.adBox || [])
-          );
-        })
+        `${this.apiUrl}/placement?page=0&size=10&placementType=HEADER&bookingStatus=APPROVED`
       );
   }
 
   getSidebarAdBoxData() {
     return this.http
       .get<any>(
-        `${this.apiUrl}/placement?page=0&size=15&placementType=SIDEBAR&adCreativeStatus=APPROVED`
+        `${this.apiUrl}/placement?page=0&size=15&placementType=SIDEBAR&bookingStatus=APPROVED`
       )
       .pipe(
         // Transform API response to flat ad format
