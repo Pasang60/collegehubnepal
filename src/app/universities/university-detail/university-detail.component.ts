@@ -10,6 +10,7 @@ import { UniversityService } from '../university.service';
 })
 export class UniversityDetailComponent implements OnInit {
   boardData: any = null;
+  safeDescription: SafeHtml | null = null;
   safeMapUrl: SafeHtml | null = null;
 
   constructor(
@@ -32,7 +33,8 @@ export class UniversityDetailComponent implements OnInit {
       next: (response) => {
         if (response.status) {
           this.boardData = response.data;
-          this.safeMapUrl = this.sanitizer.bypassSecurityTrustHtml(this.boardData.mapUrl);
+          this.safeDescription = this.sanitizer.bypassSecurityTrustHtml(this.boardData.description);
+          this.safeMapUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.boardData.mapUrl);
         }
       },
       error: (err) => {
