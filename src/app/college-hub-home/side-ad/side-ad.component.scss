@@ -1,11 +1,79 @@
-.side-ad{
-    height: 150px;
-    width: 100%;
-    overflow: hidden;
-
-    img{
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
+.side-ad-container {
+    margin: 1rem 0;
+  
+    .ad-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
     }
-}
+  }
+  
+  .ad-box {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+  
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    }
+  
+    &[data-sponsored="true"] {
+      border: 1px solid #f0c14b;
+    }
+  }
+  
+  .ad-link {
+    display: block;
+    height: 100%;
+    width: 100%;
+    position: relative;
+    text-decoration: none;
+  }
+  
+  .ad-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .sponsored-tag {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+  }
+  
+  .ad-title {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+    color: white;
+    padding: 1rem 0.5rem 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  
+  .loading-placeholder {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  
+    .ad-placeholder {
+      background-color: #e0e0e0;
+    }
+  }
+  
+  .error-message {
+    padding: 1rem;
+    text-align: center;
+    color: #d32f2f;
+    background-color: #ffebee;
+  }
