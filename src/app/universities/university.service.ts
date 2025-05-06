@@ -15,4 +15,8 @@ export class UniversityService {
     return this.httpClient.get<any>(`${this.baseUrl}`);
   }
 
+  getBoardBySlug(slug: string): Observable<any> {
+    return this.httpClient.get<any>(`${this.baseUrl}/${slug}`);
+  }
+
 }
