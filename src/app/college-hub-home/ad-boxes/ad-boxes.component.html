@@ -1,50 +1,45 @@
 <div class="ad-boxes-container">
   <div class="ad-boxes-wrapper">
     <div class="ad-row">
-      <ng-container *ngIf="adBoxData.length > 0">
-        <div 
-          *ngFor="let ad of adBoxData | slice:0:4; let i = index" 
-          class="ad-box-item"
-          [ngClass]="getBreakpointClass(i)"
-        >
-          <a 
-            [href]="ad.creative.redirectUrl" 
-            target="_blank" 
-            class="ad-link"
-            [attr.aria-label]="'Advertisement: ' + ad.creative.name"
-          >
-            <div class="ad-container">
-              <img
-                [src]="ad.creative.filePath"
-                [alt]="ad.creative.name"
-                class="ad-image"
-                loading="lazy"
-              />
-            </div>
-          </a>
-        </div>
-      </ng-container>
 
-      <!-- Placeholder for fewer than 4 ads -->
-      <ng-container *ngIf="adBoxData.length > 0 && adBoxData.length < 4">
-        <div 
-          *ngFor="let placeholder of getPlaceholders(); let i = index" 
-          class="ad-box-item ad-placeholder"
-          [ngClass]="getBreakpointClass(adBoxData.length + i)"
-        >
-          <div class="ad-container"></div>
-        </div>
-      </ng-container>
-
-      <!-- Loading state -->
+      <!-- loading spinner -->
       <div *ngIf="loading" class="ad-loading">
         <div class="spinner"></div>
       </div>
 
-      <!-- No ads state -->
-      <div *ngIf="!loading && adBoxData.length === 0" class="no-ads-message">
-        <p>No ads available</p>
-      </div>
+      <!-- once loaded, render slots -->
+      <ng-container *ngIf="!loading">
+        <div
+          *ngFor="let ad of adBoxSlots; let i = index; trackBy: trackByIndex"
+          class="ad-box-item"
+          [ngClass]="'ad-position-' + (i + 1)"
+        >
+          <!-- if there's an Ad, render it -->
+          <ng-container *ngIf="ad">
+            <a
+              [href]="ad.creative.redirectUrl"
+              target="_blank"
+              class="ad-link"
+              [attr.aria-label]="'Advertisement: ' + ad.creative.name"
+            >
+              <div class="ad-container">
+                <img
+                  [src]="ad.creative.filePath"
+                  [alt]="ad.creative.name"
+                  class="ad-image"
+                  loading="lazy"
+                />
+              </div>
+            </a>
+          </ng-container>
+
+          <!-- otherwise placeholder -->
+          <ng-container *ngIf="!ad">
+            <div class="ad-container ad-placeholder"></div>
+          </ng-container>
+        </div>
+      </ng-container>
+
     </div>
   </div>
 </div>

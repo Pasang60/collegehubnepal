@@ -7,49 +7,20 @@ import { environment } from '../../environments/environment.development';
   providedIn: 'root',
 })
 export class AdService {
-  private apiUrl = environment.backendBaseV1 + '/advertisement-bookings';
-  private mockDataUrlForAdBox = 'assets/mock-data/ad-box.json'; // Path to the mock JSON file
-  private mockDataUrlForSidebar = 'assets/mock-data/side-ads.json'; // Path to the mock JSON file
+  private apiUrl = environment.backendBaseV1;
+  private mockDataUrlForSidebar = 'assets/mock-data/sidebar-ad-box.json'; // Path to your mock data file
 
   constructor(private http: HttpClient) {}
 
-  getAdBoxData() {
-    return this.http
-      .get<any>(
-        `${this.apiUrl}/placement?page=0&size=10&placementType=HEADER&bookingStatus=APPROVED`
-      );
+  getHeaderPlacements() {
+    return this.http.get<any>(`${this.apiUrl}/advertisement-placements?page=0&size=10&placementType=HEADER`);
+  }
+  
+  getCurrentBooking(placementId: number) {
+    return this.http.get<any>(`${this.apiUrl}/advertisement-bookings/current-booking/${placementId}`);
   }
 
-  getSidebarAdBoxData() {
-    return this.http
-      .get<any>(
-        `${this.apiUrl}/placement?page=0&size=15&placementType=SIDEBAR&bookingStatus=APPROVED`
-      )
-      .pipe(
-        // Transform API response to flat ad format
-        map((res) => {
-          const content = res.data?.content || [];
-          const creatives = content.map((item: any) => ({
-            id: item.creative.id,
-            image: this.sanitizeFilePath(item.creative.filePath),
-            link: item.creative.redirectUrl,
-            altText: item.creative.name,
-          }));
-          return creatives;
-        }),
-        // Fallback to mock data if API fails
-        catchError((error) => {
-          console.error('API call failed, falling back to mock data:', error);
-          return this.http.get<any>(this.mockDataUrlForSidebar).pipe(
-            map((mockData) => mockData.adBox || [])
-          );
-        })
-      );
-  }
-
-  // Optional: sanitize file paths if needed
-  private sanitizeFilePath(filePath: string): string {
-    if (!filePath) return '';
-    return decodeURIComponent(filePath); // Adjust or clean up as needed
+  getSidebarPlacements() {
+    return this.http.get<any>(`${this.apiUrl}/advertisement-placements?page=0&size=15&placementType=SIDEBAR`);
   }
 }

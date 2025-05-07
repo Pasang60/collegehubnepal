@@ -1,5 +1,7 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { AdService } from '../../services/ad.service';
+import { forkJoin, of } from 'rxjs';
+import { catchError, finalize, map } from 'rxjs/operators';
 
 export interface AdItem {
   id: string;
@@ -15,11 +17,12 @@ export interface AdItem {
   styleUrls: ['./side-ad.component.scss']
 })
 export class SideAdComponent implements OnInit {
-  @Input() maxAds = 10; // Maximum number of ads to display
-  @Input() adHeight = 150; // Dynamic height for ads
-  @Input() adWidth = '100%'; // Dynamic width for ads
+  @Input() maxAds = 15;       // maximum number of slots
+  @Input() adHeight = 150;
+  @Input() adWidth = '100%';
 
-  adItems: AdItem[] = [];
+  // each element is either an AdItem or null (for placeholder)
+  adSlots: (AdItem | null)[] = [];
   loading = true;
   error = false;
 
@@ -29,22 +32,56 @@ export class SideAdComponent implements OnInit {
     this.loadAds();
   }
 
-  loadAds(): void {
+  private loadAds(): void {
     this.loading = true;
-    this.adService.getSidebarAdBoxData().subscribe({
-      next: (data: AdItem[]) => {
-        this.adItems = data.slice(0, this.maxAds); // Limit ads to maxAds
-        this.loading = false;
-      },
-      error: (err) => {
-        console.error('Error loading ads:', err);
-        this.error = true;
-        this.loading = false;
-      }
-    });
+    this.error = false;
+
+    this.adService.getSidebarPlacements()
+      .pipe(finalize(() => (this.loading = false)))
+      .subscribe({
+        next: (response: any) => {
+          const placements = response.data?.content || [];
+          const slotCount = Math.min(placements.length, this.maxAds);
+
+          // prepare empty slots
+          const slots: (AdItem | null)[] = Array(slotCount).fill(null);
+
+          // build one Observable per placement
+          const calls = placements.slice(0, slotCount).map((pl: { id: string; orderIndex: number }) =>
+            this.adService.getCurrentBooking(Number(pl.id)).pipe(
+              map(res => ({ booking: res.data, placement: pl })),
+              catchError(() => of(null))
+            )
+          );
+
+          forkJoin<(null | { booking: any; placement: any })[]>(calls).subscribe((results: (null | { booking: any; placement: any })[]) => {
+            results.forEach((item: null | { booking: any; placement: any }) => {
+              if (item?.booking?.status === 'APPROVED') {
+                const idx = item.placement.orderIndex - 1;
+                if (idx >= 0 && idx < slotCount) {
+                  const creative = item.booking.creative;
+                  slots[idx] = {
+                    id: item.booking.bookingId.toString(),
+                    title: creative.name,
+                    image: creative.filePath,
+                    link: creative.redirectUrl,
+                    altText: creative.name
+                  };
+                }
+              }
+            });
+
+            this.adSlots = slots;
+          });
+        },
+        error: err => {
+          console.error('Error loading sidebar placements:', err);
+          this.error = true;
+        }
+      });
   }
 
-  trackById(index: number, item: AdItem): string {
-    return item.id;
+  trackByIndex(i: number): number {
+    return i;
   }
 }
