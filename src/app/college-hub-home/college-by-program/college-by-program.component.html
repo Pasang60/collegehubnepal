@@ -7,12 +7,11 @@
         <div class="col-md-8">
             <div class="chips-container">
                 <div class="chips">
-                    @for (program of programsData; track program.programId) {
-                    <a class="chip">{{ program.programName }}</a>
+                    @for (program of programsData; track program.slug) {
+                    <a (click)="navigateToProgramDetails(program.slug)" class="chip">{{ program.name }}</a>
                     }
                 </div>
-                <button class="btn btn-sm primary-button mt-3 d-block mx-auto">View All Courses</button>
-            </div>
+              <button class="btn btn-sm primary-button mt-3 d-block mx-auto" (click)="navigateToProgram()">View All Courses</button>            </div>
         </div>
     </div>
 </div>
