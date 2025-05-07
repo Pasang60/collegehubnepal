@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { AdService } from '../../services/ad.service';
-import { Subscription } from 'rxjs';
-import { finalize } from 'rxjs/operators';
+import { Subscription, forkJoin, of } from 'rxjs';
+import { finalize, map, catchError } from 'rxjs/operators';
 
 interface Ad {
   creative: {
@@ -12,6 +12,7 @@ interface Ad {
   placement: {
     placementType: string;
     dimension: string;
+    orderIndex: number;
   };
   status: string;
 }
@@ -22,63 +23,68 @@ interface Ad {
   styleUrls: ['./ad-boxes.component.scss']
 })
 export class AdBoxesComponent implements OnInit, OnDestroy {
-  adBoxData: Ad[] = [];
+  // This will be an array of length MAX_ADS where each slot is either Ad or null
+  adBoxSlots: (Ad | null)[] = [];
   loading = true;
   private subscription: Subscription | null = null;
   
-  // Maximum number of ads to display
-  readonly MAX_ADS = 4;
-  
+  readonly MAX_ADS = 4;  // number of header slots
+
   constructor(private adService: AdService) {}
 
   ngOnInit(): void {
+    // initialize all slots to null
+    this.adBoxSlots = Array(this.MAX_ADS).fill(null);
     this.loadAds();
   }
 
   ngOnDestroy(): void {
-    if (this.subscription) {
-      this.subscription.unsubscribe();
-    }
+    this.subscription?.unsubscribe();
   }
 
   loadAds(): void {
     this.loading = true;
-    this.subscription = this.adService.getAdBoxData()
-      .pipe(
-        finalize(() => this.loading = false)
-      )
+
+    this.subscription = this.adService.getHeaderPlacements()
+      .pipe(finalize(() => this.loading = false))
       .subscribe({
-        next: (response) => {
-          // Filter for header ads that are approved
-          const headerAds = response.data.content.filter(
-            (ad: Ad) => ad.placement.placementType === 'HEADER' && 
-                       ad.status === 'APPROVED' 
-                      //  &&
-                      //  ad.placement.dimension === '300x80'
-          );
+        next: response => {
+          const placements = response.data.content;
           
-          // Take only the first 4 ads
-          this.adBoxData = headerAds.slice(0, this.MAX_ADS);
+          // build an array of observables for each placement's current booking
+          const calls = placements.map((pl: { id: number; orderIndex: number }) =>
+            this.adService.getCurrentBooking(pl.id).pipe(
+              map(res => ({ booking: res.data, placement: pl })),
+              catchError(() => of(null))
+            )
+          );
+
+          forkJoin<(typeof calls)[number][]>(calls).subscribe(results => {
+            // reset slots
+            this.adBoxSlots = Array(this.MAX_ADS).fill(null);
+
+            results.forEach(item => {
+              if (item?.booking?.status === 'APPROVED') {
+                const slotIdx = item.placement.orderIndex - 1;
+                if (slotIdx >= 0 && slotIdx < this.MAX_ADS) {
+                  this.adBoxSlots[slotIdx] = {
+                    creative: item.booking.creative,
+                    placement: item.booking.placement,
+                    status: item.booking.status
+                  };
+                }
+              }
+            });
+          });
         },
-        error: (error) => {
-          console.error('Error loading header ads:', error);
-          this.adBoxData = [];
+        error: err => {
+          console.error('Error fetching header placements:', err);
+          // leave slots all null
         }
       });
   }
 
-  /**
-   * Returns the appropriate class for responsive behavior based on position
-   */
-  getBreakpointClass(index: number): string {
-    return `ad-position-${index + 1}`;
-  }
-
-  /**
-   * Creates placeholders to fill the grid if we have fewer than 4 ads
-   */
-  getPlaceholders(): any[] {
-    const placeholderCount = this.MAX_ADS - this.adBoxData.length;
-    return placeholderCount > 0 ? new Array(placeholderCount) : [];
+  trackByIndex(index: number, _item: Ad | null): number {
+    return index;
   }
 }
