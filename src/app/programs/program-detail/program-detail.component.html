@@ -88,14 +88,19 @@
         <div class="row d-flex align-items-center">
           <div class="col-md-2">
             <div class="logo">
-              <img src="../../../assets/images/aadim-logo.jpg" class="img-fluid" alt="college logo">
+              <img *ngIf="programData?.imageUrl; else defaultImage" [src]="programData?.imageUrl" class="img-fluid" alt="college logo">
+              <ng-template #defaultImage>
+                <div class="default-logo">
+                  {{ programData?.name?.charAt(0) | uppercase }}
+                </div>
+              </ng-template>
             </div>
           </div>
           <div class="col-md-10">
             <div class="d-flex flex-column mt-3">
               <h3 class="custom-primary-color fw-bold">{{ programData?.name }}</h3>
               <p class="my-1">{{ programData?.slug }} . {{ programData?.board?.name }}</p>
-              <p>Bachelors . {{ programData?.duration }} years</p>
+              <p>Bachelors . {{ programData?.duration }}</p>
             </div>
           </div>
         </div>

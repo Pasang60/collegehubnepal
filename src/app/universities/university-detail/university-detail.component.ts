@@ -1,10 +1,45 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { UniversityService } from '../university.service';
 
 @Component({
   selector: 'app-university-detail',
   templateUrl: './university-detail.component.html',
-  styleUrl: './university-detail.component.scss'
+  styleUrls: ['./university-detail.component.scss']
 })
-export class UniversityDetailComponent {
+export class UniversityDetailComponent implements OnInit {
+  boardData: any = null;
+  safeDescription: SafeHtml | null = null;
+  safeMapUrl: SafeHtml | null = null;
 
+  constructor(
+    private universityService: UniversityService,
+    private route: ActivatedRoute,
+    private sanitizer: DomSanitizer
+  ) {}
+
+  ngOnInit(): void {
+    const slug = this.route.snapshot.paramMap.get('slug');
+    if (slug) {
+      this.fetchBoardData(slug);
+    } else {
+      console.error('Slug not found in the URL');
+    }
+  }
+
+  private fetchBoardData(slug: string): void {
+    this.universityService.getBoardBySlug(slug).subscribe({
+      next: (response) => {
+        if (response.status) {
+          this.boardData = response.data;
+          this.safeDescription = this.sanitizer.bypassSecurityTrustHtml(this.boardData.description);
+          this.safeMapUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.boardData.mapUrl);
+        }
+      },
+      error: (err) => {
+        console.error('Error fetching board data:', err);
+      }
+    });
+  }
 }

@@ -14,4 +14,13 @@ export class CollegeService {
   getAllColleges(page: number = 0, size: number = 10): Observable<any> {
     return this.httpClient.get<any>(`${this.baseUrl}?page=${page}&size=${size}`);
   }
+
+  getCollegeById(id: number): Observable<any> {
+    return this.httpClient.get<any>(`${this.baseUrl}/${id}`);
+  }
+
+  getCollegeBySlug(slug: string): Observable<any> {
+    return this.httpClient.get(`${this.baseUrl}/${slug}`);
+  }
+  
 }
