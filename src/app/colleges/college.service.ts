@@ -18,5 +18,9 @@ export class CollegeService {
   getCollegeById(id: number): Observable<any> {
     return this.httpClient.get<any>(`${this.baseUrl}/${id}`);
   }
+
+  getCollegeBySlug(slug: string): Observable<any> {
+    return this.httpClient.get(`${this.baseUrl}/${slug}`);
+  }
   
 }
