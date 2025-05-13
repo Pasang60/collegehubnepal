@@ -1,0 +1,30 @@
+<div class="wrapper" *ngIf="!loading && eventDetail; else loadingOrError">
+  <div class="custom-container">
+    <div class="row">
+      <div class="col-md-9">
+        <div class="event-detail">
+          <h4 class="custom-primary-color fw-bold">{{ eventDetail.title }}</h4>
+          <div class="date d-flex gap-3">
+            <p><strong>From:</strong> {{ eventDetail.effectiveFrom }}</p>
+            <p><strong>To:</strong> {{ eventDetail.effectiveTo }}</p>
+          </div>
+          <div class="event-img">
+            <img class="img-fluid" [src]="eventDetail.coverImageUrl" alt="{{ eventDetail.title }}">
+          </div>
+          <div class="event-venue mt-3">
+            <p><strong>Venue:</strong> {{ eventDetail.venue || 'Not specified' }}</p>
+          </div>
+          <div class="event-desc mt-4 lh-lg" [innerHTML]="eventDetail.content"></div>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <app-side-ad></app-side-ad>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #loadingOrError>
+  <div *ngIf="loading" class="text-center">Loading...</div>
+  <div *ngIf="error" class="text-danger text-center">{{ error }}</div>
+</ng-template>
