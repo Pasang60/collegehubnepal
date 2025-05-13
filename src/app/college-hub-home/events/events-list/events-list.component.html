@@ -1,0 +1,46 @@
+<div class="contents">
+  <div class="banner">
+    <div class="card banner-card">
+      <img src="assets/images/events-banner.jpg" class="card-img" alt="banner">
+      <div class="card-img-overlay d-flex align-items-center">
+        <div class="container d-flex align-items-center gap-3">
+          <div class="vertical-line"></div>
+          <h5 class="card-title text-light mb-0">Events</h5>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="custom-container">
+    <div class="row d-flex columns-container mt-4">
+      <div class="col-md-9 left-column" id="left-column">
+        <div class="wrapper">
+          <div class="events-container">
+            <div class="events-grid">
+              @for (item of events; track item) {
+                <div class="event-item border rounded">
+                  <img [src]="item.coverImageUrl" alt="{{ item.title }}" (click)="getNewsDetail(item.slug)">
+                  <div class="event-content p-4">
+                    <p class="event-date text-muted">
+                      From: {{ item.effectiveFrom }} To: {{ item.effectiveTo }}
+                    </p>
+                    <h6 class="custom-primary-color fw-bold event-title" (click)="getNewsDetail(item.slug)">
+                      {{ item.title }}
+                    </h6>
+                    <p class="event-venue"><strong>Venue:</strong> {{ item.venue || 'Not specified' }}</p>
+                    <p>{{ item.excerpt }}</p>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-3 right-column-wrapper" id="right-column-wrapper">
+        <div class="right-column" id="right-column">
+          <app-side-ad></app-side-ad>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

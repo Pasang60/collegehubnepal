@@ -1,0 +1,65 @@
+.wrapper {
+  padding: 2rem 0;
+
+  .custom-container {
+    .row {
+      .col-md-9 {
+        .event-detail {
+          h4 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+          }
+
+          .date {
+            font-size: 0.9rem;
+            color: #6c757d;
+
+            p {
+              margin: 0;
+            }
+          }
+
+          .event-img {
+            margin: 1.5rem 0;
+
+            img {
+              width: 100%;
+              border-radius: 0.5rem;
+            }
+          }
+
+          .event-venue{
+            font-size: 1rem;
+            margin-bottom: 1rem;
+
+            p {
+              margin: 0;
+              font-weight: bold;
+            }
+          }
+
+          .event-desc {
+            font-size: 1rem;
+            line-height: 1.6;
+          }
+        }
+      }
+
+      .col-md-3 {
+        app-side-ad {
+          margin-top: 2rem;
+        }
+      }
+    }
+  }
+}
+
+.text-center {
+  font-size: 1.2rem;
+  color: #6c757d;
+}
+
+.text-danger {
+  font-size: 1.2rem;
+  color: #dc3545;
+}
