@@ -16,8 +16,8 @@ const routes: Routes = [
     loadChildren: () => import('./programs/programs.module').then(m => m.ProgramsModule)
   },
   {
-    path: 'news',
-    loadChildren: () => import('./news/news.module').then(m => m.NewsModule)
+    path: 'events',
+    loadChildren: () => import('./college-hub-home/events/events.module').then(m => m.EventsModule)
   },
   {
     path: 'admission',
