@@ -1,0 +1,149 @@
+.banner-card {
+    height: 200px !important;
+    border: none;
+    border-radius: 0 !important;
+
+    .card-img {
+        border-radius: 0;
+    }
+
+    .card-img-overlay {
+        border: none;
+        border-radius: 0 !important;
+
+        .card-title {
+            font-size: 2rem !important;
+            font-weight: 700;
+        }
+
+        .vertical-line {
+            height: 70px;
+            width: 5px;
+            background-color: var(--secondary-color);
+        }
+    }
+}
+
+.card-img,
+.card-img-overlay {
+    height: 100%;
+    object-fit: cover;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+
+
+.custom-container {
+    position: relative;
+}
+
+.left-column {
+    flex: 1;
+}
+
+.right-column-wrapper {
+    position: relative;
+}
+
+.right-column {
+    position: sticky;
+    top: -45%;
+    overflow-y: auto;
+}
+
+
+.admission-list-wrapper {
+  padding: 20px 0;
+
+  .section-header {
+    h2 {
+      color: var(--primary-color);
+      position: relative;
+      display: inline-block;
+      
+      &:after {
+        content: '';
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background-color: var(--secondary-color);
+      }
+    }
+  }
+  
+  .admission-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 8px;
+    overflow: hidden;
+    
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1) !important;
+    }
+    
+    .college-logo {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      border-radius: 4px;
+      background-color: #f8f9fa;
+      padding: 5px;
+    }
+    
+    .course-title {
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #333;
+    }
+    
+    .course-info {
+      font-size: 14px;
+      color: #666;
+    }
+    
+    .course-desc {
+      margin-bottom: 15px;
+      font-size: 14px;
+      color: #555;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      
+      ::ng-deep p {
+        margin-bottom: 0;
+      }
+    }
+    
+    .admission-badge {
+      .badge {
+        padding: 5px 10px;
+        font-weight: 500;
+      }
+    }
+    
+    .card-footer {
+      .date-info {
+        font-size: 14px;
+      }
+    }
+  }
+  
+  .pagination {
+    .page-link {
+      color: var(--primary-color);
+      cursor: pointer;
+      
+      &:focus {
+        box-shadow: none;
+      }
+    }
+    
+    .page-item.active .page-link {
+      background-color: var(--primary-color);
+      border-color: var(--primary-color);
+    }
+  }
+}
