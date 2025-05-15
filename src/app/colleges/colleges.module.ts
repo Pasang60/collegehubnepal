@@ -6,6 +6,7 @@ import { CollegeListComponent } from './college-list/college-list.component';
 import { CollegeDetailComponent } from './college-detail/college-detail.component';
 import { PagesLayoutModule } from '../pages-layout/pages-layout.module';
 import { CollegeHubHomeModule } from '../college-hub-home/college-hub-home.module';
+import { ReactiveFormsModule } from '@angular/forms';
 
 
 @NgModule({
@@ -15,6 +16,7 @@ import { CollegeHubHomeModule } from '../college-hub-home/college-hub-home.modul
   ],
   imports: [
     CommonModule,
+    ReactiveFormsModule,
     CollegesRoutingModule,
     PagesLayoutModule,
     CollegeHubHomeModule
