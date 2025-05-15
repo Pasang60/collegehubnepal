@@ -21,10 +21,6 @@
 
                     <!-- Admission List Component -->
                     <div class="admission-list-wrapper">
-                        <div class="section-header mb-4">
-                            <h2 class="fw-bold">Current Admission Notices</h2>
-                            <p class="text-muted">Find open admissions at top colleges and universities</p>
-                        </div>
 
                         <!-- Show loading spinner while data is loading -->
                         <div *ngIf="loading" class="text-center py-5">
@@ -68,7 +64,7 @@
                                         <div class="card-body">
                                             <div class="admission-badge mb-3">
                                                 <span class="badge bg-success">{{ admission.title }}</span>
-                                                <span class="badge bg-secondary ms-2">{{
+                                                <span class="badge bg-secondary m-2">{{
                                                     admission.course.courseResponse.level | titlecase }}</span>
                                             </div>
                                             <h5 class="course-title">{{ admission.course.courseResponse.name }}</h5>
