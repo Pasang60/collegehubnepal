@@ -1,0 +1,148 @@
+<div class="contents">
+    <div class="banner">
+        <div class="card banner-card">
+            <img src="../../../assets/images/about.jpg" class="card-img" alt="banner">
+            <div class="card-img-overlay d-flex align-items-center">
+                <div class="container d-flex align-items-center gap-3">
+                    <div class="vertical-line"></div>
+                    <h5 class="card-title text-light mb-0">Admissions in Colleges</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="custom-container">
+        <div class="row d-flex columns-container mt-4">
+            <div class="col-md-9 left-column" id="left-column">
+
+                <!-- DYNAMIC CONTENT OF EVERY NEW PAGE -->
+                <div class="wrapper">
+
+
+                    <!-- Admission List Component -->
+                    <div class="admission-list-wrapper">
+                        <div class="section-header mb-4">
+                            <h2 class="fw-bold">Current Admission Notices</h2>
+                            <p class="text-muted">Find open admissions at top colleges and universities</p>
+                        </div>
+
+                        <!-- Show loading spinner while data is loading -->
+                        <div *ngIf="loading" class="text-center py-5">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+
+                        <!-- Display error message if needed -->
+                        <div *ngIf="error" class="alert alert-danger" role="alert">
+                            {{ error }}
+                        </div>
+
+                        <!-- No admissions found -->
+                        <div *ngIf="!loading && admissions && admissions.length === 0" class="text-center py-5">
+                            <div class="alert alert-info">
+                                <i class="bi bi-info-circle me-2"></i>
+                                No admission notices available at the moment. Please check back later.
+                            </div>
+                        </div>
+
+                        <!-- Admission List -->
+                        <div *ngIf="!loading && admissions && admissions.length > 0" class="admission-cards">
+                            <div class="row g-4">
+                                <div class="col-lg-6" *ngFor="let admission of admissions">
+                                    <div class="card admission-card h-100 border-0 shadow-sm">
+                                        <div class="card-header bg-white border-0 pt-3">
+                                            <div class="d-flex align-items-center">
+                                                <img [src]="admission.college.collegeLogo"
+                                                    [alt]="admission.college.collegeName" class="college-logo me-3">
+                                                <div>
+                                                    <h5 class="mb-0 text-primary">{{ admission.college.collegeName }}
+                                                    </h5>
+                                                    <p class="mb-0 text-muted small">
+                                                        <i class="bi bi-geo-alt-fill me-1"></i>{{
+                                                        admission.college.collegeAddress }}
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="admission-badge mb-3">
+                                                <span class="badge bg-success">{{ admission.title }}</span>
+                                                <span class="badge bg-secondary ms-2">{{
+                                                    admission.course.courseResponse.level | titlecase }}</span>
+                                            </div>
+                                            <h5 class="course-title">{{ admission.course.courseResponse.name }}</h5>
+                                            <div class="course-info mb-3">
+                                                <span class="me-3">
+                                                    <i class="bi bi-calendar me-1"></i>
+                                                    {{ admission.course.courseResponse.duration }}
+                                                </span>
+                                                <span>
+                                                    <i class="bi bi-award me-1"></i>
+                                                    {{ admission.course.courseResponse.board }}
+                                                </span>
+                                            </div>
+                                            <div class="course-desc"
+                                                [innerHTML]="admission.course.description | slice:0:150"></div>
+                                        </div>
+                                        <div class="card-footer bg-white border-0 pt-0 pb-3">
+                                            <div class="d-flex justify-content-between align-items-center">
+                                                <div class="date-info">
+                                                    <span class="text-danger fw-bold">
+                                                        <i class="bi bi-calendar2-week me-1"></i>
+                                                        Closing: {{ admission.endDate | date:'mediumDate' }}
+                                                    </span>
+                                                </div>
+                                                <a [routerLink]="['/admission', admission.slug]"
+                                                    class="btn btn-outline-primary">
+                                                    View Details
+                                                    <i class="bi bi-arrow-right ms-1"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pagination -->
+                        <div *ngIf="!loading && pagination && pagination.totalPages > 1"
+                            class="d-flex justify-content-center mt-4">
+                            <nav aria-label="Admissions pagination">
+                                <ul class="pagination">
+                                    <li class="page-item" [class.disabled]="pagination.number === 0">
+                                        <a class="page-link" (click)="changePage(pagination.number - 1)"
+                                            aria-label="Previous">
+                                            <span aria-hidden="true">&laquo;</span>
+                                        </a>
+                                    </li>
+                                    <li class="page-item" *ngFor="let page of getPageNumbers()"
+                                        [class.active]="page === pagination.number + 1">
+                                        <a class="page-link" (click)="changePage(page - 1)">{{ page }}</a>
+                                    </li>
+                                    <li class="page-item"
+                                        [class.disabled]="pagination.number + 1 === pagination.totalPages">
+                                        <a class="page-link" (click)="changePage(pagination.number + 1)"
+                                            aria-label="Next">
+                                            <span aria-hidden="true">&raquo;</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+
+
+                </div>
+
+
+            </div>
+            <div class="col-md-3 right-column-wrapper" id="right-column-wrapper">
+                <div class="right-column" id="right-column">
+                    <app-side-ad></app-side-ad>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

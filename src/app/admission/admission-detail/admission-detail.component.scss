@@ -1,0 +1,203 @@
+.banner-card {
+    height: 200px !important;
+    border: none;
+    border-radius: 0 !important;
+
+    .card-img {
+        border-radius: 0;
+    }
+
+    .card-img-overlay {
+        border: none;
+        border-radius: 0 !important;
+
+        .card-title {
+            font-size: 2rem !important;
+            font-weight: 700;
+        }
+
+        .vertical-line {
+            height: 70px;
+            width: 5px;
+            background-color: var(--secondary-color);
+        }
+    }
+}
+
+.card-img,
+.card-img-overlay {
+    height: 100%;
+    object-fit: cover;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+
+
+.custom-container {
+    position: relative;
+}
+
+.left-column {
+    flex: 1;
+}
+
+.right-column-wrapper {
+    position: relative;
+}
+
+.right-column {
+    position: sticky;
+    top: -45%;
+    overflow-y: auto;
+}
+
+.admission-detail-wrapper {
+  padding: 20px 0;
+  
+  .college-header {
+    .college-logo {
+      max-width: 120px;
+      max-height: 120px;
+      object-fit: contain;
+      padding: 8px;
+      background-color: #f8f9fa;
+      border-radius: 8px;
+    }
+    
+    .college-name {
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+    
+    .college-address {
+      color: #666;
+      font-size: 15px;
+    }
+    
+    .info-badge {
+      display: inline-block;
+      padding: 5px 10px;
+      background-color: #f0f0f0;
+      border-radius: 30px;
+      font-size: 14px;
+      color: #555;
+    }
+    
+    .deadline-block {
+      .deadline-label {
+        font-size: 14px;
+        color: #666;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+      
+      .deadline-date {
+        font-size: 18px;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 5px;
+      }
+      
+      .countdown-timer {
+        .days-left {
+          font-size: 15px;
+          font-weight: 600;
+          
+          &.text-danger {
+            animation: pulse 1.5s infinite;
+          }
+        }
+      }
+    }
+  }
+  
+  .card {
+    border-radius: 8px;
+    margin-bottom: 25px;
+    
+    .card-header {
+      padding: 15px 20px;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      
+      h4 {
+        font-size: 1.25rem;
+        color: var(--primary-color);
+      }
+    }
+  }
+  
+  .program-title {
+    h3 {
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 8px;
+    }
+    
+    .program-meta {
+      margin-bottom: 15px;
+    }
+  }
+  
+  .program-description, .program-details, .program-disciplines {
+    h5 {
+      position: relative;
+      display: inline-block;
+      color: #333;
+      font-weight: 600;
+      
+      &:after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 40px;
+        height: 2px;
+        background-color: var(--secondary-color);
+      }
+    }
+    
+    ::ng-deep {
+      ul, ol {
+        padding-left: 20px;
+      }
+      
+      p {
+        color: #555;
+        line-height: 1.6;
+      }
+      
+      strong {
+        color: #333;
+      }
+    }
+  }
+  
+  .disciplines-list {
+    .badge {
+      padding: 8px 12px;
+      margin-right: 8px;
+      margin-bottom: 8px;
+      font-weight: 500;
+      border: 1px solid #e0e0e0;
+    }
+  }
+  
+  .application-dates {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 1;
+  }
+}

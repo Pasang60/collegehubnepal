@@ -34,7 +34,7 @@ export class UniversityDetailComponent implements OnInit {
         if (response.status) {
           this.boardData = response.data;
           this.safeDescription = this.sanitizer.bypassSecurityTrustHtml(this.boardData.description);
-          this.safeMapUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.boardData.mapUrl);
+          this.safeMapUrl = this.sanitizer.bypassSecurityTrustHtml(this.boardData.mapUrl); // Updated here
         }
       },
       error: (err) => {
