@@ -22,5 +22,22 @@ export class CollegeService {
   getCollegeBySlug(slug: string): Observable<any> {
     return this.httpClient.get(`${this.baseUrl}/${slug}`);
   }
+
+  //admission // Admission enquiry
+  saveAdmission(admission: any): Observable<any> {
+    return this.httpClient.post(`${this.baseUrl}/admission`, admission);
+  }
+
+ 
+submitEnquiry(data: any): Observable<any> {
+  return this.httpClient.post(`${environment.backendBaseV1}/queries/save`, data);
+}
+
+
+  getCoursesByCollegeId(collegeId: number): Observable<any> {
+    return this.httpClient.get<any>(`${this.baseUrl}/${collegeId}/courses`);
+  }
+
+
   
 }
