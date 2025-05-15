@@ -1,109 +1,304 @@
-<div class="wrapper" *ngIf=" collegeDetail">
-    <header>
-      <div class="custom-container">
-        <div class="img-div">
-          <img [src]="collegeDetail.coverImage || 'assets/images/aadim-banner.jpg'" class="img-fluid" alt="college banner">
-        </div>
-        <div class="row d-flex align-items-center">
-          <div class="col-md-2">
-            <div class="logo">
-              <img [src]="collegeDetail.logo || 'assets/images/aadim-logo.jpg'" class="img-fluid" alt="college logo">
-            </div>
-          </div>
-          <div class="col-md-10">
-            <div class="d-flex flex-column  mt-5">
-                <h3 class="custom-primary-color fw-bold">{{ collegeDetail.name }}</h3>
-                <p>
-                  <i class="fas fa-map-marker-alt text-danger"></i>
-                  {{ collegeDetail.location }}
-                </p>
-              </div>
-              
-          </div>
-        </div>
+<div class="wrapper" *ngIf="collegeDetail">
+  <header>
+    <div class="custom-container">
+      <div class="img-div">
+        <img [src]="collegeDetail.coverImage || 'assets/images/aadim-banner.jpg'" class="img-fluid" alt="college banner">
       </div>
-    </header>
-  
-    <div class="custom-container mt-5">
-      <div class="row">
-        <div class="col-12 col-md-6 order-md-2">
-  
-          <div class="college-desc mb-5" *ngIf="collegeDetail.introduction">
-            <div [innerHTML]="parsedIntroHtml"></div>
+      <div class="row d-flex align-items-center">
+        <div class="col-md-2 d-flex flex-column justify-content-start align-items-end" style="height: 100%;">
+          <div class="logo mb-2 w-100">
+            <img [src]="collegeDetail.logo || 'assets/images/aadim-logo.jpg'" class="img-fluid" alt="college logo">
           </div>
-  
-          <div class="card card-admission p-3">
-            <div class="row d-flex align-items-center">
-              <div class="col-md-10 text-center">
-                <h6 class="custom-primary-color">
-                  Admission Open For BBA | BCA | BBS | BSW | BA in Psychology
-                </h6>
-              </div>
-              <div class="col-md-2">
-                <button class="btn btn-sm primary-button">Apply Now</button>
-              </div>
-            </div>
-          </div>
-  
         </div>
-  
-        <div class="col-12 col-md-3 order-md-1">
-          <div class="card p-3 mb-3">
-            <div class="details">
-                <!-- Affiliations - just display, no redirection -->
-                <div class="detail d-flex gap-3 mb-3 align-items-center" *ngFor="let aff of collegeDetail.affiliations">
-                  <i class="fa-solid fa-building-columns"></i>
-                  <small>{{ aff.name }}</small>
-                </div>
-              
-                
-                <a class="detail d-flex gap-3 mb-3 align-items-center text-decoration-none text-dark" [href]="'tel:' + collegeDetail.contactPhone">
-                  <i class="fa-solid fa-phone"></i>
-                  <small>{{ collegeDetail.contactPhone }}</small>
-                </a>
-              
-               
-                <a class="detail d-flex gap-3 mb-3 align-items-center text-decoration-none text-dark" [href]="'mailto:' + collegeDetail.contactEmail">
-                  <i class="fa-solid fa-envelope"></i>
-                  <small>{{ collegeDetail.contactEmail }}</small>
-                </a>
-              
-             
-                <a class="detail d-flex gap-3 align-items-center text-decoration-none text-dark" 
-                   [href]="'https://' + collegeDetail.slug + '.edu.np'" target="_blank" rel="noopener noreferrer">
-                  <i class="fa-solid fa-globe"></i>
-                  <small>{{ collegeDetail.slug }}.edu.np</small>
-                </a>
-              </div>
-              
+
+        <div class="col-md-10">
+          <div class="d-flex flex-column mt-5 position-relative">
+            <h3 class="custom-primary-color fw-bold d-flex justify-content-between align-items-center flex-wrap">
+              {{ collegeDetail.name }}
+              <button type="button" class="btn btn-sm primary-button" style="white-space: nowrap;" (click)="openEnquiryForm(enquiryModal)">Ask a Question</button>
+            </h3>             
+            <p>
+              <i class="fas fa-map-marker-alt text-danger"></i>
+              {{ collegeDetail.location }}
+            </p>
           </div>
-  
-          <div class="mt-3">
-            <div class="direction">
-              <h6 class="custom-primary-color">Get Directions</h6>
-              <div class="map">
-                <iframe
-                  *ngIf="collegeDetail.mapLink"
-                  [src]="collegeDetail.mapLink"
-                  width="100%" height="300" style="border:1px solid #ddd;" allowfullscreen=""
-                  loading="lazy" referrerpolicy="no-referrer-when-downgrade">
-                </iframe>
-                <!-- <div *ngIf="!collegeDetail.mapLink">
-                  <p>Map not available.</p>
-                </div> -->
-              </div>
-            </div>
-          </div>
-  
-        </div>
-  
-        <div class="col-12 col-md-3 order-md-3">
-          <app-side-ad></app-side-ad>
         </div>
       </div>
     </div>
+  </header>
+
+  <div class="custom-container mt-5">
+    <div class="row">
+      <div class="col-12 col-md-6 order-md-2">
+        <div class="college-desc mb-5" *ngIf="collegeDetail.introduction">
+          <div [innerHTML]="parsedIntroHtml"></div>
+        </div>
+
+        <div class="card card-admission p-3">
+          <div class="row d-flex align-items-center">
+            <div class="col-md-10 text-center">
+              <h6 class="custom-primary-color">
+                Admission Open For BBA | BCA | BBS | BSW | BA in Psychology
+              </h6>
+            </div>
+            <div class="col-md-2">
+              <button class="btn btn-sm primary-button">Apply Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-12 col-md-3 order-md-1">
+        <div class="card p-3 mb-3">
+          <div class="details">
+            <div class="detail d-flex gap-3 mb-3 align-items-center" *ngFor="let aff of collegeDetail.affiliations">
+              <i class="fa-solid fa-building-columns"></i>
+              <small>{{ aff.name }}</small>
+            </div>
+
+            <a class="detail d-flex gap-3 mb-3 align-items-center text-decoration-none text-dark" [href]="'tel:' + collegeDetail.contactPhone">
+              <i class="fa-solid fa-phone"></i>
+              <small>{{ collegeDetail.contactPhone }}</small>
+            </a>
+
+            <a class="detail d-flex gap-3 mb-3 align-items-center text-decoration-none text-dark" [href]="'mailto:' + collegeDetail.contactEmail">
+              <i class="fa-solid fa-envelope"></i>
+              <small>{{ collegeDetail.contactEmail }}</small>
+            </a>
+
+            <a class="detail d-flex gap-3 align-items-center text-decoration-none text-dark" 
+               [href]="'https://' + collegeDetail.slug + '.edu.np'" target="_blank" rel="noopener noreferrer">
+              <i class="fa-solid fa-globe"></i>
+              <small>{{ collegeDetail.slug }}.edu.np</small>
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-3">
+  <div class="direction">
+    <h6 class="custom-primary-color">Get Directions</h6>
+    <div class="map">
+      <iframe
+        *ngIf="safeMapLink"
+        [src]="safeMapLink"
+        width="100%"
+        height="300"
+        style="border:1px solid #ddd;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</div>
+
+      </div>
+
+      <div class="col-12 col-md-3 order-md-3">
+        <app-side-ad></app-side-ad>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="errorMessage" class="text-danger">{{ errorMessage }}</div>
+
+<!-- Enquiry Form Modal -->
+<ng-template #enquiryModal let-modal>
+  <div class="modal-header border-0 gradient-header">
+    <h5 class="modal-title fw-bold text-white">
+      <i class="fas fa-graduation-cap me-2"></i>Apply for Enquiry - {{collegeDetail.name}}
+    </h5>
+    <button type="button" class="btn-close btn-close-white" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
   </div>
   
+  <div class="modal-body p-4">
+    <!-- Success message -->
+    <div *ngIf="submissionSuccess" class="success-container text-center p-4">
+      <div class="success-icon mb-3">
+        <i class="fas fa-check-circle fa-4x text-success"></i>
+      </div>
+      <h4 class="mb-3 fw-bold text-success">Application Submitted!</h4>
+      <p class="mb-4">Thank you for your interest. Our admissions team will contact you soon.</p>
+      <button type="button" class="btn btn-outline-success px-4 py-2" (click)="modal.close()">
+        Close
+      </button>
+    </div>
+
+    <!-- Error message -->
+    <div *ngIf="formErrorMessage" class="alert alert-danger d-flex align-items-center">
+      <i class="fas fa-exclamation-triangle me-2"></i>
+      {{ formErrorMessage }}
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="enquiryForm" (ngSubmit)="onSubmit()" *ngIf="!submissionSuccess" class="enquiry-form">
+      <div class="row">
+        <div class="col-12 mb-4">
+          <label for="fullName" class="form-label fw-semibold">Full Name <span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0"><i class="fas fa-user text-muted"></i></span>
+            <input type="text" class="form-control border-start-0 bg-light" id="fullName" placeholder="Enter your full name" formControlName="fullName"
+              [ngClass]="{'is-invalid': enquiryForm.get('fullName')?.touched && enquiryForm.get('fullName')?.invalid}">
+          </div>
+          <div class="form-text text-danger" *ngIf="enquiryForm.get('fullName')?.touched && enquiryForm.get('fullName')?.errors?.['required']">
+            Full name is required
+          </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+          <label for="email" class="form-label fw-semibold">Email Address <span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0"><i class="fas fa-envelope text-muted"></i></span>
+            <input type="email" class="form-control border-start-0 bg-light" id="email" placeholder="example@email.com" formControlName="email"
+              [ngClass]="{'is-invalid': enquiryForm.get('email')?.touched && enquiryForm.get('email')?.invalid}">
+          </div>
+          <div class="form-text text-danger" *ngIf="enquiryForm.get('email')?.touched && enquiryForm.get('email')?.errors?.['required']">
+            Email is required
+          </div>
+          <div class="form-text text-danger" *ngIf="enquiryForm.get('email')?.touched && enquiryForm.get('email')?.errors?.['email']">
+            Please enter a valid email address
+          </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+          <label for="phone" class="form-label fw-semibold">Phone Number <span class="text-danger">*</span></label>
+          <div class="input-group">
+<span class="input-group-text bg-light border-end-0"><i class="fas fa-phone text-muted"></i></span>
+            <input type="tel" class="form-control border-start-0 bg-light" id="phone" placeholder="10-digit mobile number" formControlName="phone"
+              [ngClass]="{'is-invalid': enquiryForm.get('phone')?.touched && enquiryForm.get('phone')?.invalid}">
+          </div>
+          <div class="form-text text-danger" *ngIf="enquiryForm.get('phone')?.touched && enquiryForm.get('phone')?.errors?.['required']">
+            Phone number is required
+          </div>
+          <div class="form-text text-danger" *ngIf="enquiryForm.get('phone')?.touched && enquiryForm.get('phone')?.errors?.['pattern']">
+            Please enter a valid 10-digit phone number
+          </div>
+        </div>
+
+        <div class="col-12 mb-4">
+          <label for="courseSlug" class="form-label fw-semibold">Interested Course <span class="text-danger">*</span></label>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0"><i class="fas fa-book text-muted"></i></span>
+            <select class="form-select border-start-0 bg-light" id="courseSlug" formControlName="courseSlug"
+              [ngClass]="{'is-invalid': enquiryForm.get('courseSlug')?.touched && enquiryForm.get('courseSlug')?.invalid}">
+              <option value="" disabled selected>Select a course</option>
+              <!-- Use courses from either the college detail response or the separate API call -->
+              <option *ngFor="let course of collegeDetail.courseResponse || courses" 
+                      [value]="course.slug">
+                {{ course.name }}
+              </option>
+            </select>
+          </div>
+          <div class="form-text text-danger" *ngIf="enquiryForm.get('courseSlug')?.touched && enquiryForm.get('courseSlug')?.errors?.['required']">
+            Please select a course
+          </div>
+        </div>
+
+        <div class="col-12 mb-4">
+          <label for="message" class="form-label fw-semibold">Message (Optional)</label>
+          <div class="input-group">
+            <span class="input-group-text bg-light border-end-0"><i class="fas fa-comment text-muted"></i></span>
+            <textarea class="form-control border-start-0 bg-light" id="message" rows="4" placeholder="Tell us about yourself or ask any questions" formControlName="message"></textarea>
+          </div>
+        </div>
+      </div>
+      
+      <div class="form-text mb-4">
+        <i class="fas fa-shield-alt me-1 text-muted"></i>
+        Your personal information is secure and will only be used for admission purposes.
+      </div>
+    </form>
+  </div>
   
-  <div *ngIf="errorMessage" class="text-danger">{{ errorMessage }}</div>
+  <div class="modal-footer border-0 pt-0" *ngIf="!submissionSuccess">
+    <button type="button" class="btn btn-outline-secondary" (click)="modal.dismiss('cancel')">
+      <i class="fas fa-times me-1"></i> Cancel
+    </button>
+    <button type="button" class="btn primary-button submit-btn" (click)="onSubmit()" [disabled]="isSubmitting || enquiryForm.invalid">
+      <span *ngIf="isSubmitting" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+      <i *ngIf="!isSubmitting" class="fas fa-paper-plane me-2"></i>
+      Submit Application
+    </button>
+  </div>
+</ng-template>
+
+<div class="gallery-section py-5" *ngIf="showGallerySection">
+  <div class="custom-container">
+    <div class="gallery-header text-center mb-5">
+      <h3 class="custom-primary-color section-title">
+        <i class="fas fa-images me-2"></i>Campus Gallery
+      </h3>
+      <p class="gallery-description mx-auto">
+        Explore our vibrant campus life through this collection of images showcasing our facilities, 
+        events, and student activities at {{collegeDetail.name}}.
+      </p>
+    </div>
+    
+    <div *ngIf="galleryItems && galleryItems.length > 0" class="gallery-container">
+      <div class="featured-gallery-area" *ngIf="galleryItems.length > 0">
+        <div class="featured-image" (click)="openImageModal(imageModal, 0)">
+          <img [src]="galleryItems[0].url" class="img-fluid" [alt]="'Featured gallery image'">
+          <div class="gallery-overlay">
+            <div class="gallery-overlay-content">
+              <i class="fas fa-search-plus"></i>
+            </div>
+          </div>
+          <div class="featured-caption" *ngIf="galleryItems[0].caption" [innerHTML]="galleryItems[0].caption"></div>
+        </div>
+      </div>
+      
+      <div class="gallery-thumbnails">
+        <div *ngFor="let item of galleryItems.slice(1); let i = index" 
+             class="thumbnail-item" 
+             (click)="openImageModal(imageModal, i+1)">
+          <div class="thumbnail-container">
+            <img [src]="item.url" class="img-fluid thumbnail-image" [alt]="'Gallery image ' + (i + 2)">
+            <div class="gallery-overlay">
+              <div class="gallery-overlay-content">
+                <i class="fas fa-search-plus"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div *ngIf="!galleryItems || galleryItems.length === 0" class="text-center py-5">
+      <i class="fas fa-camera-retro fa-3x text-muted mb-3"></i>
+      <p class="text-muted">No gallery images available for this college.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Image Modal -->
+<ng-template #imageModal let-modal>
+  <div class="modal-header border-0 bg-dark">
+    <h5 class="modal-title text-white">Campus Gallery</h5>
+    <button type="button" class="btn-close btn-close-white" aria-label="Close" (click)="modal.dismiss()"></button>
+  </div>
+  <div class="modal-body p-0">
+    <div class="image-carousel">
+      <img *ngIf="selectedImage" [src]="selectedImage.url" class="img-fluid w-100" alt="Gallery image">
+      
+      <div class="carousel-navigation d-flex justify-content-between position-absolute w-100">
+        <button *ngIf="galleryItems.length > 1" class="btn btn-dark btn-sm carousel-nav-btn" 
+                (click)="navigateImage('prev')">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button *ngIf="galleryItems.length > 1" class="btn btn-dark btn-sm carousel-nav-btn" 
+                (click)="navigateImage('next')">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+    
+    <div class="modal-image-details bg-light p-3">
+      <div class="image-caption" *ngIf="selectedImage && selectedImage.caption" [innerHTML]="selectedImage.caption"></div>
+      <div class="image-counter mt-2 d-flex justify-content-between align-items-center">
+        <span class="badge bg-secondary">{{ currentImageIndex + 1 }} / {{ galleryItems.length }}</span>
   
+      </div>
+    </div>
+  </div>
+</ng-template>

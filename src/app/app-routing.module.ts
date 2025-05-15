@@ -20,6 +20,10 @@ const routes: Routes = [
     loadChildren: () => import('./college-hub-home/events/events.module').then(m => m.EventsModule)
   },
   {
+    path: 'admission',
+    loadChildren: () => import('./admission/admissions.module').then(m => m.AdmissionsModule)
+  },
+  {
     path: '404',
     component: NotFoundComponent
   },
