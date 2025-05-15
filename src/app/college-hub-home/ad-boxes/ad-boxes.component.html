@@ -23,12 +23,41 @@
               [attr.aria-label]="'Advertisement: ' + ad.creative.name"
             >
               <div class="ad-container">
-                <img
-                  [src]="ad.creative.filePath"
-                  [alt]="ad.creative.name"
-                  class="ad-image"
-                  loading="lazy"
-                />
+                <ng-container [ngSwitch]="ad.creative.fileType">
+                  <!-- Image -->
+                  <img
+                    *ngSwitchCase="'image'"
+                    [src]="ad.creative.filePath"
+                    [alt]="ad.creative.name"
+                    class="ad-image"
+                    loading="lazy"
+                  />
+                  <!-- GIF (treated as image) -->
+                  <img
+                    *ngSwitchCase="'gif'"
+                    [src]="ad.creative.filePath"
+                    [alt]="ad.creative.name"
+                    class="ad-image"
+                    loading="lazy"
+                  />
+                  <!-- Video -->
+                  <video
+                    *ngSwitchCase="'video'"
+                    [src]="ad.creative.filePath"
+                    class="ad-video"
+                    controls
+                    preload="metadata"
+                    [attr.title]="ad.creative.name"
+                  ></video>
+                  <!-- Default fallback (image) -->
+                  <img
+                    *ngSwitchDefault
+                    [src]="ad.creative.filePath"
+                    [alt]="ad.creative.name"
+                    class="ad-image"
+                    loading="lazy"
+                  />
+                </ng-container>
               </div>
             </a>
           </ng-container>
