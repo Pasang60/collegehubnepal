@@ -4,7 +4,6 @@ import { Router } from '@angular/router';
 import { AdmissionService } from '../admission.service';
 import { HttpClient } from '@angular/common/http';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
-import { environment } from '../../../environments/environment.development';
 import { Modal } from 'bootstrap';
 
 @Component({
@@ -129,46 +128,43 @@ export class AdmissionDetailComponent implements OnInit, AfterViewChecked {
     return field ? (field.invalid && (field.dirty || field.touched)) : false;
   }
 
-  submitApplication(): void {
-    if (this.applicationForm.invalid) {
-      // Mark all fields as touched to trigger validation messages
-      Object.keys(this.applicationForm.controls).forEach(key => {
-        const control = this.applicationForm.get(key);
-        control?.markAsTouched();
-      });
-      return;
-    }
-
-    this.formSubmitting = true;
-    this.formError = null;
-
-    // Prepare the data to send
-    const applicationData = {
-      ...this.applicationForm.value,
-      admissionNoticeSlug: this.admission.slug,
-      collegeCourseSlug: this.admission.course.slug,
-      collegeSlug: this.admission.college.collegeSlug
-    };
-
-    // Remove agreeTerms as it's not needed in API
-    delete applicationData.agreeTerms;
-
-    // Send application data to API
-    this.http.post(`${environment.backendBaseV1}/admission`, applicationData)
-      .subscribe({
-        next: (response: any) => {
-          this.formSubmitting = false;
-          if (response.status) {
-            this.formSubmitted = true;
-          } else {
-            this.formError = response.message || 'Failed to submit application. Please try again.';
-          }
-        },
-        error: (err) => {
-          this.formSubmitting = false;
-          this.formError = 'An error occurred while submitting your application. Please try again later.';
-          console.error('Error submitting application:', err);
-        }
-      });
+submitApplication(): void {
+  if (this.applicationForm.invalid) {
+    Object.keys(this.applicationForm.controls).forEach(key => {
+      const control = this.applicationForm.get(key);
+      control?.markAsTouched();
+    });
+    return;
   }
+
+  this.formSubmitting = true;
+  this.formError = null;
+
+  const applicationData = {
+    fullName: this.applicationForm.value.fullName,
+    email: this.applicationForm.value.email,
+    phone: this.applicationForm.value.phone,
+    message: this.applicationForm.value.message,
+    admissionNoticeSlug: this.admission.slug,
+    collegeCourseSlug: this.admission.course.slug,
+    collegeSlug: this.admission.college.collegeSlug
+  };
+
+  this.admissionsService.submitAdmissionApplication(applicationData)
+    .subscribe({
+      next: (response: any) => {
+        this.formSubmitting = false;
+        if (response && response.status) {
+          this.formSubmitted = true;
+        } else {
+          this.formError = response?.message || 'Failed to submit application. Please try again.';
+        }
+      },
+      error: (err) => {
+        this.formSubmitting = false;
+        this.formError = 'An error occurred while submitting your application. Please try again later.';
+        console.error('Error submitting application:', err);
+      }
+    });
+}
 }
