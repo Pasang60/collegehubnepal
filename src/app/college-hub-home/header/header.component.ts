@@ -2,6 +2,7 @@ import { Component, ElementRef, HostListener, OnDestroy, OnInit, Renderer2, View
 import { SearchService } from '../../services/search.service';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { filter, Subscription } from 'rxjs';
+import {SiteConfigService} from "../../services/site_config.service";
 
 @Component({
   selector: 'app-header',
@@ -18,12 +19,19 @@ export class HeaderComponent implements OnInit, OnDestroy {
   searchTerm: string = '';
   private routerSubscription!: Subscription;
 
+  configuration$ = this.siteCfg.config$;
+
+
   constructor(
     private router: Router,
     private searchService: SearchService,
     private elementRef: ElementRef,
-    private renderer: Renderer2
-  ) { }
+    private renderer: Renderer2,
+    private siteCfg: SiteConfigService
+  ) {
+    this.configuration$.subscribe(config => {});
+    console.log("config", this.configuration$);
+  }
 
   @HostListener('document:click', ['$event'])
 onDocumentClick(event: MouseEvent): void {
@@ -42,7 +50,7 @@ onDocumentClick(event: MouseEvent): void {
 
     this.searchService.searchResults$.subscribe((results: any) => {
       this.filteredData = results;
-      
+
     });
 
     // Subscribe to router events to clear search on navigation
@@ -109,7 +117,7 @@ onDocumentClick(event: MouseEvent): void {
     else{
       this.router.navigate([`/program/${slug}`]);
     }
-    
+
     this.clearSearch();
   }
 
@@ -120,7 +128,7 @@ onDocumentClick(event: MouseEvent): void {
 
   @HostListener('window:scroll') onWindowScroll() {
     const windowScroll = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
-    
+
     if(this.currentRoute !== '/'){
       if (windowScroll > 0) {
         this.renderer.addClass(this.elementRef.nativeElement, 'sticky-heading');
