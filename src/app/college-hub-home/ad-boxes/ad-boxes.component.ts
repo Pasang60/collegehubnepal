@@ -7,6 +7,7 @@ interface Ad {
   creative: {
     redirectUrl: string;
     filePath: string;
+    fileType: string;
     name: string;
   };
   placement: {
