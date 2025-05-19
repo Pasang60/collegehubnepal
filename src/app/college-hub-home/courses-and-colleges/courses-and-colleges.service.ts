@@ -7,7 +7,7 @@ import {environment} from "../../../environments/environment.development";
   providedIn: 'root'
 })
 export class CoursesAndCollegesService {
- private baseUrl: string = environment.backendBaseV1+ '/public/course/colleges';
+ private baseUrl: string = environment.apiBaseUrl+ '/public/course/colleges';
 
   constructor(private httpClient: HttpClient) {}
 

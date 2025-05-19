@@ -9,7 +9,7 @@ import {map} from "rxjs/operators";
   providedIn: 'root'
 })
 export class EventService {
-  private baseUrl = `${environment.backendBaseV1}/public/event`;
+  private baseUrl = `${environment.apiBaseUrl}/public/event`;
 
   constructor(private http: HttpClient) {}
 

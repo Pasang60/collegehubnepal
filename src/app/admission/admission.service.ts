@@ -7,8 +7,8 @@ import { environment } from '../../environments/environment.development';
   providedIn: 'root'
 })
 export class AdmissionService {
-  private apiUrl = environment.backendBaseV1+'/admission-notice';
-  private admissionUrl = environment.backendBaseV1+'/admission';
+  private apiUrl = environment.apiBaseUrl+'/admission-notice';
+  private admissionUrl = environment.apiBaseUrl+'/admission';
 
   constructor(private http: HttpClient) { }
 

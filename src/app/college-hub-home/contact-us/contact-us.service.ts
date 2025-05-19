@@ -7,7 +7,7 @@ import {environment} from "../../../environments/environment.development";
   providedIn: 'root'
 })
 export class ContactUsService {
-  private apiUrl = environment.backendBaseV1+ '/public/contact-us';
+  private apiUrl = environment.apiBaseUrl+ '/public/contact-us';
 
   constructor(private http: HttpClient) {}
 
