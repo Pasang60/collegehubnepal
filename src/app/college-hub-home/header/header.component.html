@@ -1,7 +1,7 @@
 <nav class="navbar navbar-expand-lg navbar-light bg-info p-3 d-none d-lg-block">
     <div class="container-fluid d-flex">
         <div class="logo">
-            <img src="../../../assets/logo/collegeHubNepal.png" routerLink="/"
+            <img src="../../../assets/logo/logo.png" routerLink="/"
                 [ngClass]="{'no-logo': currentRoute === '/'}" alt="logo here">
         </div>
         <div class="search-container mx-auto d-none d-md-flex">
@@ -55,7 +55,10 @@
                 <a class="nav-link mx-3" routerLink="/admission">Admissions</a>
                 <a class="nav-link mx-3" routerLink="/events">Events</a>
                 <a class="nav-link mx-3" routerLink="/contact-us">Contact Us</a>
-                <a class="nav-link mx-3" href="http://localhost:4200/auth/login" target="_blank">Login</a>
+               <!-- header.component.html -->
+<a [href]="loginUrl" rel="noopener">Login</a>
+
+
             </div>
         </div>
     </div>

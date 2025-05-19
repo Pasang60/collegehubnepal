@@ -23,7 +23,7 @@ export class NewsAndNoticesComponent {
     dots: false,
     navSpeed: 1000,
     autoplay: true,
-    autoplayTimeout: 3000,
+    autoplayTimeout: 2000,
     autoplaySpeed: 7000,
     autoplayHoverPause: true,
     slideTransition: 'linear',

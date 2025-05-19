@@ -2,6 +2,8 @@ import { Component, ElementRef, HostListener, OnDestroy, OnInit, Renderer2, View
 import { SearchService } from '../../services/search.service';
 import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
 import { filter, Subscription } from 'rxjs';
+import { environment } from '../../../environments/environment.development';
+
 
 @Component({
   selector: 'app-header',
@@ -9,6 +11,9 @@ import { filter, Subscription } from 'rxjs';
   styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent implements OnInit, OnDestroy {
+  env = environment;
+  loginUrl = `${this.env.apiBaseUrl}/auth/login`;
+  
 
   @ViewChild('searchDropdown') searchDropdown!: ElementRef;
 
