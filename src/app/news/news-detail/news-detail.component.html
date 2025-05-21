@@ -1,0 +1,33 @@
+<div class="custom-container">
+  <div class="news-detail-wrapper">
+    <!-- Left: News Content -->
+    <div class="news-detail-content">
+      <h1 class="news-title">{{ news?.title }}</h1>
+
+      <img *ngIf="news?.thumbnail" [src]="news.thumbnail" alt="News Thumbnail" class="news-image" />
+
+      <div class="news-meta">
+        <div *ngIf="news?.displayAuthor" class="author-info">
+          <img *ngIf="news?.author?.profilePicture" [src]="news.author.profilePicture" alt="Author" />
+          <span class="author-name">{{ news?.author?.name }}</span>
+        </div>
+        <div class="publish-date">{{ news?.publishedDate | date: 'mediumDate' }}</div>
+      </div>
+
+      <p class="news-excerpt">{{ news?.excerpt }}</p>
+
+      <div class="news-content" [innerHTML]="news?.content"></div>
+
+      <div class="news-source" *ngIf="news?.source">
+        <strong>Source:</strong> {{ news?.source }}
+      </div>
+    </div>
+
+    <!-- Right: Ads / Related -->
+    <div class="right-column-wrapper">
+      <div class="right-column">
+        <app-side-ad></app-side-ad>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,50 +1,28 @@
-<div class="content">
-    <div class="banner">
-        <div class="card banner-card">
-            <img src="../../../assets/images/about.jpg" class="card-img" alt="banner">
-            <div class="card-img-overlay d-flex align-items-center">
-                <div class="container d-flex align-items-center gap-3">
-                    <div class="vertical-line"></div>
-                    <h5 class="card-title text-light mb-0">News in Colleges</h5>
-                </div>
-            </div>
-        </div>
+<div class="custom-container news-section">
+  <!-- Title and Search -->
+  <div class="section-header">
+    <h2 class="section-title">News</h2>
+    <input type="text" placeholder="Search..." class="news-search" />
+  </div>
+
+  <!-- News and Ads Layout -->
+  <div class="news-layout">
+    <!-- News Cards -->
+    <div class="news-cards">
+      <div class="news-card" *ngFor="let news of newsList" >
+        <img [src]="news.thumbnail" alt="News Thumbnail" class="news-image" />
+        <small class="news-meta">{{ news.slug | titlecase }}</small>
+        <h4 class="news-title">{{ news.title }}</h4>
+        <p class="news-description">{{ news.excerpt }}</p>
+        <button class="view-details-btn" (click)="viewNews(news.slug)">View Details</button>
+      </div>
     </div>
 
-
-
-    <div class="custom-container news-section">
-        <!-- Title and Search -->
-        <div class="section-header">
-            <h2 class="section-title">News</h2>
-            <input type="text" placeholder="Search..." class="news-search" />
-        </div>
-
-        <div class="news-layout">
-            <!-- Sidebar -->
-            <aside class="category-sidebar">
-                <h5>Category</h5>
-                <input type="text" placeholder="Search category" class="search-box" />
-                <ul class="category-list">
-                    <li><input type="checkbox" id="abroad" /> <label for="abroad">Abroad Study</label></li>
-                    <li><input type="checkbox" id="calendar" /> <label for="calendar">Academic Calendar</label></li>
-                    <li><input type="checkbox" id="awards" /> <label for="awards">Awards</label></li>
-                    <li><input type="checkbox" id="ctevt" /> <label for="ctevt">CTEVT News and Notices</label></li>
-                    <li><input type="checkbox" id="corruption" /> <label for="corruption">Corruption in
-                            Education</label></li>
-                </ul>
-            </aside>
-
-            <!-- News Cards -->
-            <div class="news-cards">
-                <div class="news-card" *ngFor="let news of newsList">
-                    <img [src]="news.image" alt="News Thumbnail" class="news-image" />
-                    <small class="news-meta">{{ news.category | uppercase }} — {{ news.date | date:'MMM d, y' }}</small>
-                    <h4 class="news-title">{{ news.title }}</h4>
-                    <p class="news-description">{{ news.description }}</p>
-                </div>
-            </div>
-        </div>
+    <!-- Right Column Ads -->
+    <div class="right-column-wrapper">
+      <div class="right-column">
+        <app-side-ad></app-side-ad>
+      </div>
     </div>
-
+  </div>
 </div>
