@@ -21,7 +21,7 @@ interface SiteInfo {
 
 @Injectable({ providedIn: 'root' })
 export class SiteConfigService {
-  private apiUrl = environment.backendBaseV1;
+  private apiUrl = environment.apiBaseUrl;
 
   /** Memoized stream – reused by header & footer */
   readonly config$ = this.http

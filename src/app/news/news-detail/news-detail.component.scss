@@ -1,0 +1,109 @@
+.news-detail-wrapper {
+  display: flex;
+  gap: 2.5rem;
+  padding: 1rem 0;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+
+  .news-detail-content {
+    flex: 1;
+
+    .news-title {
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+    }
+
+    .news-image {
+      width: 100%;
+      max-height: 450px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+      color: #666;
+
+      .author-info {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        img {
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          object-fit: cover;
+          border: 2px solid var(--primary-color);
+        }
+
+        .author-name {
+          font-weight: 100;
+          color: var(--primary-color);
+        }
+      }
+
+      .publish-date {
+        font-style: italic;
+        color: #888;
+      }
+    }
+
+    .news-excerpt {
+      font-style: italic;
+      background-color: var(--section-bg);
+      padding: 1rem;
+      border-left: 4px solid var(--primary-color);
+      border-radius: 6px;
+      margin-bottom: 1.5rem;
+    }
+
+    .news-content {
+      color: var(--text-color);
+      line-height: 1.8;
+      font-size: 1.05rem;
+
+      p {
+        margin-bottom: 1.2rem;
+      }
+
+      img {
+        max-width: 100%;
+        border-radius: 10px;
+        margin: 1rem 0;
+      }
+    }
+
+    .news-source {
+      margin-top: 2rem;
+      padding: 0.75rem 1rem;
+      background-color: #f1f1f1;
+      border-left: 4px solid var(--secondary-color);
+      border-radius: 4px;
+      font-weight: 500;
+    }
+  }
+
+  .right-column-wrapper {
+    width: 300px;
+    flex-shrink: 0;
+
+    @media (max-width: 768px) {
+      width: 100%;
+    }
+
+    .right-column {
+      position: sticky;
+      top: 2rem;
+
+    }
+  }
+}
