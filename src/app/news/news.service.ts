@@ -7,7 +7,8 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class NewsService {
-  private apiUrl = environment.backendBaseV1+'/news-notice';
+  private apiUrl = environment.apiBaseUrl+'/news-notice';
+  private newsUrl = environment.apiBaseUrl+'/news';
   
   constructor(private http: HttpClient) { }
 
