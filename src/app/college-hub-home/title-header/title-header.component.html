@@ -1,13 +1,17 @@
-<header class="title-header mb-3">
-    <div class="logo">
-        <img src="../../../assets/logo/collegeHubNepal.png" routerLink="/" alt="Logo">
-    </div>
-    <div class="company-name">
-        <h5>College Hub Nepal</h5>
-        <span class="slogan">Empowering Education, Connecting Futures</span>
-    </div>
-    <div class="action-btns d-flex gap-2">
-        <!-- <button class="btn btn-sm secondary-button">Login</button>
-        <button class="btn btn-sm secondary-button-outlined">Signup</button> -->
-    </div>
+<header class="title-header mb-3"
+        *ngIf="configuration$ | async as c; ">
+  <a class="logo" routerLink="/">
+    <img [src]="c.siteLogo"
+         [alt]="c.siteName + ' logo'"
+         height="48"/>
+  </a>
+
+  <div class="company-name">
+    <h5 class="m-0">{{ c.siteName || "College Hub" }}</h5>
+    <span class="slogan">{{ c.slogan || "Empowering Education, Connecting Futures" }}</span>
+  </div>
+
+  <div class="action-btns d-flex gap-2">
+    <!-- buttons … -->
+  </div>
 </header>

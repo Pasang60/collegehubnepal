@@ -7,7 +7,8 @@ import { environment } from '../../environments/environment.development';
   providedIn: 'root'
 })
 export class AdmissionService {
-  private apiUrl = environment.backendBaseV1+'/admission-notice';
+  private apiUrl = environment.apiBaseUrl+'/admission-notice';
+  private admissionUrl = environment.apiBaseUrl+'/admission';
 
   constructor(private http: HttpClient) { }
 
@@ -17,5 +18,9 @@ export class AdmissionService {
 
   getAdmissionDetail(slug: string): Observable<any> {
     return this.http.get(`${this.apiUrl}/get/${slug}`);
+  }
+
+  submitAdmissionApplication(applicationData: any): Observable<any> {
+    return this.http.post(`${this.admissionUrl}/save`, applicationData);
   }
 }

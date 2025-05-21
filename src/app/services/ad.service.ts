@@ -7,7 +7,7 @@ import { environment } from '../../environments/environment.development';
   providedIn: 'root',
 })
 export class AdService {
-  private apiUrl = environment.backendBaseV1;
+  private apiUrl = environment.apiBaseUrl;
   private mockDataUrlForSidebar = 'assets/mock-data/sidebar-ad-box.json'; // Path to your mock data file
 
   constructor(private http: HttpClient) {}
@@ -15,7 +15,7 @@ export class AdService {
   getHeaderPlacements() {
     return this.http.get<any>(`${this.apiUrl}/advertisement-placements?page=0&size=10&placementType=HEADER`);
   }
-  
+
   getCurrentBooking(placementId: number) {
     return this.http.get<any>(`${this.apiUrl}/advertisement-bookings/current-booking/${placementId}`);
   }

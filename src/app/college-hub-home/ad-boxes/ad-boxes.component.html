@@ -9,56 +9,36 @@
 
       <!-- once loaded, render slots -->
       <ng-container *ngIf="!loading">
-        <div
-          *ngFor="let ad of adBoxSlots; let i = index; trackBy: trackByIndex"
-          class="ad-box-item"
-          [ngClass]="'ad-position-' + (i + 1)"
-        >
+        <div *ngFor="let ad of adBoxSlots; let i = index; trackBy: trackByIndex" class="ad-box-item"
+          [ngClass]="'ad-position-' + (i + 1)">
           <!-- if there's an Ad, render it -->
           <ng-container *ngIf="ad">
-            <a
-              [href]="ad.creative.redirectUrl"
-              target="_blank"
-              class="ad-link"
-              [attr.aria-label]="'Advertisement: ' + ad.creative.name"
-            >
-              <div class="ad-container">
-                <ng-container [ngSwitch]="ad.creative.fileType">
-                  <!-- Image -->
-                  <img
-                    *ngSwitchCase="'image'"
-                    [src]="ad.creative.filePath"
-                    [alt]="ad.creative.name"
-                    class="ad-image"
-                    loading="lazy"
-                  />
-                  <!-- GIF (treated as image) -->
-                  <img
-                    *ngSwitchCase="'gif'"
-                    [src]="ad.creative.filePath"
-                    [alt]="ad.creative.name"
-                    class="ad-image"
-                    loading="lazy"
-                  />
-                  <!-- Video -->
-                  <video
-                    *ngSwitchCase="'video'"
-                    [src]="ad.creative.filePath"
-                    class="ad-video"
-                    controls
-                    preload="metadata"
-                    [attr.title]="ad.creative.name"
-                  ></video>
-                  <!-- Default fallback (image) -->
-                  <img
-                    *ngSwitchDefault
-                    [src]="ad.creative.filePath"
-                    [alt]="ad.creative.name"
-                    class="ad-image"
-                    loading="lazy"
-                  />
-                </ng-container>
-              </div>
+            <!-- Handle different file types -->
+            <a [href]="ad.creative.redirectUrl" target="_blank" rel="noopener" class="ad-link">
+              <!-- Display video for VIDEO type -->
+              <video *ngIf="ad.creative.fileType === 'VIDEO'" class="ad-video"
+                [width]="ad.placement.dimension.split('x')[0]" [height]="ad.placement.dimension.split('x')[1]" autoplay
+                muted loop playsinline>
+                <source [src]="ad.creative.filePath" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+
+              <!-- Display regular images -->
+              <img *ngIf="ad.creative.fileType === 'IMAGE' && !ad.creative.filePath.toLowerCase().endsWith('.svg')"
+                class="ad-image" [src]="ad.creative.filePath" [alt]="ad.creative.name" loading="lazy">
+
+              <!-- Special handling for SVG files -->
+              <object *ngIf="ad.creative.fileType === 'IMAGE' && ad.creative.filePath.toLowerCase().endsWith('.svg')"
+        [data]="ad.creative.filePath"
+        [attr.width]="ad.placement.dimension.split('x')[0]"
+        [attr.height]="ad.placement.dimension.split('x')[1]"
+        type="image/svg+xml"
+        class="ad-svg">
+  Fallback text for SVG
+</object>
+
+              <!-- Display ad title -->
+              <span class="ad-title">{{ ad.creative.name }}</span>
             </a>
           </ng-container>
 
