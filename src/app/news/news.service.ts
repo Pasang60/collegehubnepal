@@ -7,14 +7,17 @@ import { Observable } from 'rxjs';
   providedIn: 'root'
 })
 export class NewsService {
-  private apiUrl = environment.apiBaseUrl + '/news-notice';
-  private newsUrl = environment.apiBaseUrl;
+  private baseUrl: string = environment.apiBaseUrl + '/public/news';
+
 
   constructor(private http: HttpClient) { }
 
   getAllNews(page: number = 0, size: number = 15): Observable<any> {
-    return this.http.get(`${this.newsUrl}/public/news?page=${page}&size=${size}`);
+    return this.http.get(`${this.baseUrl}?page=${page}&size=${size}`);
   }
 
- 
+  getNewsDetail(slug: string): Observable<any> {
+    return this.http.get(`${this.baseUrl}/${slug}`);
+  }
+
 }
