@@ -23,19 +23,23 @@
                 Your browser does not support the video tag.
               </video>
 
-              <!-- Display regular images -->
+              <!-- Display regular images (including GIFs) -->
               <img *ngIf="ad.creative.fileType === 'IMAGE' && !ad.creative.filePath.toLowerCase().endsWith('.svg')"
-                class="ad-image" [src]="ad.creative.filePath" [alt]="ad.creative.name" loading="lazy">
+                class="ad-image" 
+                [ngClass]="{'ad-gif': ad.creative.filePath.toLowerCase().endsWith('.gif')}"
+                [src]="ad.creative.filePath" 
+                [alt]="ad.creative.name" 
+                loading="lazy">
 
               <!-- Special handling for SVG files -->
               <object *ngIf="ad.creative.fileType === 'IMAGE' && ad.creative.filePath.toLowerCase().endsWith('.svg')"
-        [data]="ad.creative.filePath"
-        [attr.width]="ad.placement.dimension.split('x')[0]"
-        [attr.height]="ad.placement.dimension.split('x')[1]"
-        type="image/svg+xml"
-        class="ad-svg">
-  Fallback text for SVG
-</object>
+                [data]="ad.creative.filePath"
+                [attr.width]="ad.placement.dimension.split('x')[0]"
+                [attr.height]="ad.placement.dimension.split('x')[1]"
+                type="image/svg+xml"
+                class="ad-svg">
+                Fallback text for SVG
+              </object>
 
               <!-- Display ad title -->
               <span class="ad-title">{{ ad.creative.name }}</span>
