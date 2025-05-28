@@ -40,43 +40,31 @@ export class SideAdComponent implements OnInit {
     .pipe(finalize(() => (this.loading = false)))
     .subscribe({
       next: (response: any) => {
-        // Dynamically set maxAds from API if available
-        if (response.data?.totalElements) {
-          this.maxAds = response.data.totalElements;
-        }
         const placements = response.data?.content || [];
         const slotCount = Math.min(placements.length, this.maxAds);
 
-        // prepare empty slots
         const slots: (AdItem | null)[] = Array(slotCount).fill(null);
 
-        // build one Observable per placement
-        const calls = placements.slice(0, slotCount).map((pl: { id: string; orderIndex: number }) =>
-          this.adService.getCurrentBooking(Number(pl.id)).pipe(
-            map(res => ({ booking: res.data, placement: pl })),
-            catchError(() => of(null))
-          )
-        );
-
-        forkJoin<(null | { booking: any; placement: any })[]>(calls).subscribe((results: (null | { booking: any; placement: any })[]) => {
-          results.forEach((item: null | { booking: any; placement: any }) => {
-            if (item?.booking?.status === 'APPROVED') {
-              const idx = item.placement.orderIndex - 1;
-              if (idx >= 0 && idx < slotCount) {
-                const creative = item.booking.creative;
-                slots[idx] = {
-                  id: item.booking.bookingId.toString(),
-                  title: creative.name,
-                  image: creative.filePath,
-                  link: creative.redirectUrl,
-                  altText: creative.name
-                };
-              }
+        placements.slice(0, slotCount).forEach((placement: any) => {
+          const idx = placement.orderIndex - 1;
+          if (
+            placement.advertisementCreatives &&
+            placement.advertisementCreatives.length > 0
+          ) {
+            const creative = placement.advertisementCreatives[0];
+            if (creative.adCreativeStatus === 'ACTIVE') {
+              slots[idx] = {
+                id: creative.id.toString(),
+                title: creative.name,
+                image: creative.filePath,
+                link: creative.redirectUrl,
+                altText: creative.name
+              };
             }
-          });
-
-          this.adSlots = slots;
+          }
         });
+
+        this.adSlots = slots;
       },
       error: err => {
         console.error('Error loading sidebar placements:', err);
