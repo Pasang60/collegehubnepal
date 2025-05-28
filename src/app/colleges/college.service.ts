@@ -7,7 +7,7 @@ import {environment} from "../../environments/environment.development";
   providedIn: 'root'
 })
 export class CollegeService {
- private baseUrl: string = environment.backendBaseV1+ '/public/college';
+ private baseUrl: string = environment.apiBaseUrl+ '/public/college';
 
   constructor(private httpClient: HttpClient) {}
 
@@ -28,9 +28,9 @@ export class CollegeService {
     return this.httpClient.post(`${this.baseUrl}/admission`, admission);
   }
 
- 
+
 submitEnquiry(data: any): Observable<any> {
-  return this.httpClient.post(`${environment.backendBaseV1}/queries/save`, data);
+  return this.httpClient.post(`${environment.apiBaseUrl}/queries/save`, data);
 }
 
 
@@ -39,5 +39,5 @@ submitEnquiry(data: any): Observable<any> {
   }
 
 
-  
+
 }
