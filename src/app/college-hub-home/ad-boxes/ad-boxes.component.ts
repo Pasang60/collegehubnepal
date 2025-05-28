@@ -29,7 +29,7 @@ export class AdBoxesComponent implements OnInit, OnDestroy {
   loading = true;
   private subscription: Subscription | null = null;
   
-  readonly MAX_ADS = 4;  // number of header slots
+  private MAX_ADS = 4; // This will be set based on the response from the API
 
   constructor(private adService: AdService) {}
 
@@ -51,7 +51,11 @@ export class AdBoxesComponent implements OnInit, OnDestroy {
       .subscribe({
         next: response => {
           const placements = response.data.content;
-          
+          this.MAX_ADS = response.data.totalElements;
+
+          // initialize all slots to null
+          this.adBoxSlots = Array(this.MAX_ADS).fill(null);
+
           // build an array of observables for each placement's current booking
           const calls = placements.map((pl: { id: number; orderIndex: number }) =>
             this.adService.getCurrentBooking(pl.id).pipe(
