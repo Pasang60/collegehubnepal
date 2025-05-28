@@ -69,3 +69,11 @@
         }
     }
 }
+
+@media (max-width: 768px) {
+  .card-img-top {
+    height: 210px !important; 
+    width: 120%;
+    object-fit: fill;
+  }
+}

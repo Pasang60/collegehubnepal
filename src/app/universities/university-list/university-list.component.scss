@@ -5,11 +5,15 @@
 
     .card-img {
         border-radius: 0;
+        height: 100%;
+        width: 100%;
+        object-fit: cover; 
     }
 
     .card-img-overlay {
         border: none;
         border-radius: 0 !important;
+        height: 100%;
 
         .card-title {
             font-size: 2rem !important;
@@ -27,44 +31,52 @@
 .card-img,
 .card-img-overlay {
     height: 100%;
+    width: 100%;
     object-fit: cover;
     background: rgba(0, 0, 0, 0.5);
 }
 
 
-
-.custom-container {
-    position: relative;
-}
-
-.left-column {
-    flex: 1;
-}
-
-.right-column-wrapper {
-    position: relative;
-}
-
-.right-column {
-    position: sticky;
-    top: -45%;
-    overflow-y: auto;
-}
-
-.universities{
-    .card{
-        img, h6{
+.universities {
+    .card {
+        img, h6 {
             cursor: pointer;
         }
     }
 
-    .card-img-top{
+    .card-img-top {
         height: 150px;
         width: 100%;
 
-        img{
+        img {
             height: 100%;
             width: 100%;
+            object-fit: cover;
+        }
+    }
+}
+
+/* Responsive tweaks for smaller screens */
+@media (max-width: 768px) {
+    .banner-card {
+        height: 150px !important; // Adjust banner height for smaller devices
+
+        .card-img-overlay {
+            .card-title {
+                font-size: 1.2rem !important;
+            }
+
+            .vertical-line {
+                height: 40px;
+                width: 4px;
+            }
+        }
+    }
+
+    .universities .card-img-top {
+        height: 200px;
+
+        img {
             object-fit: cover;
         }
     }
