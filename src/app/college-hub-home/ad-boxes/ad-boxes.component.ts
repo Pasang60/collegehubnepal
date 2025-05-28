@@ -29,7 +29,7 @@ export class AdBoxesComponent implements OnInit, OnDestroy {
   loading = true;
   private subscription: Subscription | null = null;
   
-  readonly MAX_ADS = 4;  // number of header slots
+  private MAX_ADS = 4; // This will be set based on the response from the API
 
   constructor(private adService: AdService) {}
 
