@@ -29,7 +29,7 @@ export class AdBoxesComponent implements OnInit, OnDestroy {
   loading = true;
   private subscription: Subscription | null = null;
   
-  private MAX_ADS = 4; // This will be set based on the response from the API
+  readonly MAX_ADS = 4;  // number of header slots
 
   constructor(private adService: AdService) {}
 
@@ -44,40 +44,46 @@ export class AdBoxesComponent implements OnInit, OnDestroy {
   }
 
   loadAds(): void {
-  this.loading = true;
+    this.loading = true;
 
-  this.subscription = this.adService.getHeaderPlacements()
-    .pipe(finalize(() => this.loading = false))
-    .subscribe({
-      next: response => {
-        const placements = response.data.content;
-
-        // initialize empty slots
-        this.adBoxSlots = Array(this.MAX_ADS).fill(null);
-
-        placements.forEach((placement: any) => {
-          const creative = placement.advertisementCreatives.find(
-            (c: any) => c.adCreativeStatus === 'ACTIVE'
+    this.subscription = this.adService.getHeaderPlacements()
+      .pipe(finalize(() => this.loading = false))
+      .subscribe({
+        next: response => {
+          const placements = response.data.content;
+          
+          // build an array of observables for each placement's current booking
+          const calls = placements.map((pl: { id: number; orderIndex: number }) =>
+            this.adService.getCurrentBooking(pl.id).pipe(
+              map(res => ({ booking: res.data, placement: pl })),
+              catchError(() => of(null))
+            )
           );
 
-          if (creative) {
-            const slotIndex = placement.orderIndex - 1;
-            if (slotIndex >= 0 && slotIndex < this.MAX_ADS) {
-              this.adBoxSlots[slotIndex] = {
-                creative,
-                placement,
-                status: creative.adCreativeStatus
-              };
-            }
-          }
-        });
-      },
-      error: err => {
-        console.error('Error fetching header placements:', err);
-      }
-    });
-}
+          forkJoin<(typeof calls)[number][]>(calls).subscribe(results => {
+            // reset slots
+            this.adBoxSlots = Array(this.MAX_ADS).fill(null);
 
+            results.forEach(item => {
+              if (item?.booking?.status === 'APPROVED') {
+                const slotIdx = item.placement.orderIndex - 1;
+                if (slotIdx >= 0 && slotIdx < this.MAX_ADS) {
+                  this.adBoxSlots[slotIdx] = {
+                    creative: item.booking.creative,
+                    placement: item.booking.placement,
+                    status: item.booking.status
+                  };
+                }
+              }
+            });
+          });
+        },
+        error: err => {
+          console.error('Error fetching header placements:', err);
+          // leave slots all null
+        }
+      });
+  }
 
   trackByIndex(index: number, _item: Ad | null): number {
     return index;
