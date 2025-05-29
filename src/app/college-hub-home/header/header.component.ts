@@ -14,6 +14,7 @@ import {SiteConfigService} from "../../services/site_config.service";
 export class HeaderComponent implements OnInit, OnDestroy {
   env = environment;
   loginUrl = `${this.env.frontendBaseUrl}/auth/login`;
+  
 
 
   @ViewChild('searchDropdown') searchDropdown!: ElementRef;

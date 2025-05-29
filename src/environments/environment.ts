@@ -1,4 +1,7 @@
 export const environment = {
   production: false,
-  backendBaseV1: 'http://localhost:8081/api/v1'
+  // apiBaseUrl: 'http://localhost:8081/api/v1',
+  // frontendBaseUrl: 'http://admin.collegehubnepal.com',
+  local: 'http://localhost:8081/api/v1' 
+
 };

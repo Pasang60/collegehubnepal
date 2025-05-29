@@ -3,11 +3,11 @@ header {
 }  
 
 .img-div {     
-  height: 300px;          
+  height: 320px;          
   img {         
     height: 100%;         
     width: 100%;         
-    object-fit: cover;     
+    object-fit: fill;     
   } 
 }  
 
@@ -384,11 +384,22 @@ header {
   }
 }
 
-@media (max-width: 768px) {     
-  .logo {         
-    margin-top: 0 !important;         
-    margin-left: 0 !important;         
-    max-width: 50px !important;         
-    max-height: 50px !important;     
-  } 
+@media (max-width: 768px) {
+  .logo {
+    position: static !important; 
+    margin-top: 0 !important;
+    margin-right: 320px !important;
+    max-width: 80px !important;
+    max-height: 80px !important;
+    
+  
+  }
+}
+
+
+@media (max-width: 768px) {
+  .img-div {
+    height: 120px; 
+    object-fit: cover;
+  }
 }
