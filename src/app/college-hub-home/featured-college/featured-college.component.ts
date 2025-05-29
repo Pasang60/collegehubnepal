@@ -25,9 +25,9 @@ export class FeaturedCollegeComponent  implements OnInit {
               collegeName: item.collegeName,
               slug: item.slug,
               collegeLocation: item.address,
-              collegeDescription: item.description || 'No description available',
-              collegeImage: item.coverImage || 'assets/images/default-college.jpg',
-              collegeRating: item.rating || 4.5  // fallback rating if not provided
+              collegeDescription: item.description,
+              collegeImage: item.coverImage ,
+              collegeRating: item.rating || 4.5  
             }));
           }
         },
