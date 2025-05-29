@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { NewsService } from '../news.service';
 import { Router } from '@angular/router';
 
@@ -7,7 +7,7 @@ import { Router } from '@angular/router';
   templateUrl: './news-list.component.html',
   styleUrl: './news-list.component.scss'
 })
-export class NewsListComponent {
+export class NewsListComponent implements OnInit {
   newsList: any[] = [];
 
   constructor(
@@ -31,4 +31,6 @@ export class NewsListComponent {
   this.router.navigate(['/news', slug]);
 }
 
+ 
 }
+

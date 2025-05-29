@@ -2,25 +2,25 @@
     <div class="row">
         <div class="">
             <div class="featured-college p-4">
-                <div class="row d-flex align-items-center">
+                <div class="row d-flex align-items-center" *ngFor="let featured of featuredCollege; ">
                     <div class="col-md-7">
                         <div class="featured-college__content">
                             <div class="d-flex align-items-center">
-                                <h4 class="featured-college__title custom-primary-color">{{ featuredCollege.collegeName
+                                <h4 class="featured-college__title custom-primary-color">{{ featured.collegeName
                                     }}</h4>
                                 <div class="ms-3 rating d-flex align-items-center">
                                     <img src="assets/images/star.png" height="15" width="15" alt="R">
-                                    <span class="ms-1">{{ featuredCollege.collegeRating }}</span>
+                                    <span class="ms-1">{{ featured.collegeRating }}</span>
                                 </div>
                             </div>
-                            <h6 class="text-muted">{{ featuredCollege.collegeLocation }}</h6>
-                            <p class="featured-college__description">{{ featuredCollege.collegeDescription }}</p>
+                            <h6 class="text-muted">{{ featured.collegeLocation }}</h6>
+                            <p class="featured-college__description">{{ featured.collegeDescription }}</p>
                         </div>
-                        <button class="btn btn-sm primary-button" routerLink="{{'/college/' + featuredCollege.slug}}">More Info</button>
+                        <button class="btn btn-sm primary-button" routerLink="{{'/college/' + featured.slug}}">More Info</button>
                     </div>
                     <div class="col-md-5">
                         <div class="featured-college__image">
-                            <img [src]="featuredCollege.collegeImage" alt="Featured College" class="img-fluid" />
+                            <img [src]="featured.collegeImage" alt="Featured College" class="img-fluid" />
                         </div>
                     </div>
                 </div>
