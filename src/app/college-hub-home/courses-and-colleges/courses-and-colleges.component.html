@@ -1,33 +1,3 @@
-<!--<div class="wrapper mb-3">-->
-<!--    <div class="">-->
-<!--        <div class="courses-and-colleges">-->
-<!--            <div class="primary-section py-2 mb-3">-->
-<!--                <h5 class="text-light text-center m-0">Courses and Colleges</h5>-->
-<!--            </div>-->
-<!--            <div class="row row-cols-1 row-cols-md-3 g-3">-->
-<!--                @for(course of coursesAndColleges; track course){-->
-<!--                <div class="col">-->
-<!--                    <div class="course-card">-->
-<!--                        <h6 class="course-title">{{ course.courseName }}</h6>-->
-<!--                        <ul class="college-list">-->
-<!--                            @for(college of course.colleges; track college.collegeId){-->
-<!--                            <li>-->
-<!--                                <div>-->
-<!--                                    <a (click)="viewCollegeDetails(college.slug)">{{ college.collegeName }}</a>-->
-<!--                                    <span>, </span>-->
-<!--                                    <span class="text-muted">{{ college.collegeLocation }}</span>-->
-<!--                                </div>-->
-<!--                            </li>-->
-<!--                            }-->
-<!--                        </ul>-->
-<!--                    </div>-->
-<!--                </div>-->
-<!--                }-->
-<!--            </div>-->
-<!--        </div>-->
-<!--    </div>-->
-<!--</div>-->
-
 <div class="wrapper mb-3">
   <div>
     <div class="courses-and-colleges">
@@ -36,17 +6,24 @@
       </div>
       <div class="row row-cols-1 row-cols-md-3 g-3">
         <div class="col" *ngFor="let course of coursesAndColleges; trackBy: trackByCourse">
-          <div class="course-card">
+          <div class="course-card" [class.no-colleges]="!course.colleges || course.colleges.length === 0">
             <h6 class="course-title">{{ course.name }}</h6>
-            <ul class="college-list">
+            
+            <!-- Show colleges list only if colleges exist -->
+            <ul class="college-list" *ngIf="course.colleges && course.colleges.length > 0">
               <li *ngFor="let college of course.colleges; trackBy: trackByCollege">
                 <div>
                   <a (click)="viewCollegeDetails(college.slug)">{{ college.name }}</a>
                   <span>, </span>
-                  <span class="text-muted">{{ college.address }}</span>
+                  <!-- <span class="text-muted">{{ college.address }}</span> -->
                 </div>
               </li>
             </ul>
+            
+            <!-- Show message when no colleges available -->
+            <div class="no-colleges-message" *ngIf="!course.colleges || course.colleges.length === 0">
+              <p class="text-muted mb-0">No colleges available for this course</p>
+            </div>
           </div>
         </div>
       </div>

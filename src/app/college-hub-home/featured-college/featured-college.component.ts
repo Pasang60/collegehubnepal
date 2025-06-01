@@ -36,6 +36,9 @@ export class FeaturedCollegeComponent  implements OnInit {
         }
       });
   }
+  view(){
+  
+  }
 }
 
 
