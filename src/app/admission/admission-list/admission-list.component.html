@@ -63,7 +63,7 @@
                                         </div>
                                         <div class="card-body">
                                             <div class="admission-badge mb-3">
-                                                <span class="badge bg-success">{{ admission.title }}</span>
+                                                  <span class="btn btn-sm secondary-button">{{ admission.title }}</span>
                                                 <span class="badge bg-secondary m-2">{{
                                                     admission.course.courseResponse.level | titlecase }}</span>
                                             </div>
@@ -90,7 +90,7 @@
                                                     </span>
                                                 </div>
                                                 <a [routerLink]="['/admission', admission.slug]"
-                                                    class="btn btn-outline-primary">
+                                                    class="btn btn-sm primary-button">
                                                     View Details
                                                     <i class="bi bi-arrow-right ms-1"></i>
                                                 </a>
