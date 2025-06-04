@@ -17,10 +17,13 @@
             <a [href]="ad.creative.redirectUrl" target="_blank" rel="noopener" class="ad-link">
               <!-- Display video for VIDEO type -->
               <video *ngIf="ad.creative.fileType === 'VIDEO'" class="ad-video"
-                [width]="ad.placement.dimension.split('x')[0]" [height]="ad.placement.dimension.split('x')[1]" autoplay
-                muted loop playsinline>
-                <source [src]="ad.creative.filePath" type="video/mp4">
-                Your browser does not support the video tag.
+                     [attr.width]="ad.placement.dimension.split('x')[0]"
+                     [attr.height]="ad.placement.dimension.split('x')[1]"
+                     autoplay
+                     loop
+                     playsinline
+                     [muted]="true">
+                <source [src]="ad.creative.filePath" type="video/mp4" />
               </video>
 
               <!-- Display regular images -->
