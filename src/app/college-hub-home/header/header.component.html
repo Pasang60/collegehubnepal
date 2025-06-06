@@ -12,18 +12,7 @@
 </div>
 
         <div class="search-container mx-auto d-none d-md-flex">
-      <div class="input-group">
-        <input
-          type="text"
-          class="search-input"
-          placeholder="Search colleges, courses, etc..."
-          [(ngModel)]="searchTerm"
-          (input)="onSearch($event)"
-        />
-        <button class="search-button" (click)="search()">
-          <i class="fa-solid fa-search custom-primary-color"></i>
-        </button>
-      </div>
+      
       <button *ngIf="searchTerm" class="clear-button" (click)="clearSearch()">
         <i class="mdi mdi-close"></i>
       </button>
