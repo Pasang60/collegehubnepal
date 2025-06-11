@@ -40,10 +40,12 @@ export class ContactUsComponent implements OnInit {
         console.log('Message sent successfully', res);
         this.contactForm.reset();
         this.submitted = false;
+        
       },
       error: (err) => {
         console.error('Error sending message', err);
       }
     });
   }
+
 }
