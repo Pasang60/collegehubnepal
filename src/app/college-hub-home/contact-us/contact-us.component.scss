@@ -1,95 +1,115 @@
 .card {
-    height: 200px !important;
-    border: none;
-    border-radius: 0 !important;
+  height: 250px;
+  border: none;
+  border-radius: 0;
 
-    .card-img {
-        border-radius: 0;
-    }
-
-    .card-img-overlay {
-        border: none;
-        border-radius: 0 !important;
-
-        .card-title {
-            font-size: 2rem !important;
-            font-weight: 700;
-        }
-
-        .vertical-line {
-            height: 70px;
-            width: 5px;
-            background-color: var(--secondary-color);
-        }
-    }
-}
-
-.card-img,
-.card-img-overlay {
-    height: 100%;
+  .card-img {
+    border-radius: 0;
     object-fit: cover;
-    background: rgba(0, 0, 0, 0.5);
+    height: 100%;
+  }
+
+  .card-img-overlay {
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 0;
+
+    .card-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+
+    .vertical-line {
+      height: 60px;
+      width: 5px;
+      background-color: var(--secondary-color);
+    }
+  }
 }
 
-section {
+.contact-us {
+  padding: 3rem 0;
 
-    h3 {
-        color: var(--theme-primary) !important;
+  form {
+    background: #ffffff;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+
+    .form-group {
+      margin-bottom: 1.5rem;
+
+      label {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        display: block;
+        color: #333;
+      }
+
+      .form-control {
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        height: 42px;
+        padding: 0.5rem 0.75rem;
+        font-size: 1rem;
+        background-color: #f9f9f9;
+
+        &:focus {
+          border-color: var(--primary-color);
+          box-shadow: none;
+        }
+
+    
+      }
+
+      textarea.form-control {
+        height: 150px;
+        resize: vertical;
+      }
+
+      .text-danger {
+        font-size: 0.85rem;
+        margin-top: 0.3rem;
+      }
+    }
+
+    button {
+      padding: 0.6rem 2rem;
+      font-weight: 600;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+  }
+
+ 
+}
+
+
+@media (max-width: 768px) {
+  .card {
+    height: 200px;
+  }
+
+  .contact-us {
+    form {
+      padding: 1.5rem;
+    }
+  }
+
+  .card-title {
+    font-size: 1.75rem !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .contact-us {
+    padding: 2rem 1rem;
+
+    .map iframe {
+      min-height: 300px;
     }
 
     form {
-        .form-group {
-            margin: 0 80px 20px 0;
-            color: var(--text-color);
-
-            .form-control {
-                color: var(--text-color);
-                height: 40px;
-                width: 100%;
-                background-color: transparent;
-
-                &::placeholder {
-                    color: gray;
-                }
-
-                &:focus {
-                    border: 2px solid var(--primary-color) !important;
-                }
-            }
-
-            textarea {
-                height: 150px !important;
-
-                &:focus {
-                    box-shadow: none;
-                }
-            }
-
-        }
+      padding: 1rem;
     }
-}
-
-form{
-    background-color: #fff;
-}
-
-@media(max-width: 768px) {
-    .form {
-        margin-bottom: 30px;
-
-        .form-group {
-            margin: 0 0 20px 0 !important;
-        }
-
-        button {
-            display: block;
-            margin: 0 auto;
-        }
-    }
-}
-
-@media(max-width: 576px) {
-    iframe {
-        height: 300px;
-    }
+  }
 }
