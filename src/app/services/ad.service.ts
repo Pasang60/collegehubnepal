@@ -22,4 +22,8 @@ export class AdService {
   getSidebarPlacements() {
     return this.http.get<any>(`${this.apiUrl}/advertisement-placements?page=0&size=15&placementType=SIDEBAR`);
   }
+
+
+
+
 }

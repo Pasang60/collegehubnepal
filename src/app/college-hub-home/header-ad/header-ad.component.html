@@ -1,3 +1,8 @@
 <div class="wrapper">
-        <img class="img-fluid" src="../../../assets/images/aadim-ad-banner.png" alt="header ad section">
+  <img
+    *ngIf="siteBannerUrl"
+    class="img-fluid"
+    [src]="siteBannerUrl"
+    alt="header ad section"
+  >
 </div>
