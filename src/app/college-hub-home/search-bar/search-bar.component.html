@@ -1,29 +1,33 @@
 <div class="container search-bar my-2">
-    <div class="search-container mx-auto">
-        <div class="input-group">
-            <input type="text" class="search-input" placeholder="Search colleges, courses, etc..."
-                [(ngModel)]="searchTerm" (input)="onSearch($event)">
-            <button class="search-button" (click)="search()">
-                <i class="fa-solid fa-search custom-primary-color"></i>
-            </button>
-        </div>
-
-        <button *ngIf="searchTerm" class="clear-button" (click)="clearSearch()">
-            <i class="mdi mdi-close"></i>
-        </button>
-
-        @if(filteredData.length > 0){
-        <div class="search-results-dropdown">
-            @for(item of filteredData; track item){
-            <div class="search-result-item" (click)="selectResult(item.slug, item.type)">
-                <div class="d-flex align-items-baseline gap-1">
-                    <span>{{ item.title }}</span>
-                    <small class="text-muted">({{item.type}})</small>
-                </div>
-            </div>
-            }
-        </div>
-        }
-
+  <div class="search-container mx-auto">
+    <div class="input-group">
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Search colleges, courses, etc..."
+        [(ngModel)]="searchTerm"
+        (input)="onSearch($event)"
+      />
+      <button class="search-button" (click)="clearSearch()">
+        <i class="fa-solid fa-search custom-primary-color"></i>
+      </button>
     </div>
+
+    <button *ngIf="searchTerm" class="clear-button" (click)="clearSearch()">
+      <i class="mdi mdi-close"></i>
+    </button>
+
+    <div class="search-results-dropdown" *ngIf="filteredData.length > 0">
+      <div
+        class="search-result-item"
+        *ngFor="let item of filteredData"
+        (click)="selectResult(item.slug, item.type)"
+      >
+        <div class="d-flex align-items-baseline gap-1">
+          <span>{{ item.title }}</span>
+          <small class="text-muted">({{ item.type }})</small>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

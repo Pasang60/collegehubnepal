@@ -29,13 +29,10 @@
 
               <!-- Special handling for SVG files -->
               <object *ngIf="ad.creative.fileType === 'IMAGE' && ad.creative.filePath.toLowerCase().endsWith('.svg')"
-        [data]="ad.creative.filePath"
-        [attr.width]="ad.placement.dimension.split('x')[0]"
-        [attr.height]="ad.placement.dimension.split('x')[1]"
-        type="image/svg+xml"
-        class="ad-svg">
-  Fallback text for SVG
-</object>
+                [data]="ad.creative.filePath" [attr.width]="ad.placement.dimension.split('x')[0]"
+                [attr.height]="ad.placement.dimension.split('x')[1]" type="image/svg+xml" class="ad-svg">
+                Fallback text for SVG
+              </object>
 
               <!-- Display ad title -->
               <span class="ad-title">{{ ad.creative.name }}</span>

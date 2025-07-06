@@ -3,11 +3,11 @@ header {
 }  
 
 .img-div {     
-  height: 300px;          
+  height: 320px;          
   img {         
     height: 100%;         
     width: 100%;         
-    object-fit: cover;     
+    object-fit: fill;     
   } 
 }  
 
@@ -17,9 +17,7 @@ header {
   border-radius: 50%;     
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);     
   background: #fff;     
-  position: absolute;     
-  margin-top: -100px;     
-  margin-left: 50px; 
+  /* Remove absolute positioning - use flexbox instead */
 
   img {     
     width: 100%;     
@@ -28,6 +26,24 @@ header {
     border-radius: 50%; 
   } 
 }  
+
+/* New responsive header layout */
+.header-content {
+  position: relative;
+  padding-top: 20px; /* Space for logo overlap */
+}
+
+.logo-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding-left: 20px;
+  margin-top: -75px; /* Pull logo up to overlap banner */
+}
+
+.college-info {
+  padding-left: 20px;
+}
 
 .card {     
   border: none;     
@@ -364,10 +380,95 @@ header {
   justify-content: center;
 }
 
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .featured-image {
-    height: 300px;
+/* Responsive design for different screen sizes */
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+  .logo {
+    max-width: 150px;
+    max-height: 150px;
+  }
+  
+  .logo-container {
+    margin-top: -75px;
+    padding-left: 50px;
+  }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .logo {
+    max-width: 120px;
+    max-height: 120px;
+  }
+  
+  .logo-container {
+    margin-top: -60px;
+    padding-left: 30px;
+  }
+  
+  .img-div {
+    height: 250px;
+  }
+}
+
+/* Small devices (landscape phones, 576px and up) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+  .logo {
+    max-width: 100px;
+    max-height: 100px;
+  }
+  
+  .logo-container {
+    margin-top: -50px;
+    padding-left: 20px;
+    justify-content: center;
+  }
+  
+  .img-div {
+    height: 200px;
+  }
+  
+  .college-info {
+    padding-left: 15px;
+    text-align: center;
+  }
+}
+
+/* Extra small devices (portrait phones, less than 576px) */
+@media (max-width: 575.98px) {
+  .img-div {
+    height: 150px;
+  }
+  
+  .logo {
+    max-width: 80px;
+    max-height: 80px;
+  }
+  
+  .logo-container {
+    margin-top: -40px;
+    padding-left: 15px;
+    justify-content: center;
+  }
+  
+  .college-info {
+    padding-left: 10px;
+    text-align: center;
+  }
+  
+  .header-content {
+    padding-top: 15px;
+  }
+  
+  /* Stack logo and content vertically on very small screens */
+  .row.d-flex.align-items-center {
+    flex-direction: column;
+  }
+  
+  .col-md-2, .col-md-10 {
+    width: 100%;
+    max-width: 100%;
   }
   
   .gallery-thumbnails {
@@ -382,13 +483,4 @@ header {
     padding: 15px;
     font-size: 0.9rem;
   }
-}
-
-@media (max-width: 768px) {     
-  .logo {         
-    margin-top: 0 !important;         
-    margin-left: 0 !important;         
-    max-width: 50px !important;         
-    max-height: 50px !important;     
-  } 
 }

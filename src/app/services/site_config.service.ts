@@ -6,6 +6,7 @@ import { environment } from "../../environments/environment.development";
 interface SiteInfo {
   siteName: string;
   siteLogo: string;
+  siteBanner: string;
   slogan: string;
   siteDescription: string;
   address: string;
@@ -33,3 +34,5 @@ export class SiteConfigService {
 
   constructor(private http: HttpClient) {}
 }
+
+

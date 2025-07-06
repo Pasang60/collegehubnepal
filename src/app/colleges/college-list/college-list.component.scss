@@ -24,14 +24,11 @@
     }
 }
 
-.card-img,
-.card-img-overlay {
+.card-img, .card-img-overlay {
     height: 100%;
     object-fit: cover;
     background: rgba(0, 0, 0, 0.5);
 }
-
-
 
 .custom-container {
     position: relative;
@@ -51,21 +48,34 @@
     overflow-y: auto;
 }
 
-.colleges{
-    .card{
-        img, h6{
+.colleges {
+    .card {
+        img, h6 {
             cursor: pointer;
         }
 
-        .card-img-top{
-            height: 150px;
+        .card-img-top {
+            height: 150px; // Reduced from 150px
             width: 100%;
+            object-fit: contain; // Changed from cover to contain
+            background-color: #f8f9fa; // Light background to show logo better
+            padding: 10px; // Add some padding around the logo
+            border-radius: 8px 8px 0 0; // Rounded top corners
 
-            img{
+            img {
                 height: 100%;
                 width: 100%;
-                object-fit: cover;
+                object-fit: contain; // Ensure logo fits properly
             }
         }
+    }
+}
+
+@media (max-width: 768px) {
+    .card-img-top {
+        height: 120px !important; // Reduced from 210px
+        width: 100% !important; // Changed from 120%
+        object-fit: contain !important; // Changed from fill to contain
+        padding: 15px !important; // More padding on mobile
     }
 }

@@ -2,15 +2,21 @@
     width: 100%;
 }
 
-
 .course-card {
     background-color: #f8f9fa;
     border: 1px solid #dee2e6;
     border-radius: 5px;
     padding: 15px;
     height: 100%;
-    // box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Special styling for cards with no colleges */
+.course-card.no-colleges {
+    height: auto;
+    min-height: auto;
 }
 
 .course-title {
@@ -24,6 +30,7 @@
 .college-list {
     list-style-type: none;
     padding-left: 0;
+    flex-grow: 1;
 }
 
 .college-list li {
@@ -33,21 +40,34 @@
     border-radius: 3px;
     transition: background-color 0.2s ease;
     cursor: pointer;
-
-    a:hover{
-        color: var(--secondary-color) !important;
-        text-decoration: underline !important;
-    }
-
-    &:hover {
-        background-color: #e9ecef;
-    }
 }
 
+.college-list li a:hover {
+    color: var(--secondary-color) !important;
+    text-decoration: underline !important;
+}
+
+.college-list li:hover {
+    background-color: #e9ecef;
+}
 
 .college-list li p {
     margin: 0;
     word-wrap: break-word;
     overflow-wrap: break-word;
     white-space: normal;
+}
+
+.no-colleges-message {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+    text-align: center;
+}
+
+.no-colleges-message p {
+    font-style: italic;
+    color: #6c757d;
 }
