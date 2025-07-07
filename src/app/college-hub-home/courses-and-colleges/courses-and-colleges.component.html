@@ -1,32 +1,97 @@
 <div class="wrapper mb-3">
-  <div>
-    <div class="courses-and-colleges">
-      <div class="primary-section py-2 mb-3">
-        <h5 class="text-light text-center m-0">Courses and Colleges</h5>
-      </div>
-      <div class="row row-cols-1 row-cols-md-3 g-3">
-        <div class="col" *ngFor="let course of coursesAndColleges; trackBy: trackByCourse">
-          <div class="course-card" [class.no-colleges]="!course.colleges || course.colleges.length === 0">
-            <h6 class="course-title">{{ course.name }}</h6>
-            
-            <!-- Show colleges list only if colleges exist -->
-            <ul class="college-list" *ngIf="course.colleges && course.colleges.length > 0">
-              <li *ngFor="let college of course.colleges; trackBy: trackByCollege">
-                <div>
-                  <a (click)="viewCollegeDetails(college.slug)">{{ college.name }}</a>
-                  <span>, </span>
-                  <!-- <span class="text-muted">{{ college.address }}</span> -->
-                </div>
-              </li>
-            </ul>
-            
-            <!-- Show message when no colleges available -->
-            <div class="no-colleges-message" *ngIf="!course.colleges || course.colleges.length === 0">
-              <p class="text-muted mb-0">No colleges available for this course</p>
-            </div>
+  <div class="courses-and-colleges">
+    <div class="primary-section py-2 mb-3">
+      <h5 class="text-light text-center m-0">Courses and Colleges</h5>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-3 g-3">
+      <div class="col" *ngFor="let course of coursesAndColleges; trackBy: trackByCourse">
+        <div class="course-card" [class.no-colleges]="!course.colleges || course.colleges.length === 0">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h6 class="course-title mb-0">{{ course.name }}</h6>
+            <button 
+              *ngIf="course.colleges?.length > 0" 
+              class="btn btn-sm primary-button ask-button" 
+              (click)="openQuestionModal(course)">
+              Ask Info
+            </button>
+          </div>
+
+          <!-- Colleges List -->
+          <ul class="college-list" *ngIf="course.colleges?.length > 0">
+            <li *ngFor="let college of course.colleges; trackBy: trackByCollege">
+              <a (click)="viewCollegeDetails(college.slug)">{{ college.name }}</a>
+            </li>
+          </ul>
+
+          <!-- No Colleges Message -->
+          <div class="no-colleges-message" *ngIf="!course.colleges?.length">
+            <p class="text-muted mb-0">No colleges available for this course</p>
           </div>
         </div>
       </div>
     </div>
   </div>
 </div>
+
+<!-- Ask Question Modal -->
+<ng-template [ngIf]="selectedCourse">
+  <div class="modal-backdrop fade show" (click)="closeModal()"></div>
+  <div class="custom-modal">
+    <div class="modal-header">
+      <h5 class="modal-title">Ask About {{ selectedCourse.name }}</h5>
+      <button type="button" class="close" (click)="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <!-- Submission Feedback -->
+      <div *ngIf="submissionStatus" class="alert" [ngClass]="{
+          'alert-success': submissionStatus === 'success',
+          'alert-danger': submissionStatus === 'error'
+        }">
+        {{ submissionMessage }}
+      </div>
+
+      <form (ngSubmit)="submitQuestion()" #questionForm="ngForm">
+        <div class="form-group mb-3">
+          <label for="fullName">Full Name *</label>
+          <input type="text" class="form-control" id="fullName" required [(ngModel)]="questionData.fullName" name="fullName" placeholder="Enter your full name">
+        </div>
+
+        <div class="form-group mb-3">
+          <label for="email">Email *</label>
+          <input type="email" class="form-control" id="email" required [(ngModel)]="questionData.email" name="email" placeholder="Enter your email">
+        </div>
+
+        <div class="form-group mb-3">
+          <label for="phone">Phone Number *</label>
+          <input type="tel" class="form-control" id="phone" required [(ngModel)]="questionData.phone" name="phone" placeholder="Enter your phone number">
+        </div>
+
+        <div class="form-group mb-3">
+          <label>Interested Course</label>
+          <input type="text" class="form-control" [value]="selectedCourse.name" disabled>
+        </div>
+
+        <div class="form-group mb-3">
+          <label for="message">Message (Optional)</label>
+          <textarea class="form-control" rows="3" [(ngModel)]="questionData.message" name="message" placeholder="Your question or message"></textarea>
+        </div>
+
+        <div *ngIf="selectedCourse.colleges?.length > 0" class="form-group mb-3">
+          <label >Available Colleges for {{ selectedCourse.name }}</label>
+          <ul class="list-group">
+  <li *ngFor="let college of selectedCourse.colleges" class="list-group-item highlight-college">
+    {{ college.name }}
+  </li>
+</ul>
+
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-outline-secondary" (click)="closeModal()">Cancel</button>
+          <button type="submit" class="btn btn-success" [disabled]="!questionForm.form.valid || submissionStatus === 'success'">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</ng-template>
