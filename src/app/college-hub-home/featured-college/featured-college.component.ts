@@ -17,24 +17,30 @@ export class FeaturedCollegeComponent  implements OnInit {
   }
 
   fetchFeaturedColleges(): void {
-    this.service.getFeaturedCollege()
-      .subscribe({
-        next: (response) => {
-          if (response.status && response.data) {
-            this.featuredCollege = response.data.map((item: any) => ({
+  this.service.getFeaturedCollege()
+    .subscribe({
+      next: (response) => {
+        if (response.status && response.data) {
+          this.featuredCollege = response.data
+            .slice(0, 3) 
+            .map((item: any) => ({
               collegeName: item.collegeName,
               slug: item.slug,
               collegeLocation: item.address,
               collegeDescription: item.description,
-              collegeImage: item.coverImage ,
-              collegeRating: item.rating || 4.5  
+              collegeImage: item.coverImage,
+              collegeRating: item.rating || 4.5
             }));
-          }
-        },
-        error: (err) => {
-          console.error('Failed to load featured colleges:', err);
         }
-      });
+      },
+      error: (err) => {
+        console.error('Failed to load featured colleges:', err);
+      }
+    });
+}
+
+  view(){
+  
   }
 }
 

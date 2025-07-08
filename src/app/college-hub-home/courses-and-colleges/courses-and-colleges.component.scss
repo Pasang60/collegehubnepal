@@ -1,53 +1,174 @@
 .courses-and-colleges {
-    width: 100%;
+  width: 100%;
 }
 
-
 .course-card {
-    background-color: #f8f9fa;
-    border: 1px solid #dee2e6;
-    border-radius: 5px;
-    padding: 15px;
-    height: 100%;
-    // box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
+  background-color: #f8f9fa;
+  border: 1px solid #dee2e6;
+  border-radius: 5px;
+  padding: 15px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+}
+
+.course-card.no-colleges {
+  height: auto;
 }
 
 .course-title {
-    color: var(--primary-color);
-    border-bottom: 2px solid var(--primary-color);
-    padding-bottom: 10px;
-    margin-bottom: 15px;
-    font-weight: bold;
+  color: var(--primary-color);
+  border-bottom: 2px solid var(--primary-color);
+  padding-bottom: 8px;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.ask-button {
+  font-size: 12px;
+  padding: 4px 10px;
+  height: 30px;
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .college-list {
-    list-style-type: none;
-    padding-left: 0;
+  list-style: none;
+  padding-left: 0;
+  margin-top: 10px;
+  flex-grow: 1;
 }
 
 .college-list li {
-    margin-bottom: 8px;
-    padding: 7px 5px;
-    background-color: #fff;
-    border-radius: 3px;
-    transition: background-color 0.2s ease;
-    cursor: pointer;
-
-    a:hover{
-        color: var(--secondary-color) !important;
-        text-decoration: underline !important;
-    }
-
-    &:hover {
-        background-color: #e9ecef;
-    }
+  margin-bottom: 8px;
+  padding: 7px 5px;
+  background-color: #fff;
+  border-radius: 3px;
+  transition: background-color 0.2s ease;
+  cursor: pointer;
 }
 
+.college-list li:hover {
+  background-color: #e9ecef;
+}
 
-.college-list li p {
-    margin: 0;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-    white-space: normal;
+.college-list li a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.college-list li a:hover {
+  text-decoration: underline;
+  color: var(--secondary-color);
+}
+
+.no-colleges-message {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60px;
+  text-align: center;
+}
+
+.no-colleges-message p {
+  font-style: italic;
+  color: #6c757d;
+}
+
+/* Modal Styles */
+.custom-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 90%;
+  max-width: 500px;
+  transform: translate(-50%, -50%);
+  z-index: 1050;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1040;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.modal-title {
+  font-weight: bold;
+  color: #333;
+}
+
+.close {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  color: #6c757d;
+  cursor: pointer;
+}
+
+.close:hover {
+  color: #333;
+}
+
+.form-group label {
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+.form-control {
+  border-radius: 5px;
+  border: 1px solid #ced4da;
+  padding: 8px;
+}
+
+.form-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.btn-success {
+  background-color: #28a745;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+}
+
+.btn-success:hover {
+  background-color: #218838;
+}
+
+.btn-outline-secondary {
+  border-color: #6c757d;
+  color: #6c757d;
+  padding: 8px 16px;
+  border-radius: 5px;
+}
+
+.btn-outline-secondary:hover {
+  background-color: #f8f9fa;
+}
+
+.highlight-college {
+  font-weight: 600;
+  color: #11c535;
+  background-color: #f8f1fc;
 }

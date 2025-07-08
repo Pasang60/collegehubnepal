@@ -8,7 +8,6 @@ import { environment } from '../../environments/environment.development';
 })
 export class AdService {
   private apiUrl = environment.apiBaseUrl;
-  private mockDataUrlForSidebar = 'assets/mock-data/sidebar-ad-box.json'; // Path to your mock data file
 
   constructor(private http: HttpClient) {}
 
@@ -23,4 +22,8 @@ export class AdService {
   getSidebarPlacements() {
     return this.http.get<any>(`${this.apiUrl}/advertisement-placements?page=0&size=15&placementType=SIDEBAR`);
   }
+
+
+
+
 }
