@@ -172,3 +172,16 @@
   color: #11c535;
   background-color: #f8f1fc;
 }
+
+.btn-outline-primary {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  padding: 2px 6px;        
+  font-size: 12px;          
+  border-radius: 3px;      
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--primary-color);
+  color: #fff;
+}

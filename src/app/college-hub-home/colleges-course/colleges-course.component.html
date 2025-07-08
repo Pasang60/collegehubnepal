@@ -1,0 +1,28 @@
+<app-header></app-header>
+
+<div class="container mt-4">
+  <h5 class="text-center mb-4">Top Colleges In Nepal For {{ course?.name }}</h5>
+  <hr>
+  <div class="row row-cols-1 row-cols-md-3 g-4">
+    <div class="col" *ngFor="let college of course?.colleges">
+      <div class="college-card">
+        <div class="card-body">
+          <h5 class="card-title">{{ college.name }}</h5>
+          <p class="card-text">
+            <strong>Address:</strong> {{ college.address || 'Not specified' }}<br>
+          </p>
+          <button class="btn btn-primary apply-btn" (click)="visitCollege(college.slug)">Visit College</button>
+        </div>
+      </div>
+    </div>
+    <div *ngIf="!course?.colleges?.length" class="col-12">
+      <div class="alert alert-warning text-center">
+        No colleges available for this course.
+      </div>
+    </div>
+  </div>
+  <div class="text-center mt-4">
+  </div>
+</div>
+
+<app-footer></app-footer>
