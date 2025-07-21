@@ -9,7 +9,7 @@ import { OwlOptions } from 'ngx-owl-carousel-o';
 })
 export class NewsAndNoticesComponent {
   newsItems = [
-    'Admission Open in Aadim National College !!',
+    'Entrance exam  notice for BScCSIT, BIT, BCA, BBA  coming soon',
     'New courses available for summer semester',
     'Campus job fair next week',
     'Library extended hours during finals'
