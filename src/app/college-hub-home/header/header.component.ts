@@ -25,8 +25,8 @@ export class HeaderComponent implements OnInit, OnDestroy {
   @ViewChild('searchDropdown') searchDropdown!: ElementRef;
 
   isMenuOpen: boolean = false;
-  currentRoute: any;
-  filteredData: any[] = [];
+  currentRoute: string = '';
+  filteredData: Array<{ slug: string; type: string; [key: string]: any }> = [];
   searchTerm: string = '';
   private routerSubscription!: Subscription;
 
@@ -43,13 +43,18 @@ export class HeaderComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.currentRoute = window.location.pathname;
 
-    this.searchService.searchResults$.subscribe((results: any) => {
-      this.filteredData = results;
+    // Subscribe to live search results
+    this.searchService.searchResults$.subscribe((results) => {
+      this.filteredData = results || [];
     });
 
+    // Detect route changes to reset search
     this.routerSubscription = this.router.events
-      .pipe(filter(event => event instanceof NavigationEnd))
-      .subscribe(() => {
+      .pipe(
+        filter((event): event is NavigationEnd => event instanceof NavigationEnd)
+      )
+      .subscribe((event) => {
+        this.currentRoute = event.urlAfterRedirects;
         this.clearSearch();
       });
   }
@@ -60,96 +65,101 @@ export class HeaderComponent implements OnInit, OnDestroy {
     }
   }
 
+  // Close search dropdown when clicking outside
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
-    const clickedInsideDropdown = this.searchDropdown?.nativeElement.contains(event.target);
+    const target = event.target as HTMLElement;
+    const clickedInsideDropdown = this.searchDropdown?.nativeElement.contains(target);
     const clickedInsideSearchInput = this.elementRef.nativeElement
       .querySelector('.search-input')
-      ?.contains(event.target);
+      ?.contains(target);
     const clickedInsideSearchButton = this.elementRef.nativeElement
       .querySelector('.search-button')
-      ?.contains(event.target);
+      ?.contains(target);
 
     if (!clickedInsideDropdown && !clickedInsideSearchInput && !clickedInsideSearchButton) {
       this.closeSearchDropdown();
     }
   }
 
+  // Add scroll class to header
   @HostListener('window:scroll')
-  onWindowScroll() {
+  onWindowScroll(): void {
     const windowScroll =
       window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
 
-    if (this.currentRoute !== '/') {
-      if (windowScroll > 0) {
-        this.renderer.addClass(this.elementRef.nativeElement, 'sticky-heading');
-      } else {
-        this.renderer.removeClass(this.elementRef.nativeElement, 'sticky-heading');
-      }
+    if (windowScroll > 0) {
+      this.renderer.addClass(this.elementRef.nativeElement, 'scrolled');
+    } else {
+      this.renderer.removeClass(this.elementRef.nativeElement, 'scrolled');
     }
   }
 
-  onSearch(event: Event) {
-    const searchTerm = (event.target as HTMLInputElement).value;
-    if (searchTerm.length > 2) {
-      this.searchService.getSearchData(searchTerm);
+  // On typing in search input
+  onSearch(event: Event): void {
+    const value = (event.target as HTMLInputElement).value;
+    this.searchTerm = value;
+    if (value.length > 2) {
+      this.searchService.getSearchData(value);
     } else {
       this.searchService.clearSearchResults();
     }
   }
 
-  search() {
+  // Triggered when search button is clicked
+  search(): void {
     if (this.searchTerm.length > 2) {
       this.searchService.getSearchData(this.searchTerm);
     }
   }
 
-  clearSearch() {
+  // Clear all search data
+  clearSearch(): void {
     this.searchTerm = '';
     this.filteredData = [];
     this.searchService.clearSearchResults();
   }
 
+  // Close dropdown without clearing input
   closeSearchDropdown(): void {
     this.filteredData = [];
     this.searchService.clearSearchResults();
   }
 
+  // Navigate when search result is clicked
   selectResult(slug: string, type: string): void {
-    if (type === 'College') {
-      this.router.navigate([`/college/${slug}`]);
-    } else if (type === 'University') {
-      this.router.navigate([`/university/${slug}`]);
-    } else {
-      this.router.navigate([`/program/${slug}`]);
+    switch (type) {
+      case 'College':
+        this.router.navigate([`/college/${slug}`]);
+        break;
+      case 'University':
+        this.router.navigate([`/university/${slug}`]);
+        break;
+      default:
+        this.router.navigate([`/program/${slug}`]);
     }
 
     this.clearSearch();
   }
 
-  toggleMenu() {
+  // Toggle mobile menu open/close
+  toggleMenu(): void {
     const overlay = document.querySelector('.mobile-menu-overlay') as HTMLElement;
     const hamburger = document.querySelector('.mobile-hamburger') as HTMLElement;
 
     if (this.isMenuOpen) {
-      overlay.classList.remove('show');
-      overlay.classList.add('hide');
-      hamburger.classList.remove('open');
+      overlay?.classList.remove('show');
+      overlay?.classList.add('hide');
+      hamburger?.classList.remove('open');
 
       setTimeout(() => {
         this.isMenuOpen = false;
-        overlay.classList.remove('hide');
+        overlay?.classList.remove('hide');
       }, 500);
     } else {
       this.isMenuOpen = true;
-      overlay.classList.add('show');
-      hamburger.classList.add('open');
+      overlay?.classList.add('show');
+      hamburger?.classList.add('open');
     }
   }
-
-
-
-
-
-  
 }
