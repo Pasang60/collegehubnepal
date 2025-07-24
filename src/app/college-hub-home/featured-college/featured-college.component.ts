@@ -22,7 +22,7 @@ export class FeaturedCollegeComponent  implements OnInit {
       next: (response) => {
         if (response.status && response.data) {
           this.featuredCollege = response.data
-            .slice(0, 3) 
+            .slice(0, 10) 
             .map((item: any) => ({
               collegeName: item.collegeName,
               slug: item.slug,

@@ -35,6 +35,7 @@ export class CoursesAndCollegesComponent implements OnInit {
         console.error('Error fetching data', err);
         this.submissionStatus = 'error';
         this.submissionMessage = 'Failed to load courses and colleges.';
+        this.toast.error(this.submissionMessage);
       }
     });
   }
@@ -48,11 +49,15 @@ export class CoursesAndCollegesComponent implements OnInit {
   }
 
   viewCollegeDetails(slug: string) {
-    // Implement navigation or college details view logic
+    this.router.navigate(['/college', slug]);
   }
 
   openQuestionModal(course: any) {
-    this.selectedCourse = course;
+    // Initialize selectedCourse with a shallow copy of colleges
+    this.selectedCourse = {
+      ...course,
+      colleges: course.colleges ? [...course.colleges] : []
+    };
     this.questionData = {
       fullName: '',
       email: '',
@@ -63,6 +68,13 @@ export class CoursesAndCollegesComponent implements OnInit {
     this.submissionMessage = '';
   }
 
+  removeCollege(college: any) {
+    // Remove the college from the selectedCourse.colleges array
+    this.selectedCourse.colleges = this.selectedCourse.colleges.filter(
+      (c: any) => c.slug !== college.slug
+    );
+  }
+
   closeModal() {
     this.selectedCourse = null;
     this.submissionStatus = null;
@@ -70,37 +82,53 @@ export class CoursesAndCollegesComponent implements OnInit {
   }
 
   submitQuestion() {
+    // Use all colleges in selectedCourse.colleges
+    const selectedCollegeSlugs = this.selectedCourse.colleges.map((college: any) => college.slug);
+
+    // Validate that at least one college is selected
+    if (selectedCollegeSlugs.length === 0) {
+      this.submissionStatus = 'error';
+      this.submissionMessage = 'Please select at least one college.';
+      this.toast.error(this.submissionMessage);
+      return;
+    }
+
     const payload = {
       fullName: this.questionData.fullName,
       email: this.questionData.email,
       phone: this.questionData.phone,
       message: this.questionData.message,
       courseSlug: this.selectedCourse.slug,
-      collegeSlug: this.selectedCourse.colleges.map((college: any) => college.slug)
+      collegeSlug: selectedCollegeSlugs
     };
+
+    console.log('Submitting payload:', payload); // Debugging: Check the payload
 
     this.service.saveMultipleQuestions(payload).subscribe({
       next: (res) => {
         this.submissionStatus = 'success';
-        this.toast.success('Send successfully');
+        this.submissionMessage = 'Question submitted successfully!';
+        this.toast.success(this.submissionMessage);
         setTimeout(() => this.closeModal(), 1000);
       },
       error: (err) => {
         this.submissionStatus = 'error';
-        this.toast.error('Send failed');
+        this.submissionMessage = 'Failed to submit question.';
         if (err.error?.details) {
           this.submissionMessage += ` (${err.error.details})`;
         }
+        this.toast.error(this.submissionMessage);
         console.error('Error submitting question:', err);
       }
     });
   }
 
-viewMoreColleges(course: any = this.selectedCourse) {
-  if (course && course.colleges && course.colleges.length > 0) {
-    this.router.navigate(['/colleges-course'], { state: { course } });
-  } else {
-    console.error('No course or colleges available');
+  viewMoreColleges(course: any = this.selectedCourse) {
+    if (course && course.colleges && course.colleges.length > 0) {
+      this.router.navigate(['/colleges-course'], { state: { course } });
+    } else {
+      console.error('No course or colleges available');
+      this.toast.error('No colleges available for this course.');
+    }
   }
-}
 }
