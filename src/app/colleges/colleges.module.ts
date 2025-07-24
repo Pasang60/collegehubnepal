@@ -12,14 +12,16 @@ import { ReactiveFormsModule } from '@angular/forms';
 @NgModule({
   declarations: [
     CollegeListComponent,
-    CollegeDetailComponent
+    CollegeDetailComponent,
+
   ],
   imports: [
     CommonModule,
     ReactiveFormsModule,
     CollegesRoutingModule,
     PagesLayoutModule,
-    CollegeHubHomeModule
+    CollegeHubHomeModule,
+
   ]
 })
 export class CollegesModule { }
