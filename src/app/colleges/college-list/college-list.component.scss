@@ -5,6 +5,7 @@
 
     .card-img {
         border-radius: 0;
+
     }
 
     .card-img-overlay {
@@ -52,6 +53,7 @@
     .card {
         img, h6 {
             cursor: pointer;
+            
         }
 
         .card-img-top {
@@ -61,11 +63,13 @@
             background-color: #f8f9fa; // Light background to show logo better
             padding: 10px; // Add some padding around the logo
             border-radius: 8px 8px 0 0; // Rounded top corners
+                 mix-blend-mode: multiply;
 
             img {
                 height: 100%;
                 width: 100%;
-                object-fit: contain; // Ensure logo fits properly
+                object-fit: contain;
+                     mix-blend-mode: multiply; // Ensure logo fits properly
             }
         }
     }

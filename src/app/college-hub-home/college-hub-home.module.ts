@@ -54,7 +54,7 @@ import { CollegesCourseComponent } from './colleges-course/colleges-course.compo
     ReactiveFormsModule
   ],
   exports: [
-    TitleHeaderComponent,
+
     HeaderComponent,
     AdBoxesComponent,
     SideAdComponent,
