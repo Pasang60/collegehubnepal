@@ -5,7 +5,7 @@ import { NewsService } from '../news.service';
 @Component({
   selector: 'app-news-detail',
   templateUrl: './news-detail.component.html',
-  styleUrl: './news-detail.component.scss'
+  styleUrls: ['./news-detail.component.scss']
 })
 export class NewsDetailComponent implements OnInit {
   news: any;
@@ -35,7 +35,6 @@ export class NewsDetailComponent implements OnInit {
       },
       error: (err) => {
         console.error('Failed to fetch news detail:', err);
-        // Optionally show a message or redirect
       }
     });
   }
