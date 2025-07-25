@@ -11,7 +11,7 @@ export class CollegeService {
 
   constructor(private httpClient: HttpClient) {}
 
-  getAllColleges(page: number = 0, size: number = 10): Observable<any> {
+  getAllColleges(page: number = 0, size: number = 10000): Observable<any> {
     return this.httpClient.get<any>(`${this.baseUrl}?page=${page}&size=${size}`);
   }
 

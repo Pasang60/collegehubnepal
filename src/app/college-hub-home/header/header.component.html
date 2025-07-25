@@ -1,91 +1,60 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-info p-3 d-none d-lg-block">
-    <div class="container-fluid d-flex">
-     <div class="logo" *ngIf="configuration$ | async as c">
-  <a routerLink="/">
-    <img 
-      [src]="c.siteLogo" 
-      [alt]="c.siteName + ' logo'" 
-      [ngClass]="{'no-logo': currentRoute === '/'}"
-      height="48" 
-    />
-  </a>
-</div>
-
-        <div class="search-container mx-auto d-none d-md-flex">
-      
-      <button *ngIf="searchTerm" class="clear-button" (click)="clearSearch()">
-        <i class="mdi mdi-close"></i>
-      </button>
-
-      <div class="search-results-dropdown" #searchDropdown *ngIf="filteredData.length > 0">
-        <div
-          class="search-result-item"
-          *ngFor="let item of filteredData"
-          (click)="selectResult(item.slug, item.type)"
-        >
-          <div class="d-flex align-items-baseline gap-1">
-            <span>{{ item.title }}</span>
-            <small class="text-muted">({{ item.type }})</small>
-          </div>
-        </div>
+<app-title-header></app-title-header>
+<app-search-bar></app-search-bar>
+<nav class="navbar navbar-expand-lg navbar-dark d-none d-lg-block py-0">
+  <div class="second-navbar py-2">
+    <div class="custom-container d-flex justify-content-center">
+      <div class="navbar-nav">
+        <a class="nav-link mx-3 active" routerLink="/">Home</a>
+        <a class="nav-link mx-3 " routerLink="/about-us">About Us</a>
+        <a class="nav-link mx-3" routerLink="/college">Colleges</a>
+        <a class="nav-link mx-3" routerLink="/university">Universities</a>
+        <a class="nav-link mx-3" routerLink="/program">Programs</a>
+        <a class="nav-link mx-3" routerLink="/news">News & Notices</a>
+        <a class="nav-link mx-3" routerLink="/admission">Admissions</a>
+        <a class="nav-link mx-3" routerLink="/events">Events</a>
+        <a class="nav-link mx-3" routerLink="/contact-us">Contact Us</a>
+        <a [href]="loginUrl" class="nav-link mx-3" rel="noopener">Login</a>
       </div>
     </div>
-    
-        <div class="social-icons d-none d-md-flex">
-            <a placement="top" ngbTooltip="Facebook" class="text-light mx-3 fs-5"><i
-                    class="fa-brands fa-square-facebook"></i></a>
-            <a placement="top" ngbTooltip="Instagram" class="text-light mx-3 fs-5"><i
-                    class="fa-brands fa-instagram"></i></a>
-            <a placement="top" ngbTooltip="Linkedin" class="text-light mx-3 fs-5"><i
-                    class="fa-brands fa-linkedin"></i></a>
-            <a placement="top" ngbTooltip="Youtube" class="text-light ms-3 fs-5"><i
-                    class="fa-brands fa-youtube"></i></a>
-        </div>
-    </div>
+
+  </div>
+
 </nav>
-<nav class="navbar navbar-expand-lg navbar-dark d-none d-lg-block py-0">
-    <div class="second-navbar py-2">
-        <div class="custom-container d-flex justify-content-center">
-            <div class="navbar-nav">
-                <a class="nav-link mx-3 active" routerLink="/">Home</a>
-                <a class="nav-link mx-3 " routerLink="/about-us">About Us</a>
-                <a class="nav-link mx-3" routerLink="/college">Colleges</a>
-                <a class="nav-link mx-3" routerLink="/university">Universities</a>
-                <a class="nav-link mx-3" routerLink="/program">Programs</a>
-                <a class="nav-link mx-3" routerLink="/news">News & Notices</a>
-                <a class="nav-link mx-3" routerLink="/admission">Admissions</a>
-                <a class="nav-link mx-3" routerLink="/events">Events</a>
-                <a class="nav-link mx-3" routerLink="/contact-us">Contact Us</a>
-                <!-- <a class="nav-link mx-3" href="http://localhost:4200/auth/login" target="_blank">Login</a> -->
-                <a [href]="loginUrl"  class="nav-link mx-3" rel="noopener">Login</a>
-            </div>
-        </div>
-    </div>
-</nav>
+
 <!-- Mobile Menu Overlay -->
 <div class="mobile-menu-overlay d-lg-none" [ngClass]="{'show': isMenuOpen}">
-    <div class="mobile-menu-content">
-        <a (click)="toggleMenu()" class="close-menu"><i class="mdi mdi-close"></i></a>
-        <div class="mobile-nav-links">
-            <a class="nav-link" routerLink="/">Home</a>
-            <a class="nav-link" routerLink="/about-us">About Us</a>
-            <a class="nav-link" routerLink="/college">Colleges</a>
-            <a class="nav-link" routerLink="/university">Universities</a>
-            <a class="nav-link" routerLink="/program">Programs</a>
-            <a class="nav-link" routerLink="/news">News & Notices</a>
-            <a class="nav-link" routerLink="/admission">Admission</a>
-            <a class="nav-link" routerLink="/events">Events</a>
-            <a class="nav-link" routerLink="/contact-us">Contact Us</a>
-        </div>
-        <div class="mobile-social-icons">
-            <a class="text-light mx-3 fs-2"><i class="fa-brands fa-square-facebook"></i></a>
-            <a class="text-light mx-3 fs-2"><i class="fa-brands fa-instagram"></i></a>
-            <a class="text-light mx-3 fs-2"><i class="fa-brands fa-linkedin"></i></a>
-            <a class="text-light mx-3 fs-2"><i class="fa-brands fa-youtube"></i></a>
-        </div>
+  <div class="mobile-menu-content">
+    <a (click)="toggleMenu()" class="close-menu"><i class="mdi mdi-close"></i></a>
+    <div class="mobile-nav-links">
+      <a class="nav-link" routerLink="/">Home</a>
+
+      <a class="nav-link" routerLink="/about-us">About Us</a>
+      <a class="nav-link" routerLink="/college">Colleges</a>
+      <a class="nav-link" routerLink="/university">Universities</a>
+      <a class="nav-link" routerLink="/program">Programs</a>
+      <a class="nav-link" routerLink="/news">News & Notices</a>
+      <a class="nav-link" routerLink="/admission">Admission</a>
+      <a class="nav-link" routerLink="/events">Events</a>
+      <a class="nav-link" routerLink="/contact-us">Contact Us</a>
+      <a class="nav-link mx-3" href="https://admin.collegehubnepal.com/" target="_blank">Login</a>
+
     </div>
+    <div class="mobile-social-icons">
+      <a class="text-light mx-3 fs-2" href="https://www.facebook.com/collegehubnepal/about/?_rdr"> <i
+          class="fa-brands fa-square-facebook"></i></a>
+      <a class="text-light mx-3 fs-2" href="https://www.facebook.com/collegehubnepal/about/?_rdr"> <i
+          class="fa-brands fa-instagram"></i></a>
+      <a class="text-light mx-3 fs-2" href="https://www.facebook.com/collegehubnepal/about/?_rdr"> <i
+          class="fa-brands fa-linkedin"></i></a>
+      <a class="text-light mx-3 fs-2" href="https://www.facebook.com/collegehubnepal/about/?_rdr"> <i
+          class="fa-brands fa-youtube"></i></a>
+    </div>
+  </div>
+
+
 </div>
+
 <!-- Mobile Hamburger Menu -->
 <div class="mobile-hamburger d-lg-none" (click)="toggleMenu()">
-    <div class="menu"></div>
+  <div class="menu"></div>
 </div>
