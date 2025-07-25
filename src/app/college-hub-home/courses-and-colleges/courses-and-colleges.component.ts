@@ -1,10 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { CoursesAndCollegesService } from './courses-and-colleges.service';
 import { ToastrService } from 'ngx-toastr';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-courses-and-colleges',
-  standalone: false,
   templateUrl: './courses-and-colleges.component.html',
   styleUrls: ['./courses-and-colleges.component.scss']
 })
@@ -20,18 +20,22 @@ export class CoursesAndCollegesComponent implements OnInit {
   submissionStatus: 'success' | 'error' | null = null;
   submissionMessage: string = '';
 
-  constructor(private service: CoursesAndCollegesService,private toast:ToastrService) {}
+  constructor(
+    private service: CoursesAndCollegesService,
+    private toast: ToastrService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.service.getAllCoursesAndColleges().subscribe({
       next: (res) => {
         this.coursesAndColleges = res.data || res;
-       
       },
       error: (err) => {
         console.error('Error fetching data', err);
         this.submissionStatus = 'error';
         this.submissionMessage = 'Failed to load courses and colleges.';
+        this.toast.error(this.submissionMessage);
       }
     });
   }
@@ -45,11 +49,15 @@ export class CoursesAndCollegesComponent implements OnInit {
   }
 
   viewCollegeDetails(slug: string) {
-    // Implement navigation or college details view logic
+    this.router.navigate(['/college', slug]);
   }
 
   openQuestionModal(course: any) {
-    this.selectedCourse = course;
+    // Initialize selectedCourse with a shallow copy of colleges
+    this.selectedCourse = {
+      ...course,
+      colleges: course.colleges ? [...course.colleges] : []
+    };
     this.questionData = {
       fullName: '',
       email: '',
@@ -60,6 +68,13 @@ export class CoursesAndCollegesComponent implements OnInit {
     this.submissionMessage = '';
   }
 
+  removeCollege(college: any) {
+    // Remove the college from the selectedCourse.colleges array
+    this.selectedCourse.colleges = this.selectedCourse.colleges.filter(
+      (c: any) => c.slug !== college.slug
+    );
+  }
+
   closeModal() {
     this.selectedCourse = null;
     this.submissionStatus = null;
@@ -67,37 +82,53 @@ export class CoursesAndCollegesComponent implements OnInit {
   }
 
   submitQuestion() {
-    // Create a single payload with all college slugs in a list
+    // Use all colleges in selectedCourse.colleges
+    const selectedCollegeSlugs = this.selectedCourse.colleges.map((college: any) => college.slug);
+
+    // Validate that at least one college is selected
+    if (selectedCollegeSlugs.length === 0) {
+      this.submissionStatus = 'error';
+      this.submissionMessage = 'Please select at least one college.';
+      this.toast.error(this.submissionMessage);
+      return;
+    }
+
     const payload = {
       fullName: this.questionData.fullName,
       email: this.questionData.email,
       phone: this.questionData.phone,
       message: this.questionData.message,
       courseSlug: this.selectedCourse.slug,
-      collegeSlug: this.selectedCourse.colleges.map((college: any) => college.slug)
+      collegeSlug: selectedCollegeSlugs
     };
 
-    // Debug: Log the payload to verify courseSlug and collegeSlug
-    // console.log('Submitting payload:', payload);
+    console.log('Submitting payload:', payload); // Debugging: Check the payload
 
-    // Send POST request to the save-multiple endpoint
     this.service.saveMultipleQuestions(payload).subscribe({
       next: (res) => {
         this.submissionStatus = 'success';
-         this.toast.success('Send successfully');
-        // this.submissionMessage = 'Your question has been submitted successfully!';
-        setTimeout(() => this.closeModal(), 2000); // Close modal after 2 seconds
+        this.submissionMessage = 'Question submitted successfully!';
+        this.toast.success(this.submissionMessage);
+        setTimeout(() => this.closeModal(), 1000);
       },
       error: (err) => {
         this.submissionStatus = 'error';
-        this.toast.error('Send failed');
-        // this.submissionMessage = err.error?.message || 'Failed to submit your question. Please try again.';
+        this.submissionMessage = 'Failed to submit question.';
         if (err.error?.details) {
-          this.submissionMessage += ` (${err.error.details})`; 
-
+          this.submissionMessage += ` (${err.error.details})`;
         }
+        this.toast.error(this.submissionMessage);
         console.error('Error submitting question:', err);
       }
     });
+  }
+
+  viewMoreColleges(course: any = this.selectedCourse) {
+    if (course && course.colleges && course.colleges.length > 0) {
+      this.router.navigate(['/colleges-course'], { state: { course } });
+    } else {
+      console.error('No course or colleges available');
+      this.toast.error('No colleges available for this course.');
+    }
   }
 }

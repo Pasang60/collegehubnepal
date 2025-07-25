@@ -1,31 +1,47 @@
-header {     
-  background-color: var(--section-bg); 
-}  
+/* Header background */
+header {
+  background-color: var(--section-bg);
+}
 
-.img-div {     
-  height: 320px;          
-  img {         
-    height: 100%;         
-    width: 100%;         
-    object-fit: fill;     
-  } 
-}  
+/* Cover image container */
+.img-div {
+  width: 100%; /* Full width of the parent container */
+  height: 320px; /* Fixed height for the cover image */
+  overflow: hidden; /* Ensure any overflow is hidden */
+  position: relative; /* For better control over image positioning */
+}
 
-.logo {     
-  max-width: 150px;     
-  max-height: 150px;     
-  border-radius: 50%;     
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);     
-  background: #fff;     
-  /* Remove absolute positioning - use flexbox instead */
+.img-div img {
+  width: 100%; /* Ensure image takes full container width */
+  height: 100%; /* Ensure image takes full container height */
+  object-fit: cover; /* Scale image to cover the container, cropping if necessary */
+  object-position: center; /* Center the image within the container */
+  display: block; /* Remove any extra space caused by inline images */
+}
 
-  img {     
-    width: 100%;     
-    height: 100%;     
-    object-fit: cover;     
-    border-radius: 50%; 
-  } 
-}  
+/* Logo container */
+.logo {
+  width: 150px; /* Fixed width for the logo */
+  height: 150px; /* Fixed height for the logo */
+  max-width: 150px; /* Ensure it doesn't exceed the fixed size */
+  max-height: 150px; /* Ensure it doesn't exceed the fixed size */
+  border-radius: 50%; /* Circular shape */
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Shadow for visual effect */
+  background: #fff; /* White background for consistency */
+  overflow: hidden; /* Hide any overflow */
+  display: flex; /* Use flex to center the image */
+  justify-content: center; /* Center horizontally */
+  align-items: center; /* Center vertically */
+}
+
+.logo img {
+  width: 100%; /* Ensure image fills the container */
+  height: 100%; /* Ensure image fills the container */
+  object-fit: cover; /* Scale image to cover the container, cropping if necessary */
+  object-position: center; /* Center the image within the container */
+  border-radius: 50%; /* Ensure the image itself is circular */
+  display: block; /* Remove any extra space */
+}
 
 /* New responsive header layout */
 .header-content {
@@ -45,137 +61,137 @@ header {
   padding-left: 20px;
 }
 
-.card {     
-  border: none;     
-  background-color: var(--section-bg); 
+.card {
+  border: none;
+  background-color: var(--section-bg);
+}
 
-  small {     
-    font-size: 14px !important; 
-  }
+.card small {
+  font-size: 14px !important;
+}
 
-  i {     
-    height: 30px;     
-    width: 30px;     
-    border-radius: 50%;     
-    display: flex;     
-    justify-content: center;     
-    align-items: center;     
-    background-color: var(--secondary-color);     
-    color: var(--primary-color); 
-  } 
-}  
+.card i {
+  height: 30px;
+  width: 30px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--secondary-color);
+  color: var(--primary-color);
+}
 
-.detail {     
-  cursor: pointer; 
-}  
+.detail {
+  cursor: pointer;
+}
 
-.card-admission {     
-  border: 1px solid #ddd;     
-  background-color: transparent; 
-}  
+.card-admission {
+  border: 1px solid #ddd;
+  background-color: transparent;
+}
 
-.college-desc p {     
-  text-align: justify;     
-  line-height: 2; 
-} 
+.college-desc p {
+  text-align: justify;
+  line-height: 2;
+}
 
-.ask-question-btn {     
-  position: absolute;     
-  bottom: 0;     
-  right: 0;     
-  background-color: var(--primary-color);     
-  color: white;     
-  padding: 8px 12px;     
-  font-weight: 500;     
-  border-radius: 5px;     
-  transition: 0.3s ease-in-out; 
+.ask-question-btn {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background-color: var(--primary-color);
+  color: white;
+  padding: 8px 12px;
+  font-weight: 500;
+  border-radius: 5px;
+  transition: 0.3s ease-in-out;
+}
 
-  &:hover {     
-    background-color: var(--secondary-color);     
-    color: #fff; 
-  } 
-}      
+.ask-question-btn:hover {
+  background-color: var(--secondary-color);
+  color: #fff;
+}
 
-.gradient-header {   
-  background: linear-gradient(135deg, var(--primary-color) 0%, #2980b9 100%);   
-  padding: 1.5rem; 
-}  
+.gradient-header {
+  background: linear-gradient(135deg, var(--primary-color) 0%, #2980b9 100%);
+  padding: 1.5rem;
+}
 
-/* Success message styling */ 
-.success-container {   
-  padding: 2rem;   
-  border-radius: 8px;   
-  background-color: rgba(40, 167, 69, 0.1); 
-}  
+/* Success message styling */
+.success-container {
+  padding: 2rem;
+  border-radius: 8px;
+  background-color: rgba(40, 167, 69, 0.1);
+}
 
-.success-icon i {   
-  color: #28a745; 
-}   
+.success-icon i {
+  color: #28a745;
+}
 
-.enquiry-form {
-  label {   
-    margin-bottom: 0.5rem;   
-    color: #444;   
-    font-size: 0.9rem; 
-  }
+.enquiry-form label {
+  margin-bottom: 0.5rem;
+  color: #444;
+  font-size: 0.9rem;
+}
 
-  .input-group {   
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);   
-    border-radius: 6px;   
-    overflow: hidden; 
-  }
+.enquiry-form .input-group {
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  border-radius: 6px;
+  overflow: hidden;
+}
 
-  .input-group-text {   
-    border-radius: 6px 0 0 6px;   
-    width: 45px;   
-    justify-content: center; 
-  }
+.enquiry-form .input-group-text {
+  border-radius: 6px 0 0 6px;
+  width: 45px;
+  justify-content: center;
+}
 
-  .form-control, .form-select {   
-    border-radius: 0 6px 6px 0;   
-    padding: 0.75rem 1rem;   
-    font-size: 0.95rem; 
+.enquiry-form .form-control,
+.enquiry-form .form-select {
+  border-radius: 0 6px 6px 0;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+}
 
-    &:focus {
-      box-shadow: none;   
-      border-color: var(--primary-color); 
-    }
-  }
+.enquiry-form .form-control:focus,
+.enquiry-form .form-select:focus {
+  box-shadow: none;
+  border-color: var(--primary-color);
+}
 
-  .form-text {   
-    font-size: 0.8rem; 
-  }
-}   
+.enquiry-form .form-text {
+  font-size: 0.8rem;
+}
 
-.submit-btn {   
-  padding: 0.5rem 1.5rem;   
-  font-weight: 500;   
-  transition: all 0.3s ease;   
-  border-radius: 6px;   
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+.submit-btn {
+  padding: 0.5rem 1.5rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border-radius: 6px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
 
-  &:hover {   
-    transform: translateY(-2px);   
-    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15); 
-  }
+.submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
 
-  &:disabled {   
-    opacity: 0.7;   
-    transform: none;   
-    box-shadow: none; 
-  } 
-}   
+.submit-btn:disabled {
+  opacity: 0.7;
+  transform: none;
+  box-shadow: none;
+}
 
-.modal-content {   
-  border: none;   
-  border-radius: 10px;   
-  overflow: hidden;   
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); 
-}  
+.modal-content {
+  border: none;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
 
-.btn-close-white {   
-  filter: brightness(0) invert(1); 
-}  
+.btn-close-white {
+  filter: brightness(0) invert(1);
+}
 
 .gallery-section {
   margin-top: 2rem;
@@ -227,7 +243,7 @@ header {
   position: relative;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
   cursor: pointer;
   height: 400px;
 }
@@ -248,7 +264,7 @@ header {
   bottom: 0;
   left: 0;
   right: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0));
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0));
   color: white;
   padding: 20px;
   font-size: 1rem;
@@ -265,7 +281,7 @@ header {
   position: relative;
   overflow: hidden;
   border-radius: 8px;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
   cursor: pointer;
   transition: transform 0.3s ease;
   height: 180px;
@@ -297,7 +313,7 @@ header {
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0,0,0,0.5);
+  background-color: rgba(0, 0, 0, 0.5);
   opacity: 0;
   display: flex;
   justify-content: center;
@@ -364,7 +380,7 @@ header {
   border: none;
   border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
 }
 
 ::ng-deep .gallery-modal .modal-dialog {
@@ -384,11 +400,13 @@ header {
 
 /* Large devices (desktops, 992px and up) */
 @media (min-width: 992px) {
-  .logo {
-    max-width: 150px;
-    max-height: 150px;
+  .img-div {
+    height: 320px; /* Maintain fixed height */
   }
-  
+  .logo {
+    width: 150px; /* Fixed size */
+    height: 150px;
+  }
   .logo-container {
     margin-top: -75px;
     padding-left: 50px;
@@ -397,38 +415,33 @@ header {
 
 /* Medium devices (tablets, 768px and up) */
 @media (min-width: 768px) and (max-width: 991.98px) {
-  .logo {
-    max-width: 120px;
-    max-height: 120px;
+  .img-div {
+    height: 250px; /* Smaller height for tablets */
   }
-  
+  .logo {
+    width: 120px; /* Smaller fixed size */
+    height: 120px;
+  }
   .logo-container {
     margin-top: -60px;
     padding-left: 30px;
-  }
-  
-  .img-div {
-    height: 250px;
   }
 }
 
 /* Small devices (landscape phones, 576px and up) */
 @media (min-width: 576px) and (max-width: 767.98px) {
-  .logo {
-    max-width: 100px;
-    max-height: 100px;
+  .img-div {
+    height: 200px; /* Smaller height for smaller screens */
   }
-  
+  .logo {
+    width: 100px; /* Smaller fixed size */
+    height: 100px;
+  }
   .logo-container {
     margin-top: -50px;
     padding-left: 20px;
     justify-content: center;
   }
-  
-  .img-div {
-    height: 200px;
-  }
-  
   .college-info {
     padding-left: 15px;
     text-align: center;
@@ -438,47 +451,38 @@ header {
 /* Extra small devices (portrait phones, less than 576px) */
 @media (max-width: 575.98px) {
   .img-div {
-    height: 150px;
+    height: 150px; /* Smallest height for mobile */
   }
-  
   .logo {
-    max-width: 80px;
-    max-height: 80px;
+    width: 80px; /* Smallest fixed size */
+    height: 80px;
   }
-  
   .logo-container {
     margin-top: -40px;
     padding-left: 15px;
     justify-content: center;
   }
-  
   .college-info {
     padding-left: 10px;
     text-align: center;
   }
-  
   .header-content {
     padding-top: 15px;
   }
-  
-  /* Stack logo and content vertically on very small screens */
   .row.d-flex.align-items-center {
     flex-direction: column;
   }
-  
-  .col-md-2, .col-md-10 {
+  .col-md-2,
+  .col-md-10 {
     width: 100%;
     max-width: 100%;
   }
-  
   .gallery-thumbnails {
     grid-template-columns: repeat(2, 1fr);
   }
-  
   .thumbnail-item {
     height: 140px;
   }
-  
   .featured-caption {
     padding: 15px;
     font-size: 0.9rem;

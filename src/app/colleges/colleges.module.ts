@@ -7,12 +7,14 @@ import { CollegeDetailComponent } from './college-detail/college-detail.componen
 import { PagesLayoutModule } from '../pages-layout/pages-layout.module';
 import { CollegeHubHomeModule } from '../college-hub-home/college-hub-home.module';
 import { ReactiveFormsModule } from '@angular/forms';
+import { SearchBarComponent } from '../college-hub-home/search-bar/search-bar.component';
 
 
 @NgModule({
   declarations: [
     CollegeListComponent,
-    CollegeDetailComponent
+    CollegeDetailComponent,
+
   ],
   imports: [
     CommonModule,

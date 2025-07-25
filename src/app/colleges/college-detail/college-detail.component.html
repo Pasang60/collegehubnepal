@@ -2,12 +2,12 @@
   <header>
     <div class="custom-container">
       <div class="img-div">
-        <img [src]="collegeDetail.coverImage || 'assets/images/aadim-banner.jpg'" class="img-fluid" alt="college banner">
+        <img [src]="collegeDetail.coverImage || ''" class="img-fluid" alt="college banner">
       </div>
       <div class="row d-flex align-items-center">
         <div class="col-md-2 d-flex flex-column justify-content-start align-items-end" style="height: 100%;">
           <div class="logo mb-2 w-100">
-            <img [src]="collegeDetail.logo || 'assets/images/aadim-logo.jpg'" class="img-fluid" alt="college logo">
+            <img [src]="collegeDetail.logo ||'' " class="img-fluid" alt="college logo">
           </div>
         </div>
 
@@ -90,6 +90,20 @@
       </iframe>
     </div>
   </div>
+  <div class="mt-4 courses-section">
+          <h6 class="custom-primary-color section-title">Available Courses</h6>
+          <div class="card p-3">
+            <div class="course-list">
+              <div class="course-item d-flex gap-3 mb-3 align-items-center" *ngFor="let course of collegeDetail.courseResponse">
+                <i class="fa-solid fa-book course-icon"></i>
+                <small class="course-name">{{ course.name }}</small>
+              </div>
+              <div *ngIf="!collegeDetail.courseResponse || collegeDetail.courseResponse.length === 0" class="text-muted text-center">
+                <small>No courses available</small>
+              </div>
+            </div>
+          </div>
+        </div>
 </div>
 
       </div>

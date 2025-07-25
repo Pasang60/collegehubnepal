@@ -29,7 +29,7 @@ export class CollegeByProgramComponent implements OnInit{
 
   //fetch 15 programs
   fetchAllPrograms(): void {
-    this.courseService.getAllPrograms(0, 15).subscribe({
+    this.courseService.getAllPrograms(0, 6).subscribe({
       next: (response) => {
         if (response.status && response.data) {
           this.programsData = response.data.content;

@@ -21,6 +21,7 @@ import { ContactUsComponent } from './contact-us/contact-us.component';
 import { AboutUsComponent } from './about-us/about-us.component';
 import { SyncScrollDirective } from './directives/sync-scroll.directive';
 import { StickyScrollDirective } from './directives/sticky-scroll.directive';
+import { CollegesCourseComponent } from './colleges-course/colleges-course.component';
 
 
 @NgModule({
@@ -41,7 +42,8 @@ import { StickyScrollDirective } from './directives/sticky-scroll.directive';
     ContactUsComponent,
     AboutUsComponent,
     SyncScrollDirective,
-    StickyScrollDirective
+    StickyScrollDirective,
+    CollegesCourseComponent
   ],
   imports: [
     CommonModule,
@@ -52,7 +54,7 @@ import { StickyScrollDirective } from './directives/sticky-scroll.directive';
     ReactiveFormsModule
   ],
   exports: [
-    TitleHeaderComponent,
+
     HeaderComponent,
     AdBoxesComponent,
     SideAdComponent,

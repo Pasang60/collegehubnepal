@@ -34,14 +34,7 @@
                             {{ error }}
                         </div>
 
-                        <!-- No admissions found -->
-                        <div *ngIf="!loading && admissions && admissions.length === 0" class="text-center py-5">
-                            <div class="alert alert-info">
-                                <i class="bi bi-info-circle me-2"></i>
-                                No admission notices available at the moment. Please check back later.
-                            </div>
-                        </div>
-
+                    
                         <!-- Admission List -->
                         <div *ngIf="!loading && admissions && admissions.length > 0" class="admission-cards">
                             <div class="row g-4">

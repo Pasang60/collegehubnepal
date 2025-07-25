@@ -9,12 +9,15 @@
   <div class="news-layout">
     <!-- News Cards -->
     <div class="news-cards">
-      <div class="news-card" *ngFor="let news of newsList" >
-        <img [src]="news.thumbnail" alt="News Thumbnail" class="news-image" />
-        <small class="news-meta">{{ news.slug | titlecase }}</small>
-        <h4 class="news-title">{{ news.title }}</h4>
-        <p class="news-description">{{ news.excerpt }}</p>
-        <button class="view-details-btn" (click)="viewNews(news.slug)">View Details</button>
+      <div class="news-card" *ngFor="let news of newsList">
+        <div class="news-content">
+         
+          <h4 class="news-title">{{ news.title }}</h4>
+          <p class="news-description">{{ news.excerpt }}</p>
+        </div>
+        <div class="news-actions">
+          <button class="view-details-btn" (click)="viewNews(news.slug)">View Details</button>
+        </div>
       </div>
     </div>
 

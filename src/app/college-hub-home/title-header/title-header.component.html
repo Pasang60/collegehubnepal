@@ -1,14 +1,16 @@
 <header class="title-header mb-3"
         *ngIf="configuration$ | async as c; ">
-  <a class="logo" routerLink="/">
+  <a class="logo" href="https://collegehubnepal.com/">
     <img [src]="c.siteLogo"
          [alt]="c.siteName + ' logo'"
-         height="48"/>
+         height="70"/>
   </a>
 
   <div class="company-name">
     <h5 class="m-0">{{ c.siteName || "College Hub" }}</h5>
     <span class="slogan">{{ c.slogan || "Empowering Education, Connecting Futures" }}</span>
+
+  
   </div>
 
   <div class="action-btns d-flex gap-2">
