@@ -1,7 +1,7 @@
 <div class="wrapper mb-3">
   <div class="courses-and-colleges">
     <div class="primary-section py-2 mb-3">
-      <h5 class="text-light text-center m-0">Courses and Colleges</h5>
+      <h5 class="text-light text-center m-0">Top Courses and Colleges</h5>
     </div>
 
     <div class="row row-cols-1 row-cols-md-3 g-3">
@@ -81,18 +81,25 @@
           <input type="text" class="form-control" [value]="selectedCourse.name" disabled>
         </div>
 
-        <div class="form-group mb-3">
-          <label for="message">Message (Optional)</label>
-          <textarea class="form-control" rows="3" [(ngModel)]="questionData.message" name="message" placeholder="Your question or message"></textarea>
-        </div>
-
         <div *ngIf="selectedCourse.colleges?.length > 0" class="form-group mb-3">
           <label>Available Colleges for {{ selectedCourse.name }}</label>
           <ul class="list-group">
-            <li *ngFor="let college of selectedCourse.colleges" class="list-group-item highlight-college">
-              {{ college.name }}
+            <li *ngFor="let college of selectedCourse.colleges; trackBy: trackByCollege" class="list-group-item highlight-college d-flex justify-content-between align-items-center">
+              <span>{{ college.name }}</span>
+              <button 
+                type="button" 
+                class="btn btn-link p-0 cross-icon" 
+                (click)="removeCollege(college)"
+                title="Remove college">
+                <span aria-hidden="true">×</span>
+              </button>
             </li>
           </ul>
+        </div>
+
+        <div class="form-group mb-3">
+          <label for="message">Message (Optional)</label>
+          <textarea class="form-control" rows="3" [(ngModel)]="questionData.message" name="message" placeholder="Your question or message"></textarea>
         </div>
 
         <div class="d-flex justify-content-end gap-2">

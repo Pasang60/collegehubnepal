@@ -11,7 +11,7 @@ export class ProgramsService {
 
   constructor(private httpClient: HttpClient) {}
 
-  getAllPrograms(page: number = 0, size: number = 10): Observable<any> {
+  getAllPrograms(page: number = 0, size: number = 1000): Observable<any> {
     return this.httpClient.get<any>(`${this.baseUrl}?page=${page}&size=${size}`);
   }
 
