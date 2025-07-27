@@ -1,50 +1,106 @@
 import { Component, OnInit } from '@angular/core';
-import { courses } from '../../../assets/mock-data/courses-and-colleges.json'
+import { CoursesAndCollegesService } from './courses-and-colleges.service';
+import { ToastrService } from 'ngx-toastr';
 import { Router } from '@angular/router';
-import {CoursesAndCollegesService} from "./courses-and-colleges.service";
 
 @Component({
   selector: 'app-courses-and-colleges',
   templateUrl: './courses-and-colleges.component.html',
-  styleUrl: './courses-and-colleges.component.scss'
+  styleUrls: ['./courses-and-colleges.component.scss']
 })
 export class CoursesAndCollegesComponent implements OnInit {
-  // coursesAndColleges = courses;
-  coursesAndColleges: any = [];
-
-  trackByCourse(index: number, course: any): string {
-    return course.slug;
-  }
-
-  trackByCollege(index: number, college: any): string {
-    return college.slug;
-  }
+  coursesAndColleges: any[] = [];
+  selectedCourse: any = null;
+  questionData = {
+    fullName: '',
+    email: '',
+    phone: '',
+    message: ''
+  };
+  submissionStatus: 'success' | 'error' | null = null;
+  submissionMessage: string = '';
 
   constructor(
-    private router: Router,
-    private coursesAndCollegesService: CoursesAndCollegesService,
-  ) { }
+    private service: CoursesAndCollegesService,
+    private toast: ToastrService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
-    this.fetchAllCoursesAndColleges();
-  }
-
-  viewCollegeDetails(slug: string){
-    this.router.navigate([`/college/${slug}`]);
-  }
-
-  fetchAllCoursesAndColleges(): void {
-    this.coursesAndCollegesService.getAllCoursesAndColleges().subscribe({
-      next: (response) => {
-        if (response.status && response.data) {
-          this.coursesAndColleges = response.data;
-        } else {
-          console.error('Unexpected response format:', response);
-        }
+    this.service.getAllCoursesAndColleges().subscribe({
+      next: (res) => {
+        this.coursesAndColleges = res.data || res;
       },
-      error: (error) => {
-        console.error('Error fetching courses and colleges:', error);
+      error: (err) => {
+        console.error('Error fetching data', err);
+        this.submissionStatus = 'error';
+        this.submissionMessage = 'Failed to load courses and colleges.';
       }
     });
   }
+
+  trackByCourse(index: number, item: any) {
+    return item.slug || index;
+  }
+
+  trackByCollege(index: number, item: any) {
+    return item.slug || index;
+  }
+
+  viewCollegeDetails(slug: string) {
+    // Implement navigation or college details view logic
+  }
+
+  openQuestionModal(course: any) {
+    this.selectedCourse = course;
+    this.questionData = {
+      fullName: '',
+      email: '',
+      phone: '',
+      message: ''
+    };
+    this.submissionStatus = null;
+    this.submissionMessage = '';
+  }
+
+  closeModal() {
+    this.selectedCourse = null;
+    this.submissionStatus = null;
+    this.submissionMessage = '';
+  }
+
+  submitQuestion() {
+    const payload = {
+      fullName: this.questionData.fullName,
+      email: this.questionData.email,
+      phone: this.questionData.phone,
+      message: this.questionData.message,
+      courseSlug: this.selectedCourse.slug,
+      collegeSlug: this.selectedCourse.colleges.map((college: any) => college.slug)
+    };
+
+    this.service.saveMultipleQuestions(payload).subscribe({
+      next: (res) => {
+        this.submissionStatus = 'success';
+        this.toast.success('Send successfully');
+        setTimeout(() => this.closeModal(), 1000);
+      },
+      error: (err) => {
+        this.submissionStatus = 'error';
+        this.toast.error('Send failed');
+        if (err.error?.details) {
+          this.submissionMessage += ` (${err.error.details})`;
+        }
+        console.error('Error submitting question:', err);
+      }
+    });
+  }
+
+viewMoreColleges(course: any = this.selectedCourse) {
+  if (course && course.colleges && course.colleges.length > 0) {
+    this.router.navigate(['/colleges-course'], { state: { course } });
+  } else {
+    console.error('No course or colleges available');
+  }
+}
 }
