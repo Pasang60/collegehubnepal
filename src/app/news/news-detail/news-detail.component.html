@@ -1,33 +1,39 @@
-<div class="custom-container">
-  <div class="news-detail-wrapper">
-    <!-- Left: News Content -->
-    <div class="news-detail-content">
-      <h1 class="news-title">{{ news?.title }}</h1>
+<div class="news-container">
+  <article class="news-card">
+    <!-- Title -->
+    <h5 class="news-title">{{ news?.title }}</h5>
 
-      <img *ngIf="news?.thumbnail" [src]="news.thumbnail" alt="News Thumbnail" class="news-image" />
+    <!-- Header Image -->
+    <img *ngIf="news?.thumbnail" [src]="news.thumbnail" alt="News Thumbnail" class="news-header-image" />
 
+    <!-- Content Section -->
+    <div class="news-content-wrapper">
+      <!-- Meta Information -->
       <div class="news-meta">
-        <div *ngIf="news?.displayAuthor" class="author-info">
-          <img *ngIf="news?.author?.profilePicture" [src]="news.author.profilePicture" alt="Author" />
-          <span class="author-name">{{ news?.author?.name }}</span>
+        <div class="author-info" *ngIf="news?.displayAuthor">
+          <img *ngIf="news?.author?.profilePicture" [src]="news.author.profilePicture" alt="Author" class="author-image" />
+          <div class="author-details">
+            <span class="author-name">{{ news?.author?.name }}</span>
+            <span class="publish-date">{{ news?.publishedDate | date: 'mediumDate' }}</span>
+          </div>
         </div>
-        <div class="publish-date">{{ news?.publishedDate | date: 'mediumDate' }}</div>
+        <div class="news-source" *ngIf="news?.source">
+          <strong>Source:</strong> {{ news?.source }}
+        </div>
       </div>
 
-      <p class="news-excerpt">{{ news?.excerpt }}</p>
+      <!-- Excerpt -->
+      <p class="news-excerpt" *ngIf="news?.excerpt">{{ news?.excerpt }}</p>
 
+      <!-- Main Content -->
       <div class="news-content" [innerHTML]="news?.content"></div>
-
-      <div class="news-source" *ngIf="news?.source">
-        <strong>Source:</strong> {{ news?.source }}
-      </div>
     </div>
+  </article>
 
-    <!-- Right: Ads / Related -->
-    <div class="right-column-wrapper">
-      <div class="right-column">
-        <app-side-ad></app-side-ad>
-      </div>
+  <!-- Sidebar -->
+  <aside class="news-sidebar">
+    <div class="sidebar-content">
+      <app-side-ad></app-side-ad>
     </div>
-  </div>
+  </aside>
 </div>

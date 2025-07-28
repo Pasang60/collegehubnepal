@@ -34,13 +34,6 @@
                             {{ error }}
                         </div>
 
-                        <!-- No admissions found -->
-                        <div *ngIf="!loading && admissions && admissions.length === 0" class="text-center py-5">
-                            <div class="alert alert-info">
-                                <i class="bi bi-info-circle me-2"></i>
-                                No admission notices available at the moment. Please check back later.
-                            </div>
-                        </div>
 
                         <!-- Admission List -->
                         <div *ngIf="!loading && admissions && admissions.length > 0" class="admission-cards">
@@ -64,22 +57,22 @@
                                         <div class="card-body">
                                             <div class="admission-badge mb-3">
                                                   <span class="btn btn-sm secondary-button">{{ admission.title }}</span>
-                                                <span class="badge bg-secondary m-2">{{
-                                                    admission.course.courseResponse.level | titlecase }}</span>
+<!--                                                <span class="badge bg-secondary m-2">{{-->
+<!--                                                    admission.course.courseResponse.level | titlecase }}</span>-->
                                             </div>
-                                            <h5 class="course-title">{{ admission.course.courseResponse.name }}</h5>
-                                            <div class="course-info mb-3">
-                                                <span class="me-3">
-                                                    <i class="bi bi-calendar me-1"></i>
-                                                    {{ admission.course.courseResponse.duration }}
-                                                </span>
-                                                <span>
-                                                    <i class="bi bi-award me-1"></i>
-                                                    {{ admission.course.courseResponse.board }}
-                                                </span>
-                                            </div>
+<!--                                            <h5 class="course-title">{{ admission.course.courseResponse.name }}</h5>-->
+<!--                                            <div class="course-info mb-3">-->
+<!--                                                <span class="me-3">-->
+<!--                                                    <i class="bi bi-calendar me-1"></i>-->
+<!--                                                    {{ admission.course.courseResponse.duration }}-->
+<!--                                                </span>-->
+<!--                                                <span>-->
+<!--                                                    <i class="bi bi-award me-1"></i>-->
+<!--                                                    {{ admission.course.courseResponse.board }}-->
+<!--                                                </span>-->
+<!--                                            </div>-->
                                             <div class="course-desc"
-                                                [innerHTML]="admission.course.description | slice:0:150"></div>
+                                                [innerHTML]="admission.excerpt | slice:0:250"></div>
                                         </div>
                                         <div class="card-footer bg-white border-0 pt-0 pb-3">
                                             <div class="d-flex justify-content-between align-items-center">
