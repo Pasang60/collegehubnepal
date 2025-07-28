@@ -3,6 +3,7 @@ import { CoursesAndCollegesService } from './courses-and-colleges.service';
 import { ToastrService } from 'ngx-toastr';
 import { Router } from '@angular/router';
 
+
 @Component({
   selector: 'app-courses-and-colleges',
   templateUrl: './courses-and-colleges.component.html',
@@ -29,7 +30,23 @@ export class CoursesAndCollegesComponent implements OnInit {
   ngOnInit(): void {
     this.service.getAllCoursesAndColleges().subscribe({
       next: (res) => {
-        this.coursesAndColleges = res.data || res;
+        const data = res.data || res;
+        this.coursesAndColleges = (data || [])
+          .map((course: any) => {
+            // Remove duplicate colleges by slug
+            const uniqueCollegesMap = new Map();
+            (course.colleges || []).forEach((college: any) => {
+              if (college && college.slug && !uniqueCollegesMap.has(college.slug)) {
+                uniqueCollegesMap.set(college.slug, college);
+              }
+            });
+            return {
+              ...course,
+              colleges: Array.from(uniqueCollegesMap.values())
+            };
+          })
+          // Only keep courses with at least one college
+          .filter((course: any) => course.colleges && course.colleges.length > 0);
       },
       error: (err) => {
         console.error('Error fetching data', err);
