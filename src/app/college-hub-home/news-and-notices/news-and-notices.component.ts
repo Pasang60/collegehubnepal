@@ -1,20 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { OwlOptions } from 'ngx-owl-carousel-o';
+import { NewsService } from '../../news/news.service';
 
 @Component({
   selector: 'app-news-and-notices',
   templateUrl: './news-and-notices.component.html',
   styleUrls: ['./news-and-notices.component.scss']
 })
-export class NewsAndNoticesComponent {
-  newsItems = [
-    'Entrance exam  notice for BScCSIT, BIT, BCA, BBA  coming soon',
-    'New courses available for summer semester',
-    'Campus job fair next week',
-    'Library extended hours during finals'
-  ];
-
+export class NewsAndNoticesComponent implements OnInit {
+  newsItems: { title: string; slug: string; thumbnail: string; excerpt: string }[] = [];
   newsSlider: OwlOptions = {
     loop: true,
     mouseDrag: true,
@@ -36,9 +31,15 @@ export class NewsAndNoticesComponent {
     nav: false
   };
 
-  constructor(private router: Router) { }
+  constructor(private router: Router, private newsService: NewsService) { }
 
-  onNewsClick():void{
-    this.router.navigate(['/news']);
+  ngOnInit(): void {
+    this.newsService.getAllNews(0, 10).subscribe(res => {
+      this.newsItems = res.data.content; // Keep the whole object for slug and title
+    });
+  }
+
+  onNewsClick(slug: string): void {
+    this.router.navigate(['/news', slug]);
   }
 }
