@@ -42,7 +42,7 @@ export class CoursesAndCollegesComponent implements OnInit {
             });
             return {
               ...course,
-              colleges: Array.from(uniqueCollegesMap.values())
+              colleges: Array.from(uniqueCollegesMap.values()).slice(0, 10)
             };
           })
           // Only keep courses with at least one college
