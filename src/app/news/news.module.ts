@@ -5,6 +5,7 @@ import { NewsRoutingModule } from './news-routing.module';
 import { NewsListComponent } from './news-list/news-list.component';
 import { NewsDetailComponent } from './news-detail/news-detail.component';
 import { CollegeHubHomeModule } from "../college-hub-home/college-hub-home.module";
+import {FormsModule} from "@angular/forms";
 
 
 @NgModule({
@@ -12,10 +13,11 @@ import { CollegeHubHomeModule } from "../college-hub-home/college-hub-home.modul
     NewsListComponent,
     NewsDetailComponent
   ],
-  imports: [
-    CommonModule,
-    NewsRoutingModule,
-    CollegeHubHomeModule
-]
+    imports: [
+        CommonModule,
+        NewsRoutingModule,
+        CollegeHubHomeModule,
+        FormsModule
+    ]
 })
 export class NewsModule { }
