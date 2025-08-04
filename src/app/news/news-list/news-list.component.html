@@ -1,31 +1,70 @@
-<div class="custom-container news-section">
-  <!-- Title and Search -->
-  <div class="section-header">
-    <h2 class="section-title">News</h2>
-    <input type="text" placeholder="Search..." class="news-search" />
+<!-- news-list.component.html -->
+<div class="contents">
+  <div class="banner">
+    <div class="card banner-card">
+      <img src="../../../assets/images/about.jpg" class="card-img" alt="banner">
+      <div class="card-img-overlay d-flex align-items-center">
+        <div class="container d-flex align-items-center gap-3">
+          <div class="vertical-line"></div>
+          <h5 class="card-title text-light mb-0">News</h5>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- News and Ads Layout -->
-  <div class="news-layout">
-    <!-- News Cards -->
-    <div class="news-cards">
-      <div class="news-card" *ngFor="let news of newsList">
-        <div class="news-content">
-         
-          <h4 class="news-title">{{ news.title }}</h4>
-          <p class="news-description">{{ news.excerpt }}</p>
-        </div>
-        <div class="news-actions">
-          <button class="view-details-btn" (click)="viewNews(news.slug)">View Details</button>
+  <div class="custom-container">
+    <!-- Search Section -->
+    <div class="row mt-4 mb-3">
+      <div class="col-12">
+        <div class="search-wrapper">
+          <input
+            type="text"
+            class="form-control search-input"
+            placeholder="Search news..."
+            [(ngModel)]="searchTerm"
+            (input)="onSearch()">
         </div>
       </div>
     </div>
 
-    <!-- Right Column Ads -->
-    <div class="right-column-wrapper">
-      <div class="right-column">
-        <app-side-ad></app-side-ad>
+    <div class="row d-flex columns-container">
+      <div class="col-md-9 left-column" id="left-column">
+
+        <!-- DYNAMIC CONTENT OF EVERY NEW PAGE -->
+        <div class="wrapper">
+
+          <div class="news-list">
+            <div class="row g-3">
+              @for(news of filteredNewsList; track news.slug){
+                <div class="col-12 col-md-6 col-lg-4">
+                  <div class="card h-100 d-flex flex-column" (click)="viewNews(news.slug)">
+                    <img src="{{news.thumbnail}}" alt="news image"
+                         class="card-img-top news-img"
+                         (click)="viewNews(news.slug)"
+                         (error)="onImageError($event)">
+                    <div class="card-body mt-auto">
+                      <h6 class="custom-primary-color"
+                          (click)="viewNews(news.slug)">{{
+                          news.title }}</h6>
+                      <p class="card-text text-muted news-excerpt">
+                        {{ news.excerpt | slice: 0: 550 }}...
+                        <span class="text-primary">Read more</span>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="col-md-3 right-column-wrapper" id="right-column-wrapper">
+        <div class="right-column" id="right-column">
+          <app-side-ad></app-side-ad>
+        </div>
       </div>
     </div>
   </div>
+
 </div>

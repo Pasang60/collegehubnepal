@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { AdService } from '../../services/ad.service';
-import { Subscription, forkJoin, of } from 'rxjs';
-import { finalize, map, catchError } from 'rxjs/operators';
+import { Subscription } from 'rxjs';
+import { finalize } from 'rxjs/operators';
 
 interface Ad {
   creative: {
@@ -24,18 +24,16 @@ interface Ad {
   styleUrls: ['./ad-boxes.component.scss']
 })
 export class AdBoxesComponent implements OnInit, OnDestroy {
-  // This will be an array of length MAX_ADS where each slot is either Ad or null
+  // This will be an array of length maxAds where each slot is either Ad or null
   adBoxSlots: (Ad | null)[] = [];
   loading = true;
   private subscription: Subscription | null = null;
   
-  readonly MAX_ADS = 4;  // number of header slots
+  maxAds = 4;  // will be set dynamically from API
 
   constructor(private adService: AdService) {}
 
   ngOnInit(): void {
-    // initialize all slots to null
-    this.adBoxSlots = Array(this.MAX_ADS).fill(null);
     this.loadAds();
   }
 
@@ -50,32 +48,38 @@ export class AdBoxesComponent implements OnInit, OnDestroy {
       .pipe(finalize(() => this.loading = false))
       .subscribe({
         next: response => {
-          const placements = response.data.content;
-          
-          // build an array of observables for each placement's current booking
-          const calls = placements.map((pl: { id: number; orderIndex: number }) =>
-            this.adService.getCurrentBooking(pl.id).pipe(
-              map(res => ({ booking: res.data, placement: pl })),
-              catchError(() => of(null))
-            )
-          );
+          // Dynamically set maxAds from API response
+          if (response.data?.totalElements) {
+            this.maxAds = response.data.totalElements;
+          }
 
-          forkJoin<(typeof calls)[number][]>(calls).subscribe(results => {
-            // reset slots
-            this.adBoxSlots = Array(this.MAX_ADS).fill(null);
+          const placements = response.data?.content || [];
+          const slotCount = Math.min(placements.length, this.maxAds);
 
-            results.forEach(item => {
-              if (item?.booking?.status === 'APPROVED') {
-                const slotIdx = item.placement.orderIndex - 1;
-                if (slotIdx >= 0 && slotIdx < this.MAX_ADS) {
-                  this.adBoxSlots[slotIdx] = {
-                    creative: item.booking.creative,
-                    placement: item.booking.placement,
-                    status: item.booking.status
-                  };
-                }
+          // Initialize all slots to null
+          this.adBoxSlots = Array(slotCount).fill(null);
+
+          // Process placements directly (no need for additional API calls)
+          placements.forEach((placement: any) => {
+            if (placement.creative) {
+              const idx = placement.orderIndex - 1;
+              if (idx >= 0 && idx < slotCount) {
+                this.adBoxSlots[idx] = {
+                  creative: {
+                    redirectUrl: placement.creative.redirectUrl,
+                    filePath: placement.creative.filePath,
+                    fileType: placement.creative.fileType,
+                    name: placement.creative.name
+                  },
+                  placement: {
+                    placementType: placement.placementType,
+                    dimension: placement.dimension,
+                    orderIndex: placement.orderIndex
+                  },
+                  status: 'APPROVED' // Since it's already in the API response, it's approved
+                };
               }
-            });
+            }
           });
         },
         error: err => {
