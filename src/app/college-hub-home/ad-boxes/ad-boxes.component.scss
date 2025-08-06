@@ -1,16 +1,17 @@
-// Variables
-$ad-width: 300px;
-$ad-height: 80px;
-$spacing: 16px;
-$border-radius: 0px;
-$box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-$placeholder-bg: #f5f5f5;
-$transition-speed: 0.3s;
+:root {
+  --ad-width: 300px;
+  --ad-height: 80px;
+  --spacing: 16px;
+  --border-radius: 0px;
+  --box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --placeholder-bg: #f5f5f5;
+  --transition-speed: 0.3s;
+}
 
 .ad-boxes-container {
   width: 100%;
   margin: 0 auto;
-  padding: $spacing 0;
+  padding: var(--spacing) 0;
 }
 
 .ad-boxes-wrapper {
@@ -21,110 +22,115 @@ $transition-speed: 0.3s;
 .ad-row {
   display: flex;
   flex-wrap: wrap;
-  margin: 0 -8px;
+  margin: 0 -8px 24px;
   justify-content: center;
 }
 
 .ad-box-item {
-  padding: 8px;
-  transition: transform $transition-speed ease;
-  
-  // All items are full width on mobile
+  padding: 16px 8px;
   width: 100%;
-  
-  @media (min-width: 576px) {
-    width: 50%; // 2 columns on small screens
-  }
-  
-  @media (min-width: 992px) {
-    width: 25%; // 4 columns on large screens
-  }
-  
-  &:hover {
-    transform: translateY(-2px);
+  transition: transform var(--transition-speed) ease;
+  box-sizing: border-box;
+}
+
+@media (min-width: 576px) {
+  .ad-box-item {
+    width: 50%;
   }
 }
 
+@media (min-width: 992px) {
+  .ad-box-item {
+    width: 25%;
+  }
+}
+
+
 .ad-container {
   width: 100%;
-  height: $ad-height;
-  max-width: $ad-width;
+  max-width: var(--ad-width);
   margin: 0 auto;
-  border-radius: $border-radius;
+  padding: 8px;
+  min-height: 100px;
+  border-radius: var(--border-radius);
   overflow: hidden;
-  box-shadow: $box-shadow;
+  box-shadow: var(--box-shadow);
   background-color: white;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
 }
 
 .ad-link {
   display: block;
   width: 100%;
   height: 100%;
-  transition: opacity $transition-speed ease;
-  
-  &:hover, &:focus {
-    opacity: 0.95;
-  }
+  transition: opacity var(--transition-speed) ease;
 }
 
-.ad-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+.ad-link:hover,
+.ad-link:focus {
+  opacity: 0.95;
 }
 
-// Placeholder styling
-.ad-placeholder .ad-container {
-  background-color: $placeholder-bg;
-  position: relative;
-  
-  &::after {
-    content: "Ad Space";
-    color: #999;
-    font-size: 12px;
-    font-style: italic;
-  }
-}
-
-// Loading spinner
-.ad-loading {
-  width: 100%;
-  height: $ad-height;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  
-  .spinner {
-    width: 30px;
-    height: 30px;
-    border: 3px solid rgba(0, 0, 0, 0.1);
-    border-radius: 50%;
-    border-top-color: #333;
-    animation: spin 1s ease-in-out infinite;
-  }
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
-
-// No ads message
-.no-ads-message {
-  width: 100%;
-  text-align: center;
-  padding: $spacing;
-  color: #666;
-}
-
-.ad-video {
-  object-fit: cover;
-}
 .ad-image {
   width: 100%;
   height: auto;
   object-fit: contain;
+  display: block;
+}
+
+.ad-video {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto;
+}
+
+.ad-placeholder .ad-container {
+  background-color: var(--placeholder-bg);
+  position: relative;
+}
+
+.ad-placeholder .ad-container::after {
+  content: "Ad Space";
+  color: #999;
+  font-size: 12px;
+  font-style: italic;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.ad-loading {
+  width: 100%;
+  height: var(--ad-height);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ad-loading .spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid rgba(0, 0, 0, 0.1);
+  border-radius: 50%;
+  border-top-color: #333;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.no-ads-message {
+  width: 100%;
+  text-align: center;
+  padding: var(--spacing);
+  color: #666;
 }
