@@ -1,4 +1,12 @@
-import { Component, AfterViewInit, OnInit, HostListener, ElementRef, Renderer2, OnDestroy } from '@angular/core';
+import {
+  Component,
+  AfterViewInit,
+  OnInit,
+  HostListener,
+  ElementRef,
+  Renderer2,
+  OnDestroy
+} from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ContactUsService } from '../contact-us/contact-us.service';
 
@@ -6,6 +14,8 @@ export interface Course {
   id: number;
   name: string;
   code?: string;
+  slug: string;
+  board: string;
   category?: string;
 }
 
@@ -23,11 +33,14 @@ export class BaseComponent implements OnInit, AfterViewInit, OnDestroy {
   formSubmitted: boolean = false;
   isSubmitting: boolean = false;
   submitError: string = '';
-  
+
   // Course related properties
   courses: Course[] = [];
+  filteredCourses: Course[] = [];
   isLoadingCourses: boolean = false;
   courseError: string = '';
+  isDropdownOpen: boolean = false;
+  courseSearch: string = '';
 
   applicationForm: FormGroup;
 
@@ -35,16 +48,14 @@ export class BaseComponent implements OnInit, AfterViewInit, OnDestroy {
     private renderer: Renderer2,
     private el: ElementRef,
     private fb: FormBuilder,
-    private service: ContactUsService 
+    private service: ContactUsService
   ) {
-   this.applicationForm = this.fb.group({
-  fullName: ['', [Validators.required, Validators.minLength(2)]],
-  email: ['', [Validators.required, Validators.email]],
-  phoneNumber: ['', [Validators.required, Validators.pattern('^[0-9]{10}$')]],
-  courseSlug: ['', [Validators.required]]
-});
-
-
+    this.applicationForm = this.fb.group({
+      fullName: ['', [Validators.required, Validators.minLength(2)]],
+      email: ['', [Validators.required, Validators.email]],
+      phoneNumber: ['', [Validators.required, Validators.pattern('^[0-9]{10}$')]],
+      courseSlug: ['', [Validators.required]]
+    });
   }
 
   ngOnInit(): void {
@@ -62,15 +73,23 @@ export class BaseComponent implements OnInit, AfterViewInit, OnDestroy {
     this.enableBodyScroll();
   }
 
-  @HostListener('window:resize', ['$event'])
-  onResize(event: Event): void {
+  @HostListener('window:resize')
+  onResize(): void {
     this.setRightColumnHeight();
   }
 
-  @HostListener('document:keydown.escape', ['$event'])
-  onEscapeKey(event: KeyboardEvent): void {
+  @HostListener('document:keydown.escape')
+  onEscapeKey(): void {
     if (this.isModalOpen) {
       this.closeModal();
+    }
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    const dropdown = this.el.nativeElement.querySelector('.searchable-dropdown');
+    if (this.isDropdownOpen && dropdown && !dropdown.contains(event.target)) {
+      this.isDropdownOpen = false;
     }
   }
 
@@ -101,20 +120,21 @@ export class BaseComponent implements OnInit, AfterViewInit, OnDestroy {
     this.renderer.removeStyle(document.body, 'overflow');
   }
 
-  // Load courses from API
   private loadCourses(): void {
     this.isLoadingCourses = true;
     this.courseError = '';
-    
+
     this.service.getCourses().subscribe({
       next: (response: any) => {
-        // Map API response to Course interface
         this.courses = response.data.map((course: any, index: number) => ({
-          id: index + 1, // Generate ID based on index (1-based)
+          id: index + 1,
           name: course.name,
-          code: course.slug, // Use slug as code if needed
+          code: course.slug,
+          slug: course.slug,
+          board: course.board,
           category: course.board
         }));
+        this.filteredCourses = [...this.courses];
         this.isLoadingCourses = false;
       },
       error: (error) => {
@@ -129,6 +149,8 @@ export class BaseComponent implements OnInit, AfterViewInit, OnDestroy {
     this.isFormOpen = true;
     this.applicationForm.reset();
     this.submitError = '';
+    this.courseSearch = '';
+    this.filterCourses();
     Object.keys(this.applicationForm.controls).forEach(field => {
       const control = this.applicationForm.get(field);
       control?.markAsUntouched();
@@ -139,6 +161,8 @@ export class BaseComponent implements OnInit, AfterViewInit, OnDestroy {
     this.isFormOpen = false;
     this.applicationForm.reset();
     this.submitError = '';
+    this.courseSearch = '';
+    this.isDropdownOpen = false;
   }
 
   closeModal(): void {
@@ -146,6 +170,8 @@ export class BaseComponent implements OnInit, AfterViewInit, OnDestroy {
     this.isFormOpen = false;
     this.formSubmitted = false;
     this.submitError = '';
+    this.courseSearch = '';
+    this.isDropdownOpen = false;
     this.enableBodyScroll();
     setTimeout(() => this.setRightColumnHeight(), 100);
   }
@@ -155,43 +181,72 @@ export class BaseComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   onSubmit(): void {
-  this.isSubmitting = true;
-  this.submitError = '';
+    this.isSubmitting = true;
+    this.submitError = '';
 
-  if (this.applicationForm.invalid) {
-    this.applicationForm.markAllAsTouched();
-    this.isSubmitting = false;
-    return;
-  }
-
-  const formData = this.applicationForm.value; // Will be in desired format
-
-  this.service.sendpopup(formData).subscribe({
-    next: () => {
-      this.formSubmitted = true;
-      this.isFormOpen = false;
+    if (this.applicationForm.invalid) {
+      this.applicationForm.markAllAsTouched();
       this.isSubmitting = false;
-      setTimeout(() => {
-        this.closeModal();
-      }, 3000);
-    },
-    error: (err) => {
-      this.submitError = err.error?.message || 'Something went wrong. Please try again.';
-      this.isSubmitting = false;
+      return;
     }
-  });
-}
 
+    const formData = this.applicationForm.value;
 
-
-  private getSelectedCourseName(): string {
-    const selectedCourseId = this.applicationForm.get('courseId')?.value;
-    const selectedCourse = this.courses.find(course => course.id.toString() === selectedCourseId);
-    return selectedCourse ? selectedCourse.name : '';
+    this.service.sendpopup(formData).subscribe({
+      next: () => {
+        this.formSubmitted = true;
+        this.isFormOpen = false;
+        this.isSubmitting = false;
+        setTimeout(() => {
+          this.closeModal();
+        }, 3000);
+      },
+      error: (err) => {
+        this.submitError = err.error?.message || 'Something went wrong. Please try again.';
+        this.isSubmitting = false;
+      }
+    });
   }
 
-  // Retry loading courses
   retryCourseLoad(): void {
     this.loadCourses();
+  }
+
+  toggleDropdown(): void {
+    this.isDropdownOpen = !this.isDropdownOpen;
+    if (this.isDropdownOpen) {
+      setTimeout(() => {
+        const input = this.el.nativeElement.querySelector('.dropdown-input');
+        input?.focus();
+      }, 0);
+    }
+  }
+
+  filterCourses(): void {
+    const searchTerm = this.courseSearch.toLowerCase().trim();
+    if (!searchTerm) {
+      this.filteredCourses = [...this.courses];
+    } else {
+      this.filteredCourses = this.courses.filter(course =>
+        course.name.toLowerCase().includes(searchTerm) ||
+        course.board.toLowerCase().includes(searchTerm) ||
+        course.slug.toLowerCase().includes(searchTerm)
+      );
+    }
+  }
+
+  selectCourse(course: Course): void {
+    this.applicationForm.patchValue({ courseSlug: course.slug });
+    this.courseSearch = course.name;
+    this.isDropdownOpen = false;
+    this.filterCourses();
+  }
+
+  clearCourseSelection(): void {
+    this.applicationForm.patchValue({ courseSlug: '' });
+    this.courseSearch = '';
+    this.filterCourses();
+    const input = this.el.nativeElement.querySelector('.dropdown-input');
+    input?.focus();
   }
 }

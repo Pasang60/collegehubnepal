@@ -1,161 +1,187 @@
 <div [ngClass]="{'pointer-events-none': isModalOpen, 'modal-blur': isModalOpen}">
-    <app-header></app-header>
-    <app-header-ad></app-header-ad>
-    <app-news-and-notices></app-news-and-notices>
-    <div class="custom-container">
-        <app-ad-boxes></app-ad-boxes>
-        <div class="row d-flex columns-container">
-            <div class="col-md-9 left-column" id="left-column">
-                <app-featured-college></app-featured-college>
-                <app-courses-and-colleges></app-courses-and-colleges>
-            </div>
-            <div class="col-md-3 right-column-wrapper" id="right-column-wrapper">
-                <div class="right-column" id="right-column">
-                    <app-side-ad></app-side-ad>
-                </div>
-            </div>
+  <app-header></app-header>
+  <app-header-ad></app-header-ad>
+  <app-news-and-notices></app-news-and-notices>
+  <div class="custom-container">
+    <app-ad-boxes></app-ad-boxes>
+    <div class="row d-flex columns-container">
+      <div class="col-md-9 left-column" id="left-column">
+        <app-featured-college></app-featured-college>
+        <app-courses-and-colleges></app-courses-and-colleges>
+      </div>
+      <div class="col-md-3 right-column-wrapper" id="right-column-wrapper">
+        <div class="right-column" id="right-column">
+          <app-side-ad></app-side-ad>
         </div>
-        <app-college-by-program></app-college-by-program>
-        <app-footer-ad></app-footer-ad>
+      </div>
     </div>
-    <app-footer></app-footer>
+    <app-college-by-program></app-college-by-program>
+    <app-footer-ad></app-footer-ad>
+  </div>
+  <app-footer></app-footer>
 </div>
 
 <!-- Modal Overlay -->
 <div *ngIf="isModalOpen" class="modal-overlay" (click)="closeModalOnOverlay($event)">
-
-    <!-- Modal Content -->
-    <div class="modal-content" (click)="$event.stopPropagation()">
-
-        <!-- Close Button -->
-        <button class="modal-close-btn" (click)="closeModal()" aria-label="Close modal">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-                    stroke-linejoin="round" />
-            </svg>
-        </button>
-
-        <!-- University Image -->
-        <img src="../../../assets/popup.jpeg" alt="University Campus" class="modal-image">
-
-        <!-- Modal Body -->
-        <div class="modal-body">
-
-            <!-- Apply Now Button -->
-            <div *ngIf="!isFormOpen && !formSubmitted" class="modal-actions">
-                <button class="btn btn-primary" (click)="openForm()">
-                    Apply Now
-                </button>
-            </div>
-
-            <!-- Application Form -->
-            <div *ngIf="isFormOpen && !formSubmitted" class="form-container">
-                <form [formGroup]="applicationForm" (ngSubmit)="onSubmit()" class="application-form">
-  <!-- Full Name Field -->
-  <div class="form-group">
-    <label for="fullName" class="form-label">Full Name</label>
-    <input id="fullName" formControlName="fullName" type="text" class="form-input"
-           placeholder="Enter your full name" required>
-    <div *ngIf="applicationForm.get('fullName')?.invalid && applicationForm.get('fullName')?.touched"
-         class="error-message">
-      Please enter your full name
-    </div>
-  </div>
-
-  <!-- Email Field -->
-  <div class="form-group">
-    <label for="email" class="form-label">Email Address</label>
-    <input id="email" formControlName="email" type="email" class="form-input"
-           placeholder="Enter your email address" required>
-    <div *ngIf="applicationForm.get('email')?.invalid && applicationForm.get('email')?.touched"
-         class="error-message">
-      Please enter a valid email address
-    </div>
-  </div>
-
-  <!-- Phone Field -->
-  <div class="form-group">
-    <label for="phoneNumber" class="form-label">Phone Number</label>
-    <input id="phoneNumber" formControlName="phoneNumber" type="tel" class="form-input"
-           placeholder="Enter your 10-digit phone number" required>
-    <div *ngIf="applicationForm.get('phoneNumber')?.invalid && applicationForm.get('phoneNumber')?.touched"
-         class="error-message">
-      Please enter a valid 10-digit phone number
-    </div>
-  </div>
-
-  <!-- Course Field -->
-  <div class="form-group">
-    <label for="courseSlug" class="form-label">Select Course</label>
-    <select id="courseSlug" formControlName="courseSlug" class="form-input">
-      <option value="" disabled selected>Select a course</option>
-      <option *ngFor="let course of courses" [value]="course.code">
-        {{ course.name }}
-      </option>
-    </select>
-    <div *ngIf="applicationForm.get('courseSlug')?.invalid && applicationForm.get('courseSlug')?.touched"
-         class="error-message">
-      Please select a course
-    </div>
-    <div *ngIf="courseError" class="error-message">
-      {{ courseError }}
-      <button type="button" class="retry-btn" (click)="retryCourseLoad()">Retry</button>
-    </div>
-  </div>
-
-  <!-- Submit Error Message -->
-  <div *ngIf="submitError" class="submit-error mb-4">
-    <div class="error-content">
-      <svg class="error-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
-        <line x1="15" y1="9" x2="9" y2="15" stroke="currentColor" stroke-width="2" />
-        <line x1="9" y1="9" x2="15" y2="15" stroke="currentColor" stroke-width="2" />
+  <!-- Modal Content -->
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <!-- Close Button -->
+    <button class="modal-close-btn" (click)="closeModal()" aria-label="Close modal">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" />
       </svg>
-      <div>
-        <p class="error-title">Submission Failed</p>
-        <p class="error-message">{{ submitError }}</p>
+    </button>
+
+    <!-- University Image -->
+    <img src="../../../assets/popup.jpeg" alt="University Campus" class="modal-image">
+
+    <!-- Modal Body -->
+    <div class="modal-body">
+      <!-- Apply Now Button -->
+      <div *ngIf="!isFormOpen && !formSubmitted" class="modal-actions">
+        <button class="btn btn-primary" (click)="openForm()">
+          Apply Now
+        </button>
+      </div>
+
+      <!-- Application Form -->
+      <div *ngIf="isFormOpen && !formSubmitted" class="form-container">
+        <form [formGroup]="applicationForm" (ngSubmit)="onSubmit()" class="application-form">
+          <!-- Full Name Field -->
+          <div class="form-group">
+            <label for="fullName" class="form-label">Full Name</label>
+            <input id="fullName" formControlName="fullName" type="text" class="form-input"
+              placeholder="Enter your full name" required>
+            <div *ngIf="applicationForm.get('fullName')?.invalid && applicationForm.get('fullName')?.touched"
+              class="error-message">
+              Please enter your full name
+            </div>
+          </div>
+
+          <!-- Email Field -->
+          <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <input id="email" formControlName="email" type="email" class="form-input"
+              placeholder="Enter your email address" required>
+            <div *ngIf="applicationForm.get('email')?.invalid && applicationForm.get('email')?.touched"
+              class="error-message">
+              Please enter a valid email address
+            </div>
+          </div>
+
+          <!-- Phone Field -->
+          <div class="form-group">
+            <label for="phoneNumber" class="form-label">Phone Number</label>
+            <input id="phoneNumber" formControlName="phoneNumber" type="tel" class="form-input"
+              placeholder="Enter your 10-digit phone number" required>
+            <div *ngIf="applicationForm.get('phoneNumber')?.invalid && applicationForm.get('phoneNumber')?.touched"
+              class="error-message">
+              Please enter a valid 10-digit phone number
+            </div>
+          </div>
+
+          <!-- Course Field - Searchable Dropdown -->
+          <div class="form-group">
+            <label for="courseSearch" class="form-label">Select Course</label>
+            <div class="searchable-dropdown"
+                 [ngClass]="{'error': applicationForm.get('courseSlug')?.invalid && applicationForm.get('courseSlug')?.touched}">
+              <div class="search-input-container" (click)="toggleDropdown()">
+                <input id="courseSearch" class="dropdown-input" placeholder="Search for a course..."
+                       [(ngModel)]="courseSearch" (ngModelChange)="filterCourses()" [ngModelOptions]="{standalone: true}"
+                       [disabled]="isLoadingCourses">
+                <button *ngIf="courseSearch" class="clear-btn" (click)="clearCourseSelection()" type="button"
+                        [disabled]="isLoadingCourses">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <span class="dropdown-arrow" [ngClass]="{'rotated': isDropdownOpen}">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </div>
+              <div class="dropdown-options" *ngIf="isDropdownOpen">
+                <div *ngIf="isLoadingCourses" class="dropdown-option loading">
+                  Loading courses...
+                </div>
+                <div *ngIf="!isLoadingCourses && filteredCourses.length === 0" class="dropdown-option no-results">
+                  No courses found
+                </div>
+                <div *ngFor="let course of filteredCourses" class="dropdown-option"
+                     [ngClass]="{'selected': applicationForm.get('courseSlug')?.value === course.slug}"
+                     (click)="selectCourse(course)">
+                  <div class="course-info">
+                    <span class="course-name">{{ course.name }}</span>
+                    <span class="course-board">{{ course.board }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div *ngIf="applicationForm.get('courseSlug')?.invalid && applicationForm.get('courseSlug')?.touched"
+                 class="error-message">
+              Please select a course
+            </div>
+            <div *ngIf="courseError" class="course-error">
+              {{ courseError }}
+              <button type="button" class="retry-btn" (click)="retryCourseLoad()">Retry</button>
+            </div>
+          </div>
+
+          <!-- Submit Error Message -->
+          <div *ngIf="submitError" class="submit-error mb-4">
+            <div class="error-content">
+              <svg class="error-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                <line x1="15" y1="9" x2="9" y2="15" stroke="currentColor" stroke-width="2" />
+                <line x1="9" y1="9" x2="15" y2="15" stroke="currentColor" stroke-width="2" />
+              </svg>
+              <div>
+                <p class="error-title">Submission Failed</p>
+                <p class="error-message">{{ submitError }}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Form Actions -->
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" (click)="cancelForm()" [disabled]="isSubmitting">
+              Back
+            </button>
+            <button type="submit" class="btn btn-success" [disabled]="applicationForm.invalid || isSubmitting">
+              <span *ngIf="!isSubmitting">Submit Application</span>
+              <span *ngIf="isSubmitting" class="loading-content">
+                <svg class="loading-spinner" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+                  <circle class="path" cx="25" cy="25" r="20" fill="none" stroke="currentColor" stroke-width="4"
+                    stroke-linecap="round" stroke-dasharray="90,150" stroke-dashoffset="0">
+                    <animateTransform attributeName="transform" type="rotate" from="0 25 25" to="360 25 25" dur="1s"
+                      repeatCount="indefinite" />
+                  </circle>
+                </svg>
+                Submitting...
+              </span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Success Message -->
+      <div *ngIf="formSubmitted" class="success-container">
+        <div class="success-icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h3 class="success-title">Application Submitted Successfully!</h3>
+        <p class="success-message">Thank you for your application. We will contact you soon.</p>
+        <button class="btn btn-primary" (click)="closeModal()">
+          Continue
+        </button>
       </div>
     </div>
   </div>
-
-  <!-- Form Actions -->
-  <div class="form-actions">
-    <button type="button" class="btn btn-secondary" (click)="cancelForm()" [disabled]="isSubmitting">
-      Back
-    </button>
-    <button type="submit" class="btn btn-success" [disabled]="applicationForm.invalid || isSubmitting">
-      <span *ngIf="!isSubmitting">Submit Application</span>
-      <span *ngIf="isSubmitting" class="loading-content">
-        <svg class="loading-spinner" viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
-          <circle class="path" cx="25" cy="25" r="20" fill="none" stroke="currentColor"
-                  stroke-width="4" stroke-linecap="round" stroke-dasharray="90,150"
-                  stroke-dashoffset="0">
-            <animateTransform attributeName="transform" type="rotate" from="0 25 25"
-                              to="360 25 25" dur="1s" repeatCount="indefinite" />
-          </circle>
-        </svg>
-        Submitting...
-      </span>
-    </button>
-  </div>
-</form>
-
-            </div>
-
-            <!-- Success Message -->
-            <div *ngIf="formSubmitted" class="success-container">
-                <div class="success-icon">
-                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                </div>
-                <h3 class="success-title">Application Submitted Successfully!</h3>
-                <p class="success-message">Thank you for your application. We will contact you soon.</p>
-                <button class="btn btn-primary" (click)="closeModal()">
-                    Continue
-                </button>
-            </div>
-        </div>
-    </div>
 </div>
