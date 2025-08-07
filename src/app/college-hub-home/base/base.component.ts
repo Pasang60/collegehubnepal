@@ -2,6 +2,13 @@ import { Component, AfterViewInit, OnInit, HostListener, ElementRef, Renderer2, 
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ContactUsService } from '../contact-us/contact-us.service';
 
+export interface Course {
+  id: number;
+  name: string;
+  code?: string;
+  category?: string;
+}
+
 @Component({
   selector: 'app-base',
   templateUrl: './base.component.html',
@@ -16,6 +23,11 @@ export class BaseComponent implements OnInit, AfterViewInit, OnDestroy {
   formSubmitted: boolean = false;
   isSubmitting: boolean = false;
   submitError: string = '';
+  
+  // Course related properties
+  courses: Course[] = [];
+  isLoadingCourses: boolean = false;
+  courseError: string = '';
 
   applicationForm: FormGroup;
 
@@ -25,17 +37,20 @@ export class BaseComponent implements OnInit, AfterViewInit, OnDestroy {
     private fb: FormBuilder,
     private service: ContactUsService 
   ) {
-    this.applicationForm = this.fb.group({
-      name: ['', [Validators.required, Validators.minLength(2)]],
-      email: ['', [Validators.required, Validators.email]],
-      phone: ['', [Validators.required, Validators.pattern('^[0-9]{10}$')]],
-      course: ['', [Validators.required]]
-    });
+   this.applicationForm = this.fb.group({
+  fullName: ['', [Validators.required, Validators.minLength(2)]],
+  email: ['', [Validators.required, Validators.email]],
+  phoneNumber: ['', [Validators.required, Validators.pattern('^[0-9]{10}$')]],
+  courseSlug: ['', [Validators.required]]
+});
+
+
   }
 
   ngOnInit(): void {
     this.isModalOpen = true;
     this.disableBodyScroll();
+    this.loadCourses();
   }
 
   ngAfterViewInit(): void {
@@ -86,9 +101,34 @@ export class BaseComponent implements OnInit, AfterViewInit, OnDestroy {
     this.renderer.removeStyle(document.body, 'overflow');
   }
 
+  // Load courses from API
+  private loadCourses(): void {
+    this.isLoadingCourses = true;
+    this.courseError = '';
+    
+    this.service.getCourses().subscribe({
+      next: (response: any) => {
+        // Map API response to Course interface
+        this.courses = response.data.map((course: any, index: number) => ({
+          id: index + 1, // Generate ID based on index (1-based)
+          name: course.name,
+          code: course.slug, // Use slug as code if needed
+          category: course.board
+        }));
+        this.isLoadingCourses = false;
+      },
+      error: (error) => {
+        this.courseError = 'Failed to load courses. Please try again.';
+        this.isLoadingCourses = false;
+        console.error('Error loading courses:', error);
+      }
+    });
+  }
+
   openForm(): void {
     this.isFormOpen = true;
     this.applicationForm.reset();
+    this.submitError = '';
     Object.keys(this.applicationForm.controls).forEach(field => {
       const control = this.applicationForm.get(field);
       control?.markAsUntouched();
@@ -98,12 +138,14 @@ export class BaseComponent implements OnInit, AfterViewInit, OnDestroy {
   cancelForm(): void {
     this.isFormOpen = false;
     this.applicationForm.reset();
+    this.submitError = '';
   }
 
   closeModal(): void {
     this.isModalOpen = false;
     this.isFormOpen = false;
     this.formSubmitted = false;
+    this.submitError = '';
     this.enableBodyScroll();
     setTimeout(() => this.setRightColumnHeight(), 100);
   }
@@ -113,27 +155,43 @@ export class BaseComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   onSubmit(): void {
-    this.isSubmitting = true;
+  this.isSubmitting = true;
+  this.submitError = '';
 
-    if (this.applicationForm.invalid) {
-      this.applicationForm.markAllAsTouched();
+  if (this.applicationForm.invalid) {
+    this.applicationForm.markAllAsTouched();
+    this.isSubmitting = false;
+    return;
+  }
+
+  const formData = this.applicationForm.value; // Will be in desired format
+
+  this.service.sendpopup(formData).subscribe({
+    next: () => {
+      this.formSubmitted = true;
+      this.isFormOpen = false;
       this.isSubmitting = false;
-      return;
+      setTimeout(() => {
+        this.closeModal();
+      }, 3000);
+    },
+    error: (err) => {
+      this.submitError = err.error?.message || 'Something went wrong. Please try again.';
+      this.isSubmitting = false;
     }
+  });
+}
 
-    this.service.sendContactForm(this.applicationForm.value).subscribe({
-      next: () => {
-        this.formSubmitted = true;
-        this.isFormOpen = false;
-        this.isSubmitting = false;
-        setTimeout(() => {
-          this.closeModal();
-        }, 3000);
-      },
-      error: (err) => {
-        this.submitError = err.error.message || 'Something went wrong. Please try again.';
-        this.isSubmitting = false;
-      }
-    });
+
+
+  private getSelectedCourseName(): string {
+    const selectedCourseId = this.applicationForm.get('courseId')?.value;
+    const selectedCourse = this.courses.find(course => course.id.toString() === selectedCourseId);
+    return selectedCourse ? selectedCourse.name : '';
+  }
+
+  // Retry loading courses
+  retryCourseLoad(): void {
+    this.loadCourses();
   }
 }
