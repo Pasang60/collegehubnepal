@@ -16,10 +16,10 @@ export class NewsAndNoticesComponent implements OnInit {
     touchDrag: true,
     pullDrag: true,
     dots: false,
-    navSpeed: 1000,
+    navSpeed: 2000,
     autoplay: true,
     autoplayTimeout: 2000,
-    autoplaySpeed: 7000,
+    autoplaySpeed: 9000,
     autoplayHoverPause: true,
     slideTransition: 'linear',
     responsive: {
@@ -28,7 +28,7 @@ export class NewsAndNoticesComponent implements OnInit {
       740: { items: 2 },
       940: { items: 3 }
     },
-    nav: false
+    nav: true
   };
 
   constructor(private router: Router, private newsService: NewsService) { }
