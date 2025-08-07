@@ -35,7 +35,7 @@
   border-radius: 12px;
   width: 100%;
   max-width: 600px;
-  max-height: 90vh; /* Scrollable if content is too tall */
+  max-height: 90vh;
   overflow-y: auto;
   padding: 2rem;
   position: relative;
@@ -43,7 +43,7 @@
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
 }
 
-/* Scrollbar Styling (Optional) */
+/* Scrollbar Styling */
 .modal-content::-webkit-scrollbar {
   width: 6px;
 }
@@ -113,22 +113,153 @@
   outline: none;
 }
 
-/* Select input */
-.form-select {
+/* Searchable Dropdown Styles */
+.searchable-dropdown {
+  position: relative;
   width: 100%;
-  padding: 0.75rem 1rem;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  transition: border 0.2s ease;
 }
 
-.form-select:focus {
+.searchable-dropdown.error .dropdown-input {
+  border-color: #dc3545;
+}
+
+.search-input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.dropdown-input {
+  width: 100%;
+  padding: 0.75rem 3rem 0.75rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  transition: border-color 0.2s ease;
+  cursor: pointer;
+  background: white;
+}
+
+.dropdown-input:focus {
   border-color: #007bff;
   outline: none;
+  cursor: text;
 }
 
-.form-select.error {
-  border-color: #dc3545;
+.dropdown-input:disabled {
+  background-color: #f8f9fa;
+  cursor: not-allowed;
+}
+
+.clear-btn {
+  position: absolute;
+  right: 2.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #6c757d;
+  padding: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+  transition: color 0.2s ease;
+  z-index: 2;
+}
+
+.clear-btn:hover {
+  color: #dc3545;
+  background-color: rgba(220, 53, 69, 0.1);
+}
+
+.dropdown-arrow {
+  position: absolute;
+  right: 1rem;
+  color: #6c757d;
+  transition: transform 0.2s ease;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dropdown-arrow.rotated {
+  transform: rotate(180deg);
+}
+
+.dropdown-options {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #ccc;
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 1000;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.dropdown-options::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dropdown-options::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+.dropdown-option {
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.dropdown-option:last-child {
+  border-bottom: none;
+}
+
+.dropdown-option:hover,
+.dropdown-option.highlighted {
+  background-color: #f8f9fa;
+}
+
+.dropdown-option.selected {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.dropdown-option.loading,
+.dropdown-option.no-results {
+  color: #6c757d;
+  cursor: default;
+  text-align: center;
+}
+
+.dropdown-option.loading:hover,
+.dropdown-option.no-results:hover {
+  background-color: transparent;
+}
+
+.course-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.course-name {
+  font-weight: 500;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.course-board {
+  font-size: 0.8rem;
+  color: #6c757d;
+  font-weight: 400;
 }
 
 /* Error Message */
@@ -305,5 +436,17 @@ body.no-scroll {
     position: relative;
     top: unset;
     max-height: unset;
+  }
+  
+  .dropdown-options {
+    max-height: 150px;
+  }
+  
+  .course-name {
+    font-size: 0.9rem;
+  }
+  
+  .course-board {
+    font-size: 0.75rem;
   }
 }
