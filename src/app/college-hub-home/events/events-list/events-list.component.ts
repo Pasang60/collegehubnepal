@@ -1,15 +1,13 @@
 import { Component, OnInit } from '@angular/core';
-import { news } from '../../../../assets/mock-data/news.json';
 import { Router } from '@angular/router';
-import {EventService} from "../event.service";
-import {EventDetail, Event} from "../event.model";
+import { EventService } from "../event.service";
+import { Event } from "../event.model";
 @Component({
   selector: 'app-events-list',
   templateUrl: './events-list.component.html',
   styleUrl: './events-list.component.scss'
 })
 export class EventsListComponent implements OnInit {
-  // newsData = news;
 
   events: Event[] = [];
   loading: boolean = true;

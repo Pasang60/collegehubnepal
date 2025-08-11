@@ -3,14 +3,14 @@
         <div class="sliding-news-badge py-2 px-3">News</div>
         <div class="news">
             <owl-carousel-o [options]="newsSlider">
-                <ng-container *ngFor="let item of newsItems; let i = index">
-                    <ng-template carouselSlide>
-                        <div class="news-item d-flex align-items-center" (click)="onNewsClick()">
-                            <span>{{i + 1}}</span>
-                            <p class="m-0">{{item}}</p>
-                        </div>
-                    </ng-template>
-                </ng-container>
+              <ng-container *ngFor="let item of newsItems; let i = index">
+                <ng-template carouselSlide>
+                  <div class="news-item d-flex align-items-center" (click)="onNewsClick(item.slug)">
+                    <span>{{i + 1}}</span>
+                    <p class="m-0">{{item.title}}</p>
+                  </div>
+                </ng-template>
+              </ng-container>
             </owl-carousel-o>
         </div>
     </div>

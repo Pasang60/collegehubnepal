@@ -22,14 +22,12 @@ export class FeaturedCollegeComponent  implements OnInit {
       next: (response) => {
         if (response.status && response.data) {
           this.featuredCollege = response.data
-            .slice(0, 10) 
+            .slice(0, 10)
             .map((item: any) => ({
-              collegeName: item.collegeName,
+              name: item.name,
               slug: item.slug,
-              collegeLocation: item.address,
-              collegeDescription: item.description,
-              collegeImage: item.coverImage,
-              collegeRating: item.rating || 4.5
+              location: item.location,
+              imageUrl: item.imageUrl,
             }));
         }
       },
@@ -37,10 +35,10 @@ export class FeaturedCollegeComponent  implements OnInit {
         console.error('Failed to load featured colleges:', err);
       }
     });
-}
+  }
 
   view(){
-  
+
   }
 }
 

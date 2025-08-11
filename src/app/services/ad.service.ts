@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { catchError, map } from 'rxjs';
 import { environment } from '../../environments/environment.development';
 
 @Injectable({
@@ -12,7 +11,7 @@ export class AdService {
   constructor(private http: HttpClient) {}
 
   getHeaderPlacements() {
-    return this.http.get<any>(`${this.apiUrl}/advertisement-placements?page=0&size=10&placementType=HEADER`);
+    return this.http.get<any>(`${this.apiUrl}/public/ad-placements?page=0&size=10&placementType=HEADER`);
   }
 
   getCurrentBooking(placementId: number) {
@@ -20,7 +19,7 @@ export class AdService {
   }
 
   getSidebarPlacements() {
-    return this.http.get<any>(`${this.apiUrl}/advertisement-placements?page=0&size=15&placementType=SIDEBAR`);
+    return this.http.get<any>(`${this.apiUrl}/public/ad-placements?page=0&size=15&placementType=SIDEBAR`);
   }
 
 
